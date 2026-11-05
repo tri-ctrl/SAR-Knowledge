@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FORESIGHT Multi-Angle Visualization — SAR-Knowledge SAR Analytics</title>
+<meta name="description" content="Combine two FORESIGHT GRD acquisitions from slightly different viewing angles into a pseudo-colour SAR composite that reveals structures, textures and moving objects.">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .page-layout { display: grid; grid-template-columns: 200px minmax(0,760px); gap: 56px; align-items: start; }
+  .page-toc { position: sticky; top: 90px; display: flex; flex-direction: column; gap: 1px; align-self: start; max-height: calc(100vh - 120px); overflow-y: auto; }
+  .page-toc-label {
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px;
+  }
+  .page-toc a {
+    font-family: var(--font-mono); font-size: 12.5px; color: var(--text-muted); text-decoration: none;
+    padding: 6px 0 6px 12px; border-left: 2px solid var(--border); line-height: 1.4;
+    transition: color .15s, border-color .15s;
+  }
+  .page-toc a:hover { color: var(--text); border-color: var(--border-hi); }
+  .page-toc a.active { color: var(--accent); border-color: var(--accent); }
+  @media (max-width: 980px) {
+    .page-layout { grid-template-columns: 1fr; }
+    .page-toc { display: none; }
+  }
+</style>
+<link rel="icon" href="../uploads/sar-knowledge-logo.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="bg-grid"></div>
+<header class="nav"><div class="nav-inner">
+<a class="brand" href="../index.html"><img class="brand-logo" src="../uploads/sar-knowledge-logo.svg" alt="SAR-Knowledge"><small>SAR</small></a>
+<button class="nav-toggle" aria-label="Menu" onclick="this.nextElementSibling.classList.toggle('open')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+<nav class="nav-links">
+      <a href="../use-cases.html">Solutions</a>
+      <a href="../gallery.html">Gallery</a>
+      <a href="../providers/foresight.html">FORESIGHT</a>
+      <a href="../case-studies.html">Case Studies</a>
+      <a href="../analytics/index.html" class="active">gIQ Platform</a>
+      <a href="../blog.html">Blog</a>
+      <div class="nav-dropdown" id="nav-learn">
+        <button onclick="document.getElementById('nav-learn').classList.toggle('open')">Learn <span class="chevron">▾</span></button>
+        <div class="dropdown-menu">
+          <div class="drop-label">Education</div>
+          <a href="../what-is-sar.html">What is SAR?</a>
+          <a href="../sar-data-products.html">Data Products</a>
+          <a href="../sar-providers.html">Providers</a>
+        </div>
+      </div>
+      <a class="ext" href="../index.html" target="_blank" rel="noopener">SAR-Knowledge ↗</a>
+    </nav>
+</div></header>
+<section class="page-hero">
+  <div class="wrap">
+    <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Analytics</a><span class="sep">/</span><span class="cur">FORESIGHT Multi-Angle Visualization</span></div>
+    <div class="badges" style="margin-top:20px;"><span class="badge badge-grd">GRD</span><span class="badge badge-img">2 images</span><span class="badge badge-vis">visualization</span></div>
+    <h1>FORESIGHT Multi-Angle Visualization</h1>
+    <p class="lead">Combine two FORESIGHT GRD acquisitions covering the same area — acquired seconds apart from slightly different viewing headings — into a single pseudo-colour SAR composite. The result turns subtle geometric differences into colour, revealing structures, surface textures and moving objects that a single grey SAR image hides.</p>
+  </div>
+</section>
+<section class="section" style="padding-top:10px;">
+  <div class="wrap">
+    <div class="page-layout">
+      <nav class="page-toc" aria-label="Table of contents">
+        <div class="page-toc-label">On this page</div>
+        <a href="#purpose">01 Purpose</a>
+        <a href="#key-benefits">02 Key Benefits</a>
+        <a href="#concept">03 Concept</a>
+        <a href="#example-product">04 Example Product</a>
+        <a href="#why-it-is-useful">05 Why It Is Useful</a>
+        <a href="#highlighting-moving-objects">06 Highlighting Moving Objects</a>
+        <a href="#high-level-processing-workflow">07 High-Level Processing Workflow</a>
+        <a href="#inputs">08 Inputs</a>
+        <a href="#output">09 Output</a>
+        <a href="#main-user-parameters">10 Main User Parameters</a>
+        <a href="#input-requirements">11 Input Requirements</a>
+        <a href="#interpretation-guide">12 Interpretation Guide</a>
+        <a href="#best-use-cases">13 Best Use Cases</a>
+        <a href="#limitations">14 Limitations</a>
+        <a href="#summary">15 Summary</a>
+      </nav>
+      <div class="prose">
+    <section><h2 id="purpose"><span class="num">01</span>Purpose</h2><p>Generate a <strong>pseudo-colour SAR image</strong> from two FORESIGHT GRD acquisitions covering the same area and acquired during the same satellite pass, typically only a few seconds apart. By combining two SAR views taken from slightly different viewing headings into a single image, the workflow improves visual interpretation far beyond what either acquisition offers alone.</p></section>
+
+    <section><h2 id="key-benefits"><span class="num">02</span>Key Benefits</h2><ul><li><strong>Enhanced visibility of structures and surface features</strong> through multiple viewing angles.</li><li><strong>Improved identification of moving objects</strong> due to positional shifts between acquisitions.</li><li><strong>More intuitive interpretation</strong> compared to a traditional greyscale SAR image.</li></ul>
+    <div class="callout subtle" style="margin-top:18px;padding:18px 22px;"><p style="margin:0;font-size:14.5px;"><strong style="color:var(--text);">Terrain note.</strong> This workflow is best suited for relatively flat terrain. In mountainous or highly variable topography, geometric effects such as layover and shadowing may dominate the visual differences between acquisitions.</p></div></section>
+
+    <section><h2 id="concept"><span class="num">03</span>Concept</h2><p>Each input SAR image is processed independently to produce a calibrated, speckle-filtered backscatter image in dB. The workflow then combines the two processed images into a <strong>single 3-band GeoTIFF</strong>:</p>
+    <div class="table-wrap" style="margin:18px 0;">
+      <table class="data" style="min-width:auto;">
+        <tbody>
+          <tr><td>Band 1 (Red)</td><td style="font-weight:400;color:var(--text-soft);">First acquisition</td></tr>
+          <tr><td>Band 2 (Green)</td><td style="font-weight:400;color:var(--text-soft);">Average of both acquisitions</td></tr>
+          <tr><td>Band 3 (Blue)</td><td style="font-weight:400;color:var(--text-soft);">Second acquisition</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p>When displayed as an RGB composite, the resulting image produces a pseudo-colour visualisation where differences between viewing angles become visually apparent.</p></section>
+
+    <section><h2 id="example-product"><span class="num">04</span>Example Product</h2>
+    <img src="../uploads/pseudo_csi_example.png" alt="Comparison between the two source acquisitions and the resulting FORESIGHT Multi-Angle Visualization pseudo-colour composite" style="width:65%;display:block;margin:0 auto;border-radius:var(--radius);border:1px solid var(--border);">
+    <p class="mono-note" style="margin-top:12px;">ICEYE SLEDP pair from 3 April 2026, acquired during the same pass just seconds apart. Top-left: overview; bottom images: close-up of the two source acquisitions; top-right: resulting pseudo-colour composite. The colour visualisation highlights differences in viewing geometry and emphasises features that are less apparent in a single SAR image.</p></section>
+
+    <section><h2 id="why-it-is-useful"><span class="num">05</span>Why It Is Useful</h2><p>A single SAR image observes the scene from one radar look direction. Consequently, some features may be emphasised while others remain less visible. Combining two complementary views improves the visibility of:</p>
+    <ul><li>Building edges and urban structures</li><li>Roads and linear infrastructure</li><li>Directional textures and surface patterns</li><li>Subtle variations in scattering behaviour</li></ul>
+    <img src="../uploads/pseudo_csi_features.png" alt="Building roof facades emphasised in the pseudo-colour composite compared to a single SAR image" style="width:100%;border-radius:var(--radius);border:1px solid var(--border);margin-top:18px;">
+    <p class="mono-note" style="margin-top:12px;">Roof facades and building edges are emphasised in the pseudo-colour composite while they are less apparent in a single SAR image (red arrows).</p></section>
+
+    <section><h2 id="highlighting-moving-objects"><span class="num">06</span>Highlighting Moving Objects</h2><p>The two acquisitions are typically collected only a few seconds apart. During that time, moving targets may change position between acquisitions.</p>
+    <p>In the pseudo-colour composite, these objects may appear:</p>
+    <ul><li><strong>Displaced</strong> between colour channels</li><li><strong>Colour-shifted</strong> relative to the static background</li><li><strong>Visually enhanced</strong> compared to stationary features</li></ul>
+    <p>This makes the product particularly useful for rapid visual assessment of activity in:</p>
+    <ul><li>Road networks</li><li>Ports and harbours</li><li>Airports</li><li>Maritime environments</li></ul>
+    <img src="../uploads/pseudo_csi_moving.png" alt="Moving ships appear displaced between acquisitions and become visually highlighted in the pseudo-colour composite" style="width:100%;border-radius:var(--radius);border:1px solid var(--border);margin-top:18px;">
+    <p class="mono-note" style="margin-top:12px;">Moving ships appear displaced between the two acquisitions and become visually highlighted in the pseudo-colour composite (red arrows).</p></section>
+
+    <section><h2 id="high-level-processing-workflow"><span class="num">07</span>High-Level Processing Workflow</h2><ol><li>Process each acquisition independently using the following chain:<ul style="margin-top:8px;margin-bottom:0;"><li>Optional subset extraction (disabled by default)</li><li>Radiometric calibration</li><li>Refined Lee speckle filtering (7 × 7 kernel)</li><li>Conversion of calibrated backscatter to dB</li></ul></li><li>Align the second processed image to the first image</li><li>Resample the aligned image using bilinear interpolation</li><li>Generate a 3-band pseudo-colour composite:<ul style="margin-top:8px;margin-bottom:0;"><li>Band 1: First acquisition</li><li>Band 2: Average of both acquisitions</li><li>Band 3: Second acquisition</li></ul></li><li>Export the final product as a Float32 3-band GeoTIFF suitable for RGB pseudo-colour visualisation</li></ol></section>
+
+    <section><h2 id="inputs"><span class="num">08</span>Inputs</h2><ul><li>Exactly <strong>two FORESIGHT GRD products</strong></li><li>Coverage of the same geographic area</li><li>Acquisition during the same pass or under very similar geometry</li><li>Preferably different heading directions</li></ul></section>
+
+    <section><h2 id="output"><span class="num">09</span>Output</h2><p>A <strong>3-band pseudo-colour SAR GeoTIFF</strong> (Float32), suitable for RGB visualisation in any GIS or image viewer.</p></section>
+
+    <section><h2 id="main-user-parameters"><span class="num">10</span>Main User Parameters</h2><div class="table-wrap"><table class="data"><thead><tr><th>Parameter</th><th>What it controls</th></tr></thead><tbody><tr><td>Output name</td><td style="font-weight:400;color:var(--text-soft);">Name assigned to the generated product</td></tr><tr><td>Subset WKT</td><td style="font-weight:400;color:var(--text-soft);">Optional AOI subset, drawn interactively in gIQ</td></tr></tbody></table></div></section>
+
+    <section><h2 id="input-requirements"><span class="num">11</span>Input Requirements</h2><ul><li>Two GRD-level SAR layers, ingested as full zipped products</li><li>Satellite must be ICEYE</li><li>Same scene center (within 500m tolerance)</li><li>Acquired less than 60 seconds apart</li></ul></section>
+
+    <section><h2 id="interpretation-guide"><span class="num">12</span>Interpretation Guide</h2>
+    <div class="table-wrap" style="margin:0 0 18px;">
+      <table class="data" style="min-width:auto;">
+        <thead><tr><th>Visual signature</th><th>Interpretation</th></tr></thead>
+        <tbody>
+          <tr><td>Neutral / balanced colours</td><td style="font-weight:400;color:var(--text-soft);">Static features visible in both acquisitions</td></tr>
+          <tr><td>Strong colour enhancement</td><td style="font-weight:400;color:var(--text-soft);">Different radar responses between viewing angles</td></tr>
+          <tr><td>Colour separation or displacement</td><td style="font-weight:400;color:var(--text-soft);">Potential moving objects</td></tr>
+        </tbody>
+      </table>
+    </div></section>
+
+    <section><h2 id="best-use-cases"><span class="num">13</span>Best Use Cases</h2><ul><li>Urban interpretation and mapping</li><li>Infrastructure and facility monitoring</li><li>Quick-look intelligence products</li><li>Detection of transient or moving targets</li><li>Visualisation products for non-SAR specialists</li></ul></section>
+
+    <section><h2 id="limitations"><span class="num">14</span>Limitations</h2><ul><li>Designed primarily for visual interpretation, not quantitative analysis</li><li>Best performance is achieved over flat or moderately flat terrain</li><li>Complex topography may introduce colour artefacts caused by geometric effects</li><li>Significant differences in acquisition geometry or timing can reduce interpretability</li></ul></section>
+
+    <section><h2 id="summary"><span class="num">15</span>Summary</h2><p>The FORESIGHT Multi-Angle Visualization workflow creates a pseudo-colour SAR composite from two FORESIGHT acquisitions collected over the same area within seconds of each other. By combining two viewing angles into a single image, the workflow enhances scene readability, reveals features that may not be visible in a single SAR image, and highlights moving objects through colour and positional differences.</p>
+    <p>The result is an intuitive SAR visualisation product that supports rapid interpretation, activity screening, and exploitation by both SAR specialists and non-specialist users.</p></section>
+
+    <div class="callout" style="margin-top:8px;"><div class="kicker">Next steps</div><h3>Related workflows</h3><div class="grid grid-2" style="margin-top:18px;"><a class="card" href="amplitude_change_detection.html"><div class="badges"><span class="badge badge-grd">GRD</span><span class="badge badge-img">2 images</span><span class="badge badge-change">change</span></div><h3 style="font-size:18px;">Amplitude Change Detection</h3><span class="card-link">Open <span class="arrow">→</span></span></a><a class="card" href="radar_backscatter_processing.html"><div class="badges"><span class="badge badge-grd">GRD</span><span class="badge badge-img">1 image</span><span class="badge badge-pre">preprocessing</span></div><h3 style="font-size:18px;">Radar Backscatter Processing</h3><span class="card-link">Open <span class="arrow">→</span></span></a></div></div>
+
+    <div class="cluster" style="margin-top:40px;"><a class="btn btn-ghost" href="index.html">← Back to Analytics</a></div>
+  </div>
+    </div>
+  </div>
+</section>
+<script>
+  (function(){
+    var links = Array.prototype.slice.call(document.querySelectorAll('.page-toc a'));
+    if(!links.length) return;
+    var targets = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); }).filter(Boolean);
+    if(!('IntersectionObserver' in window)){ return; }
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        var link = links[targets.indexOf(entry.target)];
+        if(!link) return;
+        if(entry.isIntersecting){
+          links.forEach(function(a){ a.classList.remove('active'); });
+          link.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-96px 0px -70% 0px', threshold: 0 });
+    targets.forEach(function(t){ observer.observe(t); });
+  })();
+</script>
+<footer class="footer"><div class="wrap"><div class="footer-inner">
+<div><a class="brand" href="../index.html"><img class="brand-logo" src="../uploads/sar-knowledge-logo.svg" alt="SAR-Knowledge"><small>SAR</small></a>
+<p class="footer-tag">Part of the <a href="../index.html" target="_blank" rel="noopener">SAR-Knowledge intelligence platform</a> — radar data access and purpose-built analytics, anywhere on Earth.</p></div>
+<nav class="footer-nav"><a href="../what-is-sar.html">What is SAR?</a><a href="../sar-data-products.html">Data Products</a><a href="../sar-providers.html">Providers</a><a href="../case-studies.html">Case Studies</a>
+  <a href="../analytics/index.html">gIQ Platform</a><a href="../use-cases.html">Solutions</a><a href="../index.html" target="_blank" rel="noopener">SAR-Knowledge ↗</a></nav>
+</div><div class="footer-base"><span>© 2026 SAR-Knowledge · SAR Solutions</span><span>Synthetic Aperture Radar · all-weather · day &amp; night</span></div></div></footer>
+<script>
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('#nav-learn')) {
+      var dd = document.getElementById('nav-learn');
+      if (dd) dd.classList.remove('open');
+    }
+  });
+</script>
+</body></html>

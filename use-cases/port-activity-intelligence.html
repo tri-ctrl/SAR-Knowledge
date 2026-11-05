@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Port Activity Intelligence with SAR CCD | SAR-Knowledge Case Study</title>
+<meta name="description" content="How SAR-Knowledge uses SAR coherent change detection and ML-assisted analysis to monitor vessel activity, berth changes and port operations around Abu Dhabi port areas.">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../uploads/sar-knowledge-logo.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="bg-grid"></div>
+<header class="nav"><div class="nav-inner">
+<a class="brand" href="../index.html"><img class="brand-logo" src="../uploads/sar-knowledge-logo.svg" alt="SAR-Knowledge"><small>SAR</small></a>
+<button class="nav-toggle" aria-label="Menu" onclick="this.nextElementSibling.classList.toggle('open')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+<nav class="nav-links">
+  <a href="../use-cases.html" class="active">Solutions</a>
+  <a href="../gallery.html">Gallery</a>
+  <a href="../providers/foresight.html">FORESIGHT</a>
+  <a href="../case-studies.html">Case Studies</a>
+  <a href="../analytics/index.html">gIQ Platform</a>
+  <a href="../blog.html">Blog</a>
+  <div class="nav-dropdown" id="nav-learn">
+    <button onclick="document.getElementById('nav-learn').classList.toggle('open')">Learn <span class="chevron">▾</span></button>
+    <div class="dropdown-menu"><div class="drop-label">Education</div><a href="../what-is-sar.html">What is SAR?</a><a href="../sar-data-products.html">Data Products</a><a href="../sar-providers.html">Providers</a></div>
+  </div>
+  <a class="ext" href="../index.html" target="_blank" rel="noopener">SAR-Knowledge ↗</a>
+</nav>
+</div></header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../use-cases.html">Solutions</a><span class="sep">/</span><span class="cur">Port Activity Intelligence</span></div>
+    <div class="badges" style="margin-top:20px;"><span class="badge badge-slc">SLC</span><span class="badge badge-change">CCD</span><span class="badge badge-img">ICEYE</span></div>
+    <h1>Port Activity Intelligence with SAR Change Detection</h1>
+    <p class="lead">Monitoring vessel presence, berth activity and operational change around busy port areas using repeat-pass SAR that works through cloud, haze and darkness.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:10px;">
+  <div class="wrap" style="max-width:900px;">
+    <img src="../uploads/usecase_port_activity/page6-after.jpg" alt="Coherent change detection overview over Al Mina and Zayed Port areas in Abu Dhabi" style="width:100%;border-radius:var(--radius);border:1px solid var(--border);">
+    <p class="mono-note" style="margin-top:12px;">Port-wide CCD overview over the Al Mina and Zayed Port area. Colour returns highlight where large radar signatures changed between acquisitions.</p>
+  </div>
+
+  <div class="wrap narrow prose" style="margin-top:44px;">
+    <section>
+      <h2><span class="num">01</span>Operational need</h2>
+      <p>Port operators, maritime security teams and analysts need reliable visibility into vessel activity even when optical imagery is delayed by cloud, haze, night-time conditions or tasking constraints. The operational question is not only whether a vessel is present, but whether activity has changed around berths, basins, anchorages and restricted port areas.</p>
+      <p>This case study shows how repeat-pass SAR can support port activity intelligence by highlighting vessel movements and berth changes across Abu Dhabi port areas.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">02</span>SAR data &amp; approach</h2>
+      <div class="callout subtle" style="padding:20px;">
+        <h3 style="font-size:18px;">Repeat-pass SAR change monitoring</h3>
+        <p style="font-size:14.5px;">The source examples use ICEYE SAR material and coherent change detection over port scenes in August 2021. The workflow compares repeated SAR acquisitions over the same operating area to reveal large vessel and infrastructure-related changes.</p>
+        <dl class="spec"><div><dt>Sensor</dt><dd>ICEYE X-band SAR</dd></div><div><dt>Capability</dt><dd>Coherent Change Detection</dd></div><div><dt>Target</dt><dd>Vessel and berth activity</dd></div><div><dt>Area</dt><dd>Al Mina and Zayed Port, Abu Dhabi</dd></div></dl>
+      </div>
+      <p style="margin-top:18px;"><strong><a href="../analytics/coherent_change_detection.html">Coherent Change Detection (CCD)</a></strong> compares phase-stable SAR observations to highlight where a scene has changed between acquisitions. For port monitoring, strong red and green returns can indicate large changes such as vessels leaving, arriving or shifting position. Yellow can highlight more subtle changes, including areas where coherence is lower, while blue and darker areas indicate lower-change background.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">03</span>Port-wide activity screening</h2>
+      <img src="../uploads/usecase_port_activity/page6-before.jpg" alt="Port-wide SAR coherent change detection across Al Mina Port area" style="width:100%;border-radius:var(--radius);border:1px solid var(--border);">
+      <p class="mono-note" style="margin-top:12px;">CCD over the Al Mina Port area. Red indicates large change that has left, green indicates large change that is new, blue indicates low-intensity no-change background, and yellow indicates subtler change.</p>
+      <p>At port scale, CCD gives analysts a rapid screening layer. Areas with clustered red and green returns can be prioritised for closer review because they indicate activity concentrated around berths, terminals, harbour entrances and vessel operating zones. The port-wide view also shows nearby antenna interference, visible as repeated rectangular bands and block-like patches that cut across the scene independently of port geometry. Analysts should separate these artefacts from true vessel, berth or infrastructure change.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">04</span>Zayed Port close-up</h2>
+      <p>The close-up examples show vessel activity in the port from 22 to 26 August 2021, with some vessels entering and others exiting. Displaying adjacent change windows helps analysts distinguish persistent activity areas from individual vessel movements.</p>
+      <div class="grid grid-2" style="margin-top:18px;">
+        <div>
+          <img src="../uploads/usecase_port_activity/page8-before-closeup.jpg" alt="Zayed Port close-up SAR CCD for vessel activity between 22 and 23 August 2021" style="width:100%;border-radius:var(--radius);border:1px solid var(--border);">
+          <p class="mono-note" style="margin-top:10px;">Change detection window: 22-23 August 2021.</p>
+        </div>
+        <div>
+          <img src="../uploads/usecase_port_activity/page8-after-closeup.jpg" alt="Zayed Port close-up SAR CCD for vessel activity between 23 and 24 August 2021" style="width:100%;border-radius:var(--radius);border:1px solid var(--border);">
+          <p class="mono-note" style="margin-top:10px;">Change detection window: 23-24 August 2021.</p>
+        </div>
+      </div>
+      <p style="margin-top:18px;">The close-up makes vessel-scale change easier to interpret. Bright linear and compact signatures around quays and in the harbour basin can be reviewed as candidate vessel arrivals, departures or repositioning events. The two maps also show container movement and terminal activity between the change windows, which can be packaged as analyst annotations or map layers.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">05</span>What this enables</h2>
+      <ul>
+        <li><strong>Independent port visibility:</strong> SAR provides monitoring independent of daylight, cloud cover and haze.</li>
+        <li><strong>Activity prioritisation:</strong> change products help analysts focus on basins, berths and anchorages where activity has changed.</li>
+        <li><strong>Vessel movement cues:</strong> red and green signatures support review of vessels that left, arrived or shifted position between acquisitions.</li>
+        <li><strong>Operational delivery:</strong> outputs can be delivered as annotated imagery, GIS points or polygons, recurring monitoring reports and alert feeds.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="num">06</span>Operational boundaries</h2>
+      <p>CCD is valid where acquisition geometry and scene coherence allow reliable comparison. Port scenes are complex: layover, bright infrastructure, moving water, vessel orientation and timing between acquisitions can all affect interpretation. A production workflow should combine SAR change products with AIS, port asset layers, analyst review and customer activity records where available.</p>
+    </section>
+
+    <div class="callout" style="margin-top:8px;"><div class="kicker">Related</div><h3>Explore further</h3><div class="grid grid-2" style="margin-top:18px;"><a class="card" href="../solutions/maritime.html"><div class="badges"><span class="badge badge-grd">Maritime</span><span class="badge badge-change">Ports</span></div><h3 style="font-size:18px;">Maritime Solutions</h3><span class="card-link">Explore domain <span class="arrow">→</span></span></a><a class="card" href="../analytics/coherent_change_detection.html"><div class="badges"><span class="badge badge-slc">SLC</span><span class="badge badge-img">2 images</span><span class="badge badge-change">change</span></div><h3 style="font-size:18px;">Coherent Change Detection</h3><span class="card-link">Open workflow <span class="arrow">→</span></span></a></div></div>
+
+    <div class="cluster" style="margin-top:40px;"><a class="btn btn-ghost" href="../case-studies.html">← Back to Case Studies</a></div>
+  </div>
+</section>
+
+<footer class="footer"><div class="wrap"><div class="footer-inner">
+<div><a class="brand" href="../index.html"><img class="brand-logo" src="../uploads/sar-knowledge-logo.svg" alt="SAR-Knowledge"><small>SAR</small></a>
+<p class="footer-tag">Part of the <a href="../index.html" target="_blank" rel="noopener">SAR-Knowledge intelligence platform</a> — radar data access and purpose-built analytics, anywhere on Earth.</p></div>
+<nav class="footer-nav"><a href="../what-is-sar.html">What is SAR?</a><a href="../sar-data-products.html">Data Products</a><a href="../sar-providers.html">Providers</a><a href="../case-studies.html">Case Studies</a>
+  <a href="../analytics/index.html">gIQ Platform</a><a href="../use-cases.html">Solutions</a><a href="../index.html" target="_blank" rel="noopener">SAR-Knowledge ↗</a></nav>
+</div><div class="footer-base"><span>© 2026 SAR-Knowledge · SAR Solutions</span><span>Synthetic Aperture Radar · all-weather · day &amp; night</span></div></div></footer>
+<script>document.addEventListener('click',function(e){if(!e.target.closest('#nav-learn')){var dd=document.getElementById('nav-learn');if(dd)dd.classList.remove('open');}});</script>
+</body>
+</html>

@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Supporting Earthquake Response in Venezuela With SAR | SAR-Knowledge Blog</title>
+<meta name="description" content="How SAR-Knowledge supported earthquake response efforts in Venezuela using FORESIGHT SAR imagery, optical comparison and Sentinel-1 interferometric analysis.">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../uploads/sar-knowledge-logo.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="bg-grid"></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../uploads/sar-knowledge-logo.svg" alt="SAR-Knowledge"><small>SAR</small></a>
+    <button class="nav-toggle" aria-label="Menu" onclick="this.nextElementSibling.classList.toggle('open')">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h14M3 10h14M3 14h14"/></svg>
+    </button>
+    <nav class="nav-links">
+      <a href="../use-cases.html">Solutions</a>
+      <a href="../gallery.html">Gallery</a>
+      <a href="../providers/foresight.html">FORESIGHT</a>
+      <a href="../case-studies.html">Case Studies</a>
+  <a href="../analytics/index.html">gIQ Platform</a>
+      <a href="../blog.html" class="active">Blog</a>
+      <div class="nav-dropdown" id="nav-learn">
+        <button onclick="document.getElementById('nav-learn').classList.toggle('open')">Learn <span class="chevron">▾</span></button>
+        <div class="dropdown-menu">
+          <div class="drop-label">Education</div>
+          <a href="../what-is-sar.html">What is SAR?</a>
+          <a href="../sar-data-products.html">Data Products</a>
+          <a href="../sar-providers.html">Providers</a>
+        </div>
+      </div>
+      <a class="ext" href="../index.html" target="_blank" rel="noopener">SAR-Knowledge ↗</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../blog.html">Blog</a><span class="sep">/</span><span class="cur">Venezuela earthquake response</span></div>
+    <div style="margin-top:24px;">
+      <span class="post-tag post-tag-foresight">FORESIGHT</span>
+      <span class="post-tag post-tag-applications">Applications</span>
+    </div>
+    <h1 style="max-width:25ch;margin-top:20px;">Supporting earthquake response in Venezuela with SAR</h1>
+    <div class="blog-meta">
+      <span class="bm-author">SAR-Knowledge SAR Team</span>
+      <span class="bm-sep">·</span>
+      <span class="bm-date">July 2026</span>
+      <span class="bm-sep">·</span>
+      <span class="bm-read">4 min read</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px;">
+  <div class="wrap narrow prose">
+
+    <p class="lede">After the June 2026 earthquake in Venezuela, SAR-Knowledge contributed geospatial analysis products to support emergency response awareness: FORESIGHT SAR interpretation for potential structural impact, optical comparison for visual context, and Sentinel-1 interferometry for regional displacement screening.</p>
+
+    <figure style="max-width:520px;margin:34px auto;">
+      <img class="article-image" src="../uploads/blog/venezuela-earthquake/venezuela-earthquake-card.jpg" width="720" height="900" alt="Supporting earthquake response in Venezuela with FORESIGHT SAR and gIQ interpretation" loading="eager">
+      <figcaption class="mono-note" style="margin-top:12px;">SAR-Knowledge response visual showing how FORESIGHT SAR capture and gIQ interpretation supported earthquake damage assessment.</figcaption>
+    </figure>
+
+    <h2><span class="num">01</span>Why SAR matters after an earthquake</h2>
+
+    <p>Earthquake response teams need information quickly, often before the weather, cloud cover or field access cooperate. SAR is useful in that window because it can collect through cloud and at night, and because radar backscatter can reveal changes in built structures, disturbed surfaces and linear features.</p>
+
+    <p>For this response, the goal was not to replace ground assessment. It was to provide a rapid geospatial layer that could help analysts and responders focus attention on areas where structural impact was plausible and where further validation was needed.</p>
+
+    <div class="callout subtle" style="margin:30px 0;">
+      <div class="kicker">Response role</div>
+      <p>SAR-Knowledge used FORESIGHT SAR imagery as part of a wider interpretation workflow, then paired it with optical context and Sentinel-1 interferometric analysis to support situational awareness.</p>
+    </div>
+
+    <h2><span class="num">02</span>FORESIGHT and optical comparison</h2>
+
+    <p>The first product compared a FORESIGHT SAR Spotlight view with a WorldView-3 optical reference over the same area. The SAR view highlights radar-bright structural signatures and possible damage indicators; the optical view gives analysts a familiar visual baseline for validating what those radar signatures may represent.</p>
+
+    <figure class="article-figure-wide" style="margin:34px 0;">
+      <div class="article-image-pair">
+        <div>
+          <img class="article-image" src="../uploads/blog/venezuela-earthquake/venezuela-foresight-sar-damage.jpg" width="853" height="690" alt="FORESIGHT SAR interpretation view showing potential building damage indicators in Venezuela" loading="lazy">
+          <div class="article-panel-label">FORESIGHT SAR</div>
+        </div>
+        <div>
+          <img class="article-image" src="../uploads/blog/venezuela-earthquake/venezuela-optical-damage.jpg" width="853" height="690" alt="Optical reference view showing corresponding building area in Venezuela" loading="lazy">
+          <div class="article-panel-label">Optical context</div>
+        </div>
+      </div>
+      <figcaption class="mono-note" style="margin-top:12px;">The red box marks a damaged-building signature, including residual geometry and debris-related scattering in SAR, confirmed by the optical view. The blue box marks a healthy-building signature shown with its optical reference for comparison.</figcaption>
+    </figure>
+
+    <p>This comparison is important because each sensor answers a different question. Optical imagery is intuitive but can be limited by acquisition conditions. SAR is less intuitive visually, but it provides a measurement of radar response that can be available when optical collection is constrained.</p>
+
+    <h2><span class="num">03</span>Sentinel-1 interferometric screening</h2>
+
+    <p>SAR-Knowledge also processed Sentinel-1 data into an interferometric phase product using acquisitions from <strong>June 23, 2026</strong> and <strong>June 24, 2026</strong>. The interferogram provides a regional view of phase patterns around the epicentral area and supports broader screening beyond individual building interpretation.</p>
+
+    <figure class="article-figure-medium" style="margin:34px 0;">
+      <img class="article-image" src="../uploads/blog/venezuela-earthquake/venezuela-sentinel1-interferogram.jpg" width="1600" height="904" alt="Sentinel-1 interferometric phase map around earthquake epicenters in Venezuela" loading="lazy">
+      <figcaption class="mono-note" style="margin-top:12px;">Sentinel-1 interferometric phase product processed by SAR-Knowledge. Image dates: June 23, 2026 and June 24, 2026.</figcaption>
+    </figure>
+
+    <p>The two products are complementary. FORESIGHT contributes higher-resolution local interpretation where built structures need attention. Sentinel-1 contributes wider-area context for understanding the regional event footprint.</p>
+
+    <h2><span class="num">04</span>What SAR-Knowledge contributed</h2>
+
+    <p>The response combined three capabilities that matter in post-disaster geospatial work:</p>
+
+    <ul>
+      <li><strong>Tasking and SAR access:</strong> FORESIGHT imagery provided a radar view of affected urban areas.</li>
+      <li><strong>gIQ interpretation:</strong> SAR and optical layers were compared to identify candidate structural impact zones.</li>
+      <li><strong>Multi-source processing:</strong> Sentinel-1 data was processed into an interferometric phase product for regional screening.</li>
+    </ul>
+
+    <p>That combination is the operational value of a SAR platform rather than a single sensor product: direct access to radar imagery, a workflow for interpreting it, and the ability to bring in public or partner datasets when they are the right tool for the scale of the question.</p>
+
+    <div class="callout" style="margin-top:44px;">
+      <div style="display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between;">
+        <div style="max-width:52ch;">
+          <div class="kicker">Related capability</div>
+          <h3>From collection to response products</h3>
+          <p>FORESIGHT and gIQ support rapid analysis workflows for disaster response, infrastructure monitoring and operational intelligence.</p>
+        </div>
+        <div class="cluster">
+          <a class="btn btn-primary" href="../providers/foresight.html">Explore FORESIGHT <span class="arrow">→</span></a>
+          <a class="btn btn-ghost" href="../analytics/index.html">See gIQ analytics <span class="arrow">→</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:56px;">
+      <div class="group-label">Related</div>
+      <div class="grid grid-2" style="margin-top:18px;">
+        <a class="card" href="../analytics/interferogram.html">
+          <div class="badges"><span class="badge badge-slc">SLC</span><span class="badge badge-img">2 images</span><span class="badge badge-interf">interferometry</span></div>
+          <h3>Interferogram Generation</h3>
+          <p>Generate interferometric phase products from repeat-pass SAR acquisitions.</p>
+          <span class="card-link">Open workflow <span class="arrow">→</span></span>
+        </a>
+        <a class="card" href="../providers/foresight.html">
+          <div class="icon-chip">SAT</div>
+          <h3>FORESIGHT Imaging Modes</h3>
+          <p>Resolution, scene size and operational fit across the FORESIGHT mode set.</p>
+          <span class="card-link">Explore modes <span class="arrow">→</span></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="cluster" style="margin-top:48px;">
+      <a class="btn btn-ghost" href="../blog.html">← Back to Blog</a>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer"><div class="wrap"><div class="footer-inner">
+<div><a class="brand" href="../index.html"><img class="brand-logo" src="../uploads/sar-knowledge-logo.svg" alt="SAR-Knowledge"><small>SAR</small></a>
+<p class="footer-tag">Part of the <a href="../index.html" target="_blank" rel="noopener">SAR-Knowledge intelligence platform</a> — radar data access and purpose-built analytics, anywhere on Earth.</p></div>
+<div style="display:flex;gap:40px;flex-wrap:wrap;">
+  <div>
+    <div class="footer-col-label">Solutions</div>
+    <nav class="footer-nav" style="flex-direction:column;gap:6px;">
+      <a href="../use-cases.html">Use Cases</a>
+      <a href="../gallery.html">SAR Gallery</a>
+      <a href="../case-studies.html">Case Studies</a>
+  <a href="../analytics/index.html">gIQ Platform</a>
+      <a href="../providers/foresight.html">FORESIGHT</a>
+    </nav>
+  </div>
+  <div>
+    <div class="footer-col-label">Learn</div>
+    <nav class="footer-nav" style="flex-direction:column;gap:6px;">
+      <a href="../what-is-sar.html">What is SAR?</a>
+      <a href="../sar-data-products.html">Data Products</a>
+      <a href="../sar-providers.html">Providers</a>
+      <a href="../index.html" target="_blank" rel="noopener">SAR-Knowledge ↗</a>
+    </nav>
+  </div>
+</div>
+</div><div class="footer-base"><span>© 2026 SAR-Knowledge · SAR Solutions</span><span>Synthetic Aperture Radar · all-weather · day &amp; night</span></div></div></footer>
+
+<script>
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('#nav-learn')) {
+      var dd = document.getElementById('nav-learn');
+      if (dd) dd.classList.remove('open');
+    }
+  });
+</script>
+</body>
+</html>

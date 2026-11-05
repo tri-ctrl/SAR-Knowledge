@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FORESIGHT Imaging Modes — SAR-Knowledge SAR Constellation</title>
+<meta name="description" content="FORESIGHT imaging modes: Spot, Spot Fine, SLEA, Dwell, Dwell Fine, Dwell Precise, Strip and Scan — resolution, scene size and what each mode is best for.">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .page-layout { display: grid; grid-template-columns: 200px minmax(0,760px); gap: 56px; align-items: start; }
+  .page-toc { position: sticky; top: 90px; display: flex; flex-direction: column; gap: 1px; align-self: start; max-height: calc(100vh - 120px); overflow-y: auto; }
+  .page-toc-label {
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px;
+  }
+  .page-toc a {
+    font-family: var(--font-mono); font-size: 12.5px; color: var(--text-muted); text-decoration: none;
+    padding: 6px 0 6px 12px; border-left: 2px solid var(--border); line-height: 1.4;
+    transition: color .15s, border-color .15s;
+  }
+  .page-toc a:hover { color: var(--text); border-color: var(--border-hi); }
+  .page-toc a.active { color: var(--accent); border-color: var(--accent); }
+  @media (max-width: 980px) {
+    .page-layout { grid-template-columns: 1fr; }
+    .page-toc { display: none; }
+  }
+</style>
+<link rel="icon" href="../uploads/sar-knowledge-logo.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="bg-grid"></div>
+<header class="nav"><div class="nav-inner">
+<a class="brand" href="../index.html"><img class="brand-logo" src="../uploads/sar-knowledge-logo.svg" alt="SAR-Knowledge"><small>SAR</small></a>
+<button class="nav-toggle" aria-label="Menu" onclick="this.nextElementSibling.classList.toggle('open')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+<nav class="nav-links">
+      <a href="../use-cases.html">Solutions</a>
+      <a href="../gallery.html">Gallery</a>
+      <a href="../providers/foresight.html" class="active">FORESIGHT</a>
+      <a href="../case-studies.html">Case Studies</a>
+  <a href="../analytics/index.html">gIQ Platform</a>
+      <a href="../blog.html">Blog</a>
+      <div class="nav-dropdown" id="nav-learn">
+        <button onclick="document.getElementById('nav-learn').classList.toggle('open')">Learn <span class="chevron">▾</span></button>
+        <div class="dropdown-menu">
+          <div class="drop-label">Education</div>
+          <a href="../what-is-sar.html">What is SAR?</a>
+          <a href="../sar-data-products.html">Data Products</a>
+          <a href="../sar-providers.html">Providers</a>
+        </div>
+      </div>
+      <a class="ext" href="../index.html" target="_blank" rel="noopener">SAR-Knowledge ↗</a>
+    </nav>
+</div></header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../sar-providers.html">Providers</a><span class="sep">/</span><span class="cur">FORESIGHT</span></div>
+    <div class="badges" style="margin-top:20px;"><span class="badge" style="color:var(--accent);">X-band</span><span class="badge" style="color:var(--b-slc);">up to 25 cm</span><span class="badge" style="color:var(--b-change);">rapid revisit</span></div>
+    <h1>FORESIGHT Imaging Modes</h1>
+    <p class="lead">SAR-Knowledge's X-band SAR constellation supports eight imaging modes spanning the full resolution-coverage trade-off — from sub-metre Spotlight and Dwell to wide-area Scan. Choose the mode that fits the task; the analytics pipeline handles the rest.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:10px;">
+  <div class="wrap">
+    <div class="page-layout">
+      <nav class="page-toc" aria-label="Table of contents">
+        <div class="page-toc-label">On this page</div>
+        <a href="#mode-overview">01 Mode overview</a>
+        <a href="#mode-spot">02 Spot</a>
+        <a href="#mode-spot-fine">03 Spot Fine</a>
+        <a href="#mode-slea">04 Spot Extended Area</a>
+        <a href="#mode-dwell">05 Dwell</a>
+        <a href="#mode-dwell-fine">06 Dwell Fine</a>
+        <a href="#mode-dwell-precise">07 Dwell Precise</a>
+        <a href="#mode-strip">08 Strip</a>
+        <a href="#mode-scan">09 Scan</a>
+        <a href="#product-formats">10 Product formats</a>
+      </nav>
+      <div class="prose">
+
+    <section>
+      <h2 id="mode-overview"><span class="num">01</span>Mode overview</h2>
+      <p>Every SAR acquisition starts with a mode choice. Higher resolution means a smaller scene; wider coverage means coarser detail. The table below summarises all eight FORESIGHT modes.</p>
+      <div class="table-wrap" style="margin-top:20px;">
+        <table class="data">
+          <thead><tr><th>Mode</th><th>Resolution</th><th>Scene size</th><th>Looks</th><th>Best for</th></tr></thead>
+          <tbody>
+            <tr class="row-link" onclick="location.hash='mode-spot'" style="cursor:pointer;"><td><a href="#mode-spot">Spot</a></td><td>1 m</td><td>5 &times; 5 km</td><td>4</td><td>Site monitoring, infrastructure</td></tr>
+            <tr class="row-link" onclick="location.hash='mode-spot-fine'" style="cursor:pointer;"><td><a href="#mode-spot-fine">Spot Fine</a></td><td>0.5 m</td><td>5 &times; 5 km</td><td>5</td><td>Detailed target characterisation</td></tr>
+            <tr class="row-link" onclick="location.hash='mode-slea'" style="cursor:pointer;"><td><a href="#mode-slea">Spot Extended Area</a></td><td>1 m</td><td>15 &times; 15 km</td><td>2</td><td>Wider spotlight coverage</td></tr>
+            <tr class="row-link" onclick="location.hash='mode-dwell'" style="cursor:pointer;"><td><a href="#mode-dwell">Dwell</a></td><td>1 m</td><td>5 &times; 5 km</td><td>20</td><td>High-SNR imaging</td></tr>
+            <tr class="row-link" onclick="location.hash='mode-dwell-fine'" style="cursor:pointer;"><td><a href="#mode-dwell-fine">Dwell Fine</a></td><td>0.5 m</td><td>5 &times; 5 km</td><td>10</td><td>Fine detail with good SNR</td></tr>
+            <tr class="row-link" onclick="location.hash='mode-dwell-precise'" style="cursor:pointer;"><td><a href="#mode-dwell-precise">Dwell Precise</a></td><td>0.25 m</td><td>5 &times; 5 km</td><td>5</td><td>Maximum detail</td></tr>
+            <tr class="row-link" onclick="location.hash='mode-strip'" style="cursor:pointer;"><td><a href="#mode-strip">Strip</a></td><td>3 m</td><td>30 &times; 50 km</td><td>1</td><td>Corridor mapping, regional coverage</td></tr>
+            <tr class="row-link" onclick="location.hash='mode-scan'" style="cursor:pointer;"><td><a href="#mode-scan">Scan</a></td><td>15 m</td><td>100 &times; 100 km</td><td>1</td><td>Wide-area monitoring, maritime</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mono-note" style="margin-top:14px;">Resolution values are ground range &times; azimuth. Scene sizes are nominal; Strip and Scan can be extended along-track up to 840 km.</p>
+    </section>
+
+    <hr class="divider" style="margin:40px 0;">
+
+    <!-- ===== SPOTLIGHT MODES ===== -->
+    <p class="group-label">Spotlight modes</p>
+
+    <figure style="margin:12px 0 28px;">
+      <div id="sar-spot-animation" style="width:100%;max-width:600px;display:block;margin:0 auto;">
+      <svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;" role="img" aria-label="Spotlight imaging mode animation">
+        <title>Spotlight mode animation</title>
+        <desc>The satellite flies along its orbit while its beam continuously steers back to illuminate the same fixed target box, building a longer synthetic aperture until a look is acquired.</desc>
+        <polygon points="70,248 210,168 510,198 370,278" fill="rgba(14,20,38,0.4)" stroke="#2a3652" stroke-width="1"/>
+        <polygon id="spotFootprint" points="236,232 275,209 344,216 305,239" fill="rgba(45,212,255,0.18)" stroke="#2396f0" stroke-width="1.2"/>
+        <text x="232" y="258" fill="#2396f0" font-family="Verdana, Geneva, sans-serif" font-size="9" font-weight="500">5KM</text>
+        <text x="330" y="203" fill="#2396f0" font-family="Verdana, Geneva, sans-serif" font-size="9" font-weight="500">5KM</text>
+        <path id="spotFlightGuide" d="M470,30 L125,138" fill="none" stroke="#607080" stroke-width="1.2"/>
+        <polygon points="127,132 112,142 130,142" fill="#607080"/>
+        <text x="380" y="60" fill="#85969F" font-family="Verdana, Geneva, sans-serif" font-size="9" transform="rotate(-12,380,60)">~10s arc</text>
+        <path id="spotAperturePath" d="M470,30 L125,138" fill="none" stroke="#2396f0" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+        <line id="spotBeam1" x1="470" y1="30" x2="236" y2="232" stroke="#f4a23b" stroke-width="1" stroke-dasharray="5,3"/>
+        <line id="spotBeam2" x1="470" y1="30" x2="344" y2="216" stroke="#f4a23b" stroke-width="1" stroke-dasharray="5,3"/>
+        <g id="spotSat" transform="translate(470,30)">
+          <polygon points="0,-7 6,-3.5 6,3.5 0,7 -6,3.5 -6,-3.5" fill="#131b30" stroke="#b4bfd4" stroke-width="1.2"/>
+          <rect x="-20" y="-4" width="13" height="8" rx="1" fill="none" stroke="#b4bfd4" stroke-width="0.8"/>
+          <rect x="7" y="-4" width="13" height="8" rx="1" fill="none" stroke="#b4bfd4" stroke-width="0.8"/>
+        </g>
+        <text id="spotStatus" x="300" y="20" text-anchor="middle" font-family="Verdana, Geneva, sans-serif" font-size="11" font-weight="500" fill="#85969F" letter-spacing="0.06em">TRACKING TARGET</text>
+        <text x="52" y="268" fill="#85969F" font-family="Verdana, Geneva, sans-serif" font-size="10" letter-spacing="0.1em">RANGE</text>
+        <text x="385" y="295" fill="#85969F" font-family="Verdana, Geneva, sans-serif" font-size="10" letter-spacing="0.1em">AZIMUTH</text>
+      </svg>
+      <script>
+      (function(){
+        var root=document.getElementById('sar-spot-animation');
+        var guide=root.querySelector('#spotFlightGuide');
+        var aperture=root.querySelector('#spotAperturePath');
+        var sat=root.querySelector('#spotSat');
+        var beam1=root.querySelector('#spotBeam1');
+        var beam2=root.querySelector('#spotBeam2');
+        var footprint=root.querySelector('#spotFootprint');
+        var status=root.querySelector('#spotStatus');
+        var len=guide.getTotalLength();
+        var travel=2800, pause=600, cycle=travel+pause;
+        var reduced=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        aperture.style.strokeDasharray=len;
+        function setT(t, flashing){
+          var p=guide.getPointAtLength(t*len);
+          sat.setAttribute('transform','translate('+p.x+','+p.y+')');
+          beam1.setAttribute('x1',p.x); beam1.setAttribute('y1',p.y);
+          beam2.setAttribute('x1',p.x); beam2.setAttribute('y1',p.y);
+          aperture.style.strokeDashoffset = len*(1-t);
+          if(flashing){
+            footprint.setAttribute('fill','rgba(45,212,255,0.4)');
+            footprint.setAttribute('stroke-width','2');
+            status.setAttribute('fill','#2396f0');
+            status.textContent='LOOK ACQUIRED';
+          } else {
+            footprint.setAttribute('fill','rgba(45,212,255,0.18)');
+            footprint.setAttribute('stroke-width','1.2');
+            status.setAttribute('fill','#85969F');
+            status.textContent='TRACKING TARGET';
+          }
+        }
+        if(reduced){ setT(1,true); return; }
+        var startTs=null;
+        function frame(ts){
+          if(startTs===null) startTs=ts;
+          var cyclePos=(ts-startTs)%cycle;
+          if(cyclePos<travel){ setT(cyclePos/travel, false); }
+          else { setT(1, true); }
+          requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      })();
+      </script>
+      </div>
+      <figcaption class="mono-note" style="margin-top:8px;">Spot / Spot Fine mode. The satellite illuminates the same target from multiple positions along its orbit, building a longer synthetic aperture. Watch the beam track the target as the satellite advances.</figcaption>
+    </figure>
+
+    <section>
+      <h2 id="mode-spot"><span class="num">02</span>Spot</h2>
+      <p>The standard Spotlight mode. The antenna steers to dwell on the target, building a longer synthetic aperture for <strong>1 m resolution</strong> over a <strong>5 &times; 5 km</strong> scene.</p>
+      <dl class="spec">
+        <div><dt>Resolution (az &times; rg)</dt><dd>&lt; 1 m &times; 1 m</dd></div>
+        <div><dt>Scene size</dt><dd>5 &times; 5 km</dd></div>
+        <div><dt>Number of looks</dt><dd>4</dd></div>
+        <div><dt>Incidence angle</dt><dd>20&ndash;40&deg;</dd></div>
+        <div><dt>Geospatial accuracy</dt><dd>6 m RMSE</dd></div>
+        <div><dt>Collection duration</dt><dd>~10 s</dd></div>
+      </dl>
+    </section>
+
+    <section>
+      <h2 id="mode-spot-fine"><span class="num">03</span>Spot Fine</h2>
+      <p>Doubles the resolution to <strong>0.5 m</strong> while keeping the same 5 &times; 5 km footprint. Five azimuth looks maintain good image quality.</p>
+      <dl class="spec">
+        <div><dt>Resolution (az &times; rg)</dt><dd>&lt; 0.5 m &times; 0.5 m</dd></div>
+        <div><dt>Scene size</dt><dd>5 &times; 5 km</dd></div>
+        <div><dt>Number of looks</dt><dd>5</dd></div>
+        <div><dt>Incidence angle</dt><dd>20&ndash;40&deg;</dd></div>
+        <div><dt>Geospatial accuracy</dt><dd>6 m RMSE</dd></div>
+        <div><dt>Collection duration</dt><dd>~15 s</dd></div>
+      </dl>
+    </section>
+
+    <section>
+      <h2 id="mode-slea"><span class="num">04</span>Spot Extended Area (SLEA)</h2>
+      <p>Same 1 m resolution as standard Spot, but covers a much larger <strong>15 &times; 15 km</strong> scene. Fewer looks (2) trade radiometric smoothness for geographic coverage.</p>
+      <figure style="margin:12px 0 28px;">
+        <div id="sar-slea-animation" style="width:100%;max-width:600px;display:block;margin:0 auto;">
+        <svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;" role="img" aria-label="Spot Extended Area imaging mode animation">
+          <title>Spot Extended Area (SLEA) mode animation</title>
+          <desc>The satellite tracks a target box three times wider than standard Spot mode, trading fewer looks for a much larger 15 by 15 kilometre scene.</desc>
+          <polygon points="70,248 210,168 510,198 370,278" fill="rgba(14,20,38,0.4)" stroke="#2a3652" stroke-width="1"/>
+          <polygon id="sleaFootprint" points="127,247 244,180 453,201 336,268" fill="rgba(45,212,255,0.18)" stroke="#2396f0" stroke-width="1.2"/>
+          <polygon points="236,232 275,209 344,216 305,239" fill="none" stroke="#607080" stroke-width="1" stroke-dasharray="3,2"/>
+          <text x="132" y="264" fill="#2396f0" font-family="Verdana, Geneva, sans-serif" font-size="9" font-weight="500">SLEA: 15KM</text>
+          <text x="272" y="203" fill="#85969F" font-family="Verdana, Geneva, sans-serif" font-size="8" font-weight="500">SPOT: 5KM</text>
+          <path id="sleaFlightGuide" d="M480,18 L135,148" fill="none" stroke="#607080" stroke-width="1.2"/>
+          <polygon points="137,142 122,153 141,151" fill="#607080"/>
+          <path id="sleaAperturePath" d="M480,18 L135,148" fill="none" stroke="#2396f0" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+          <line id="sleaBeam1" x1="480" y1="18" x2="127" y2="247" stroke="#f4a23b" stroke-width="1" stroke-dasharray="5,3"/>
+          <line id="sleaBeam2" x1="480" y1="18" x2="453" y2="201" stroke="#f4a23b" stroke-width="1" stroke-dasharray="5,3"/>
+          <g id="sleaSat" transform="translate(480,18)">
+            <polygon points="0,-7 6,-3.5 6,3.5 0,7 -6,3.5 -6,-3.5" fill="#131b30" stroke="#b4bfd4" stroke-width="1.2"/>
+            <rect x="-20" y="-4" width="13" height="8" rx="1" fill="none" stroke="#b4bfd4" stroke-width="0.8"/>
+            <rect x="7" y="-4" width="13" height="8" rx="1" fill="none" stroke="#b4bfd4" stroke-width="0.8"/>
+          </g>
+          <text id="sleaStatus" x="300" y="18" text-anchor="middle" font-family="Verdana, Geneva, sans-serif" font-size="11" font-weight="500" fill="#85969F" letter-spacing="0.06em">TRACKING WIDE AREA</text>
+          <text x="52" y="272" fill="#85969F" font-family="Verdana, Geneva, sans-serif" font-size="10" letter-spacing="0.1em">RANGE</text>
+          <text x="385" y="295" fill="#85969F" font-family="Verdana, Geneva, sans-serif" font-size="10" letter-spacing="0.1em">AZIMUTH</text>
+        </svg>
+        <script>
+        (function(){
+          var root=document.getElementById('sar-slea-animation');
+          var guide=root.querySelector('#sleaFlightGuide');
+          var aperture=root.querySelector('#sleaAperturePath');
+          var sat=root.querySelector('#sleaSat');
+          var beam1=root.querySelector('#sleaBeam1');
+          var beam2=root.querySelector('#sleaBeam2');
+          var footprint=root.querySelector('#sleaFootprint');
+          var status=root.querySelector('#sleaStatus');
+          var len=guide.getTotalLength();
+          var travel=2600, pause=500, cycle=travel+pause;
+          var reduced=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          aperture.style.strokeDasharray=len;
+          function setT(t, flashing){
+            var p=guide.getPointAtLength(t*len);
+            sat.setAttribute('transform','translate('+p.x+','+p.y+')');
+            beam1.setAttribute('x1',p.x); beam1.setAttribute('y1',p.y);
+            beam2.setAttribute('x1',p.x); beam2.setAttribute('y1',p.y);
+            aperture.style.strokeDashoffset = len*(1-t);
+            if(flashing){
+              footprint.setAttribute('fill','rgba(45,212,255,0.4)');
+              footprint.setAttribute('stroke-width','2');
+              status.setAttribute('fill','#2396f0');
+              status.textContent='LOOK ACQUIRED · WIDE COVERAGE';
+            } else {
+              footprint.setAttribute('fill','rgba(45,212,255,0.18)');
+              footprint.setAttribute('stroke-width','1.2');
+              status.setAttribute('fill','#85969F');
+              status.textContent='TRACKING WIDE AREA';
+            }
+          }
+          if(reduced){ setT(1,true); return; }
+          var startTs=null;
+          function frame(ts){
+            if(startTs===null) startTs=ts;
+            var cyclePos=(ts-startTs)%cycle;
+            if(cyclePos<travel){ setT(cyclePos/travel, false); }
+            else { setT(1, true); }
+            requestAnimationFrame(frame);
+          }
+          requestAnimationFrame(frame);
+        })();
+        </script>
+        </div>
+        <figcaption class="mono-note" style="margin-top:8px;">Spot Extended Area. The dashed box shows standard Spot's 5 &times; 5 km footprint for scale &mdash; SLEA covers roughly nine times the area, with fewer looks (2 vs 4).</figcaption>
+      </figure>
+      <dl class="spec">
+        <div><dt>Resolution (az &times; rg)</dt><dd>&lt; 1 m &times; 1 m</dd></div>
+        <div><dt>Scene size</dt><dd>15 &times; 15 km</dd></div>
+        <div><dt>Number of looks</dt><dd>2</dd></div>
+        <div><dt>Incidence angle</dt><dd>20&ndash;40&deg;</dd></div>
+        <div><dt>Geospatial accuracy</dt><dd>6 m RMSE</dd></div>
+      </dl>
+    </section>
+
+    <hr class="divider" style="margin:40px 0;">
+
+    <!-- ===== DWELL MODES ===== -->
+    <p class="group-label">Dwell modes</p>
+
+    <figure style="margin:12px 0 28px;">
+      <div id="sar-dwell-animation" style="width:100%;max-width:600px;display:block;margin:0 auto;">
+      <svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;" role="img" aria-label="Dwell imaging mode animation">
+        <title>Dwell mode animation</title>
+        <desc>The satellite tracks the same target over a longer arc than Spotlight mode, accumulating more looks and higher signal-to-noise before completing the collection.</desc>
+        <polygon points="70,248 210,168 510,198 370,278" fill="rgba(14,20,38,0.4)" stroke="#2a3652" stroke-width="1"/>
+        <polygon id="dwellFootprint" points="236,232 275,209 344,216 305,239" fill="rgba(45,212,255,0.18)" stroke="#2396f0" stroke-width="1.2"/>
+        <text x="232" y="258" fill="#2396f0" font-family="Verdana, Geneva, sans-serif" font-size="9" font-weight="500">5KM</text>
+        <text x="330" y="203" fill="#2396f0" font-family="Verdana, Geneva, sans-serif" font-size="9" font-weight="500">5KM</text>
+        <path id="dwellFlightGuide" d="M470,28 L100,152" fill="none" stroke="#607080" stroke-width="1.2"/>
+        <polygon points="102,146 87,156 105,155" fill="#607080"/>
+        <path id="dwellAperturePath" d="M470,28 L100,152" fill="none" stroke="#2396f0" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+        <text x="360" y="52" fill="#85969F" font-family="Verdana, Geneva, sans-serif" font-size="9" transform="rotate(-12,360,52)">~25s arc</text>
+        <line id="dwellBeam1" x1="470" y1="28" x2="236" y2="232" stroke="#f4a23b" stroke-width="1" stroke-dasharray="5,3"/>
+        <line id="dwellBeam2" x1="470" y1="28" x2="344" y2="216" stroke="#f4a23b" stroke-width="1" stroke-dasharray="5,3"/>
+        <g id="dwellSat" transform="translate(470,28)">
+          <polygon points="0,-7 6,-3.5 6,3.5 0,7 -6,3.5 -6,-3.5" fill="#131b30" stroke="#b4bfd4" stroke-width="1.2"/>
+          <rect x="-20" y="-4" width="13" height="8" rx="1" fill="none" stroke="#b4bfd4" stroke-width="0.8"/>
+          <rect x="7" y="-4" width="13" height="8" rx="1" fill="none" stroke="#b4bfd4" stroke-width="0.8"/>
+        </g>
+        <text id="dwellStatus" x="300" y="20" text-anchor="middle" font-family="Verdana, Geneva, sans-serif" font-size="11" font-weight="500" fill="#85969F" letter-spacing="0.06em">DWELLING ON TARGET</text>
+        <text x="52" y="268" fill="#85969F" font-family="Verdana, Geneva, sans-serif" font-size="10" letter-spacing="0.1em">RANGE</text>
+        <text x="385" y="295" fill="#85969F" font-family="Verdana, Geneva, sans-serif" font-size="10" letter-spacing="0.1em">AZIMUTH</text>
+      </svg>
+      <script>
+      (function(){
+        var root=document.getElementById('sar-dwell-animation');
+        var guide=root.querySelector('#dwellFlightGuide');
+        var aperture=root.querySelector('#dwellAperturePath');
+        var sat=root.querySelector('#dwellSat');
+        var beam1=root.querySelector('#dwellBeam1');
+        var beam2=root.querySelector('#dwellBeam2');
+        var footprint=root.querySelector('#dwellFootprint');
+        var status=root.querySelector('#dwellStatus');
+        var len=guide.getTotalLength();
+        var travel=7000, pause=900, cycle=travel+pause;
+        var reduced=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        aperture.style.strokeDasharray=len;
+        function setT(t, flashing){
+          var p=guide.getPointAtLength(t*len);
+          sat.setAttribute('transform','translate('+p.x+','+p.y+')');
+          beam1.setAttribute('x1',p.x); beam1.setAttribute('y1',p.y);
+          beam2.setAttribute('x1',p.x); beam2.setAttribute('y1',p.y);
+          aperture.style.strokeDashoffset = len*(1-t);
+          if(flashing){
+            footprint.setAttribute('fill','rgba(45,212,255,0.4)');
+            footprint.setAttribute('stroke-width','2');
+            status.setAttribute('fill','#2396f0');
+            status.textContent='LOOK ACQUIRED · HIGH SNR';
+          } else {
+            footprint.setAttribute('fill','rgba(45,212,255,0.18)');
+            footprint.setAttribute('stroke-width','1.2');
+            status.setAttribute('fill','#85969F');
+            status.textContent='DWELLING ON TARGET';
+          }
+        }
+        if(reduced){ setT(1,true); return; }
+        var startTs=null;
+        function frame(ts){
+          if(startTs===null) startTs=ts;
+          var cyclePos=(ts-startTs)%cycle;
+          if(cyclePos<travel){ setT(cyclePos/travel, false); }
+          else { setT(1, true); }
+          requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      })();
+      </script>
+      </div>
+      <figcaption class="mono-note" style="margin-top:8px;">Dwell mode. Similar to Spot but with a longer collection arc (~25 s), yielding more looks and higher signal-to-noise. The longer cyan trail shows the extra dwell time building the aperture.</figcaption>
+    </figure>
+
+    <section>
+      <h2 id="mode-dwell"><span class="num">05</span>Dwell</h2>
+      <p>Like Spot but with a <strong>longer collection time (~25 s)</strong>, producing 20 azimuth looks at 1 m resolution. The extra looks significantly boost signal-to-noise ratio, making Dwell ideal when radiometric quality matters as much as spatial detail.</p>
+      <dl class="spec">
+        <div><dt>Resolution (az &times; rg)</dt><dd>&lt; 1 m &times; 1 m</dd></div>
+        <div><dt>Scene size</dt><dd>5 &times; 5 km</dd></div>
+        <div><dt>Number of looks</dt><dd>20</dd></div>
+        <div><dt>Incidence angle</dt><dd>20&ndash;40&deg;</dd></div>
+        <div><dt>Geospatial accuracy</dt><dd>6 m RMSE</dd></div>
+        <div><dt>Collection duration</dt><dd>~25 s</dd></div>
+      </dl>
+    </section>
+
+    <section>
+      <h2 id="mode-dwell-fine"><span class="num">06</span>Dwell Fine</h2>
+      <p><strong>0.5 m resolution</strong> with 10 azimuth looks from a 25 s collection. Combines fine spatial detail with strong radiometric performance.</p>
+      <dl class="spec">
+        <div><dt>Resolution (az &times; rg)</dt><dd>&lt; 0.5 m &times; 0.5 m</dd></div>
+        <div><dt>Scene size</dt><dd>5 &times; 5 km</dd></div>
+        <div><dt>Number of looks</dt><dd>10</dd></div>
+        <div><dt>Incidence angle</dt><dd>20&ndash;40&deg;</dd></div>
+        <div><dt>Geospatial accuracy</dt><dd>6 m RMSE</dd></div>
+        <div><dt>Collection duration</dt><dd>~25 s</dd></div>
+      </dl>
+    </section>
+
+    <section>
+      <h2 id="mode-dwell-precise"><span class="num">07</span>Dwell Precise</h2>
+      <p>The finest resolution available: <strong>0.25 m</strong> with 5 looks. The narrower incidence angle range (20&ndash;33&deg;) constrains tasking geometry but delivers maximum spatial detail.</p>
+      <dl class="spec">
+        <div><dt>Resolution (az &times; rg)</dt><dd>&lt; 0.25 m &times; 0.25 m</dd></div>
+        <div><dt>Scene size</dt><dd>5 &times; 5 km</dd></div>
+        <div><dt>Number of looks</dt><dd>5</dd></div>
+        <div><dt>Incidence angle</dt><dd>20&ndash;33&deg;</dd></div>
+        <div><dt>Geospatial accuracy</dt><dd>6 m RMSE</dd></div>
+        <div><dt>Collection duration</dt><dd>~25 s</dd></div>
+      </dl>
+    </section>
+
+    <hr class="divider" style="margin:40px 0;">
+
+    <!-- ===== STRIP MODE ===== -->
+    <p class="group-label">Strip mode</p>
+
+    <figure style="margin:12px 0 28px;">
+      <div id="sar-strip-animation" style="width:100%;max-width:600px;display:block;margin:0 auto;">
+      <svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;" role="img" aria-label="Strip imaging mode animation">
+        <title>Strip mode animation</title>
+        <desc>The antenna points at a fixed angle while the satellite flies forward, painting a continuous strip on the ground that grows behind it until the pass is complete.</desc>
+        <polygon points="70,248 210,168 510,198 370,278" fill="rgba(14,20,38,0.4)" stroke="#2a3652" stroke-width="1"/>
+        <polygon id="stripFootprint" points="429,244 463,224 463,224 429,244" fill="rgba(45,212,255,0.18)" stroke="#2396f0" stroke-width="1"/>
+        <text id="stripSceneLabel" x="290" y="258" fill="#2396f0" font-family="Verdana, Geneva, sans-serif" font-size="9" font-weight="500" text-anchor="middle" opacity="0">&gt;30KM</text>
+        <path id="stripFlightGuide" d="M430,45 L170,110" fill="none" stroke="#607080" stroke-width="1.2"/>
+        <polygon points="173,104 156,113 175,114" fill="#607080"/>
+        <g id="stripSat" transform="translate(430,45)">
+          <polygon points="0,-7 6,-3.5 6,3.5 0,7 -6,3.5 -6,-3.5" fill="#131b30" stroke="#b4bfd4" stroke-width="1.2"/>
+          <rect x="-20" y="-4" width="13" height="8" rx="1" fill="none" stroke="#b4bfd4" stroke-width="0.8"/>
+          <rect x="7" y="-4" width="13" height="8" rx="1" fill="none" stroke="#b4bfd4" stroke-width="0.8"/>
+        </g>
+        <line id="stripBeam1" x1="430" y1="45" x2="429" y2="244" stroke="#f4a23b" stroke-width="1" stroke-dasharray="5,3"/>
+        <line id="stripBeam2" x1="430" y1="45" x2="463" y2="224" stroke="#f4a23b" stroke-width="1" stroke-dasharray="5,3"/>
+        <text id="stripStatus" x="300" y="20" text-anchor="middle" font-family="Verdana, Geneva, sans-serif" font-size="11" font-weight="500" fill="#85969F" letter-spacing="0.06em">PAINTING STRIP</text>
+        <text x="52" y="268" fill="#85969F" font-family="Verdana, Geneva, sans-serif" font-size="10" letter-spacing="0.1em">RANGE</text>
+        <text x="385" y="295" fill="#85969F" font-family="Verdana, Geneva, sans-serif" font-size="10" letter-spacing="0.1em">AZIMUTH</text>
+      </svg>
+      <script>
+      (function(){
+        var root=document.getElementById('sar-strip-animation');
+        var guide=root.querySelector('#stripFlightGuide');
+        var sat=root.querySelector('#stripSat');
+        var beam1=root.querySelector('#stripBeam1');
+        var beam2=root.querySelector('#stripBeam2');
+        var footprint=root.querySelector('#stripFootprint');
+        var sceneLabel=root.querySelector('#stripSceneLabel');
+        var status=root.querySelector('#stripStatus');
+        var len=guide.getTotalLength();
+        var p1=[130,214], p2=[165,194], p3=[463,224], p4=[429,244];
+        function lerp(a,b,t){ return [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t]; }
+        var travel=3800, hold=500, fade=500, cycle=travel+hold+fade;
+        var reduced=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        function setT(t, opacity, label){
+          var sp=guide.getPointAtLength(t*len);
+          sat.setAttribute('transform','translate('+sp.x+','+sp.y+')');
+          var top=lerp(p3,p2,t), bottom=lerp(p4,p1,t);
+          beam1.setAttribute('x1',sp.x); beam1.setAttribute('y1',sp.y);
+          beam1.setAttribute('x2',bottom[0]); beam1.setAttribute('y2',bottom[1]);
+          beam2.setAttribute('x1',sp.x); beam2.setAttribute('y1',sp.y);
+          beam2.setAttribute('x2',top[0]); beam2.setAttribute('y2',top[1]);
+          footprint.setAttribute('points', bottom[0]+','+bottom[1]+' '+top[0]+','+top[1]+' '+p3[0]+','+p3[1]+' '+p4[0]+','+p4[1]);
+          footprint.setAttribute('opacity', opacity);
+          sceneLabel.setAttribute('opacity', t>=1 ? opacity : 0);
+          status.textContent=label;
+          status.setAttribute('fill', t>=1 ? '#2396f0' : '#85969F');
+        }
+        if(reduced){ setT(1,1,'STRIP COMPLETE'); return; }
+        var startTs=null;
+        function frame(ts){
+          if(startTs===null) startTs=ts;
+          var cyclePos=(ts-startTs)%cycle;
+          if(cyclePos<travel){ setT(cyclePos/travel, 1, 'PAINTING STRIP'); }
+          else if(cyclePos<travel+hold){ setT(1, 1, 'STRIP COMPLETE'); }
+          else { setT(1, 1-((cyclePos-travel-hold)/fade), 'STRIP COMPLETE'); }
+          requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      })();
+      </script>
+      </div>
+      <figcaption class="mono-note" style="margin-top:8px;">Strip mode. The antenna points in a fixed direction, painting a continuous strip as the satellite flies.</figcaption>
+    </figure>
+
+    <section>
+      <h2 id="mode-strip"><span class="num">08</span>Strip</h2>
+      <p>In Stripmap mode the antenna points in a fixed direction, painting a <strong>continuous strip</strong> as the satellite flies. Resolution is moderate at <strong>3 m</strong>, but the strip covers <strong>30 &times; 50 km</strong> — extendable up to 840 km along-track.</p>
+      <dl class="spec">
+        <div><dt>Resolution (az &times; rg)</dt><dd>&lt; 3 m &times; 3 m</dd></div>
+        <div><dt>Scene size</dt><dd>30 &times; 50 km (up to 30 &times; 840 km)</dd></div>
+        <div><dt>Number of looks</dt><dd>1</dd></div>
+        <div><dt>Incidence angle</dt><dd>15&ndash;35&deg;</dd></div>
+        <div><dt>Geospatial accuracy</dt><dd>6 m RMSE</dd></div>
+        <div><dt>Collection duration</dt><dd>10&ndash;120 s</dd></div>
+      </dl>
+    </section>
+
+    <hr class="divider" style="margin:40px 0;">
+
+    <!-- ===== SCAN MODE ===== -->
+    <p class="group-label">Scan mode</p>
+
+    <figure style="margin:12px 0 28px;">
+      <div id="sar-scan-animation" style="width:100%;max-width:600px;display:block;margin:0 auto;">
+      <svg viewBox="0 0 600 310" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;" role="img" aria-label="Scan imaging mode animation">
+        <title>Scan mode animation</title>
+        <desc>A phased-array antenna cycles through four adjacent sub-swaths in short bursts: sub-swath 1, then 2, then 3, then 4, each illuminated for one block along-track, before returning to sub-swath 1 for its next block, and so on. This interleaved TOPS burst pattern (Terrain Observation by Progressive Scans) keeps illumination even and avoids the brightness banding of conventional ScanSAR, assembling a single 100 by 100 kilometre, 10,000 square kilometre image.</desc>
+        <polygon points="50,262 211,170 556,204 395,296" fill="rgba(14,20,38,0.4)" stroke="#2a3652" stroke-width="1"/>
+        <text x="35" y="278" fill="#85969F" font-family="Verdana, Geneva, sans-serif" font-size="9" font-weight="500">100KM</text>
+        <text x="420" y="308" fill="#85969F" font-family="Verdana, Geneva, sans-serif" font-size="9" font-weight="500">100KM</text>
+        <path id="scanFlightGuide" d="M420,42 L212,102" fill="none" stroke="#607080" stroke-width="1.2"/>
+        <polygon points="214,96 199,106 217,106" fill="#607080"/>
+        <g id="scanSat" transform="translate(420,42)">
+          <polygon points="0,-7 6,-3.5 6,3.5 0,7 -6,3.5 -6,-3.5" fill="#131b30" stroke="#b4bfd4" stroke-width="1.2"/>
+          <rect x="-20" y="-4" width="13" height="8" rx="1" fill="none" stroke="#b4bfd4" stroke-width="0.8"/>
+          <rect x="7" y="-4" width="13" height="8" rx="1" fill="none" stroke="#b4bfd4" stroke-width="0.8"/>
+        </g>
+        <line id="scanBeam1" x1="420" y1="42" x2="341" y2="193" stroke="#f4a23b" stroke-width="1" stroke-dasharray="5,3"/>
+        <line id="scanBeam2" x1="420" y1="42" x2="323" y2="191" stroke="#f4a23b" stroke-width="1" stroke-dasharray="5,3"/>
+        <text id="scanStatus" x="300" y="20" text-anchor="middle" font-family="Verdana, Geneva, sans-serif" font-size="11" font-weight="500" fill="#85969F" letter-spacing="0.06em">SUB-SWATH 1 · BURST 1/4</text>
+      </svg>
+      <script>
+      (function(){
+        var root=document.getElementById('sar-scan-animation');
+        var guide=root.querySelector('#scanFlightGuide');
+        var sat=root.querySelector('#scanSat');
+        var beam1=root.querySelector('#scanBeam1');
+        var beam2=root.querySelector('#scanBeam2');
+        var status=root.querySelector('#scanStatus');
+        var SVGNS='http://www.w3.org/2000/svg';
+        function add(a,b){ return [a[0]+b[0], a[1]+b[1]]; }
+        function mul(a,s){ return [a[0]*s, a[1]*s]; }
+        var len=guide.getTotalLength();
+        // TOPS staircase geometry. The four sub-swaths lie side by side across-track but
+        // are physically OFFSET along-track: each successive sub-swath is stepped back by
+        // `stagger`, so their leading edges form the diagonal staircase of the reference
+        // figure — sub-swath 1 leads, sub-swath 2 trails it, and so on. Each sub-swath is
+        // split into blocks along-track; block 0 is the far end (nearest the satellite's
+        // start) and each swath fills toward the near end. The satellite scans right->left.
+        var A=[-0.868,0.496];   // along-track unit vector (far -> near, down-left)
+        var C=[0.995,0.098];    // across-track unit vector (sub-swath to sub-swath, right)
+        var n=4, blocksPerBeam=4, totalSteps=n*blocksPerBeam;
+        var swathW=26, blockLen=27, stagger=14;
+        var colors=[
+          {fill:'rgba(45,212,255,0.5)', stroke:'#2396f0'},
+          {fill:'rgba(59,157,255,0.5)', stroke:'#3b9dff'},
+          {fill:'rgba(59,130,246,0.5)', stroke:'#3b82f6'},
+          {fill:'rgba(37,99,235,0.55)', stroke:'#2563eb'}
+        ];
+        // Centre the staircase on this point (kept inside the drawn ground box).
+        var target=[300,229];
+        var meanAlong=stagger*(n-1)/2 + blocksPerBeam*blockLen/2;
+        var meanAcross=-swathW*((n-1)/2+0.5);
+        var O=[ target[0]-(meanAlong*A[0]+meanAcross*C[0]),
+                target[1]-(meanAlong*A[1]+meanAcross*C[1]) ];
+        var blocks=[];
+        for(var i=0;i<n;i++){
+          var base=add(O, add(mul(A, i*stagger), mul(C, -i*swathW)));
+          var row=[];
+          for(var j=0;j<blocksPerBeam;j++){
+            var farR=add(base, mul(A, j*blockLen));
+            var farL=add(farR, mul(C, -swathW));
+            var nearR=add(base, mul(A, (j+1)*blockLen));
+            var nearL=add(nearR, mul(C, -swathW));
+            var poly=document.createElementNS(SVGNS,'polygon');
+            poly.setAttribute('points', farR[0].toFixed(1)+','+farR[1].toFixed(1)+' '+farL[0].toFixed(1)+','+farL[1].toFixed(1)+' '+nearL[0].toFixed(1)+','+nearL[1].toFixed(1)+' '+nearR[0].toFixed(1)+','+nearR[1].toFixed(1));
+            poly.setAttribute('fill', colors[i].fill);
+            poly.setAttribute('stroke', colors[i].stroke);
+            poly.setAttribute('stroke-width','1');
+            poly.setAttribute('stroke-linejoin','round');
+            poly.setAttribute('opacity','0');
+            beam1.parentNode.insertBefore(poly, beam1);
+            row.push({ el:poly, edgeTop:nearR, edgeBottom:nearL });
+          }
+          blocks.push(row);
+        }
+        var stepDuration=450;
+        var buildEnd=totalSteps*stepDuration;
+        var hold=900, fadeOut=500;
+        var holdEnd=buildEnd+hold, cycle=holdEnd+fadeOut;
+        var wobbleAmp=5, wobblePeriod=150;
+        var reduced=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        function render(elapsed){
+          var inBuild = elapsed<buildEnd;
+          var stepIndex = Math.min(totalSteps-1, Math.floor(elapsed/stepDuration));
+          var stepProgress = inBuild ? (elapsed-stepIndex*stepDuration)/stepDuration : 1;
+          var activeBeam = stepIndex % n;
+          var activeBlock = Math.floor(stepIndex/n);
+          var satT = inBuild ? (stepIndex+stepProgress)/totalSteps : 1;
+          var p = guide.getPointAtLength(satT*len);
+          sat.setAttribute('transform','translate('+p.x+','+p.y+')');
+          var fadeT = elapsed>holdEnd ? Math.min(1,(elapsed-holdEnd)/fadeOut) : 0;
+          var aim=null;
+          for(var i=0;i<n;i++){
+            for(var j=0;j<blocksPerBeam;j++){
+              var order=j*n+i;               // TOPS staircase scan order
+              var blk=blocks[i][j];
+              var op;
+              if(!inBuild || order<stepIndex){ op=0.55; }
+              else if(order===stepIndex){ op=0.18+0.37*stepProgress; aim=blk; }
+              else { op=0; }
+              blk.el.setAttribute('opacity', (op*(1-fadeT)).toFixed(3));
+            }
+          }
+          var tTop, tBot;
+          if(aim){ tTop=aim.edgeTop; tBot=aim.edgeBottom; }
+          else { var last=blocks[activeBeam][blocksPerBeam-1]; tTop=last.edgeTop; tBot=last.edgeBottom; }
+          var wob = inBuild ? wobbleAmp*Math.sin((elapsed/wobblePeriod)*2*Math.PI) : 0;
+          var beamOpacity = inBuild ? 1 : Math.max(0,1-(elapsed-buildEnd)/300);
+          beam1.setAttribute('x1',p.x); beam1.setAttribute('y1',p.y);
+          beam1.setAttribute('x2',tTop[0]+A[0]*wob); beam1.setAttribute('y2',tTop[1]+A[1]*wob);
+          beam1.setAttribute('opacity',beamOpacity);
+          beam2.setAttribute('x1',p.x); beam2.setAttribute('y1',p.y);
+          beam2.setAttribute('x2',tBot[0]+A[0]*wob); beam2.setAttribute('y2',tBot[1]+A[1]*wob);
+          beam2.setAttribute('opacity',beamOpacity);
+          if(inBuild){
+            status.setAttribute('fill','#85969F');
+            status.textContent='SUB-SWATH '+(activeBeam+1)+' · BLOCK '+(activeBlock+1)+'/'+blocksPerBeam;
+          } else {
+            status.setAttribute('fill','#2396f0');
+            status.textContent='SINGLE IMAGE · 10,000 km²';
+          }
+        }
+        if(reduced){ render(holdEnd-1); return; }
+        render(0);
+        var startTs=null;
+        function frame(ts){
+          if(startTs===null) startTs=ts;
+          var elapsed=(ts-startTs)%cycle;
+          render(elapsed);
+          requestAnimationFrame(frame);
+        }
+        requestAnimationFrame(frame);
+      })();
+      </script>
+      </div>
+      <figcaption class="mono-note" style="margin-top:8px;">Scan mode (TOPS / TOPSAR). The beam cycles through four adjacent sub-swaths in short bursts &mdash; sub-swath 1, then 2, then 3, then 4 &mdash; illuminating one block of each before returning to sub-swath 1 for its next block along-track, and so on, while the satellite advances steadily &mdash; trading resolution (15 m vs 3 m) for coverage versus Strip mode. Steering the beam sideways in azimuth during each burst keeps illumination even, avoiding the brightness banding of conventional ScanSAR. The result: a single 100 &times; 100 km, 10,000 km&sup2; image, extendable to 840 km along-track.</figcaption>
+    </figure>
+
+    <section>
+      <h2 id="mode-scan"><span class="num">09</span>Scan</h2>
+      <p>The widest-swath mode. The antenna cycles between sub-swaths to cover a <strong>100 &times; 100 km</strong> scene (extendable along-track) at <strong>15 m</strong> resolution.</p>
+      <dl class="spec">
+        <div><dt>Resolution (az &times; rg)</dt><dd>&lt; 15 m &times; 15 m</dd></div>
+        <div><dt>Scene size</dt><dd>100 &times; 100 km (up to 100 &times; 840 km)</dd></div>
+        <div><dt>Number of looks</dt><dd>1</dd></div>
+        <div><dt>Incidence angle</dt><dd>21&ndash;29&deg;</dd></div>
+        <div><dt>Geospatial accuracy</dt><dd>15 m RMSE</dd></div>
+        <div><dt>Collection duration</dt><dd>15&ndash;120 s</dd></div>
+      </dl>
+    </section>
+
+    <hr class="divider" style="margin:40px 0;">
+
+    <section>
+      <h2 id="product-formats"><span class="num">10</span>Product formats</h2>
+      <p>FORESIGHT data is delivered in two standard formats:</p>
+      <div class="table-wrap" style="margin-top:20px;">
+        <table class="data">
+          <thead><tr><th>Format</th><th>Signal</th><th>Geometry</th><th>Typical use</th></tr></thead>
+          <tbody>
+            <tr><td>SLC</td><td>Amplitude + phase</td><td>Slant range</td><td>InSAR, coherence, CCD, deformation</td></tr>
+            <tr><td>GRD</td><td>Amplitude only</td><td>Ground range</td><td>Backscatter analysis, ACD, flood mapping</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mono-note" style="margin-top:14px;">See <a href="../sar-data-products.html">Data Products</a> for a detailed explanation of each format.</p>
+    </section>
+
+    <div class="callout" style="margin-top:8px;">
+      <div class="kicker">Contact</div>
+      <h3>Request full FORESIGHT specifications.</h3>
+      <p>For authoritative product documentation, tasking parameters and constellation coverage details, contact the SAR-Knowledge team directly.</p>
+      <div class="cluster" style="margin-top:18px;">
+        <a class="btn btn-primary" href="../index.html" target="_blank" rel="noopener">SAR-Knowledge <span class="arrow">&uarr;</span></a>
+        <a class="btn btn-ghost" href="../sar-providers.html">&larr; All providers</a>
+      </div>
+    </div>
+
+    <div class="cluster" style="margin-top:40px;"><a class="btn btn-ghost" href="../sar-providers.html">&larr; Back to Providers</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  (function(){
+    var links = Array.prototype.slice.call(document.querySelectorAll('.page-toc a'));
+    if(!links.length) return;
+    var targets = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); }).filter(Boolean);
+    if(!('IntersectionObserver' in window)){ return; }
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        var link = links[targets.indexOf(entry.target)];
+        if(!link) return;
+        if(entry.isIntersecting){
+          links.forEach(function(a){ a.classList.remove('active'); });
+          link.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-96px 0px -70% 0px', threshold: 0 });
+    targets.forEach(function(t){ observer.observe(t); });
+  })();
+</script>
+
+<footer class="footer"><div class="wrap"><div class="footer-inner">
+<div><a class="brand" href="../index.html"><img class="brand-logo" src="../uploads/sar-knowledge-logo.svg" alt="SAR-Knowledge"><small>SAR</small></a>
+<p class="footer-tag">Part of the <a href="../index.html" target="_blank" rel="noopener">SAR-Knowledge intelligence platform</a> — radar data access and purpose-built analytics, anywhere on Earth.</p></div>
+<nav class="footer-nav"><a href="../what-is-sar.html">What is SAR?</a><a href="../sar-data-products.html">Data Products</a><a href="../sar-providers.html">Providers</a><a href="../case-studies.html">Case Studies</a>
+  <a href="../analytics/index.html">gIQ Platform</a><a href="../use-cases.html">Solutions</a><a href="../index.html" target="_blank" rel="noopener">SAR-Knowledge ↗</a></nav>
+</div><div class="footer-base"><span>&copy; 2026 SAR-Knowledge &middot; SAR Solutions</span><span>Synthetic Aperture Radar &middot; all-weather &middot; day &amp; night</span></div></div></footer>
+<script>
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('#nav-learn')) {
+      var dd = document.getElementById('nav-learn');
+      if (dd) dd.classList.remove('open');
+    }
+  });
+</script>
+</body></html>

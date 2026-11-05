@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Flood Monitoring — Rail &amp; Pipeline Infrastructure | SAR-Knowledge Case Study</title>
+<meta name="description" content="How SAR-Knowledge uses SAR Amplitude Change Detection to map flood extent near rail and pipeline infrastructure during storm events.">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../uploads/sar-knowledge-logo.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="bg-grid"></div>
+<header class="nav"><div class="nav-inner">
+<a class="brand" href="../index.html"><img class="brand-logo" src="../uploads/sar-knowledge-logo.svg" alt="SAR-Knowledge"><small>SAR</small></a>
+<button class="nav-toggle" aria-label="Menu" onclick="this.nextElementSibling.classList.toggle('open')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+<nav class="nav-links">
+      <a href="../use-cases.html" class="active">Solutions</a>
+      <a href="../gallery.html">Gallery</a>
+      <a href="../providers/foresight.html">FORESIGHT</a>
+      <a href="../case-studies.html">Case Studies</a>
+  <a href="../analytics/index.html">gIQ Platform</a>
+      <a href="../blog.html">Blog</a>
+      <div class="nav-dropdown" id="nav-learn">
+        <button onclick="document.getElementById('nav-learn').classList.toggle('open')">Learn <span class="chevron">▾</span></button>
+        <div class="dropdown-menu">
+          <div class="drop-label">Education</div>
+          <a href="../what-is-sar.html">What is SAR?</a>
+          <a href="../sar-data-products.html">Data Products</a>
+          <a href="../sar-providers.html">Providers</a>
+        </div>
+      </div>
+      <a class="ext" href="../index.html" target="_blank" rel="noopener">SAR-Knowledge ↗</a>
+    </nav>
+</div></header>
+
+<section class="page-hero">
+  <div class="wrap" style="max-width:1100px;">
+    <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../use-cases.html">Solutions</a><span class="sep">/</span><span class="cur">Flood Monitoring</span></div>
+    <div class="badges" style="margin-top:20px;"><span class="badge badge-grd">GRD</span><span class="badge badge-change">ACD</span><span class="badge badge-img">Sentinel-1 + ICEYE</span></div>
+    <h1>Flood Monitoring for Rail &amp; Pipeline Infrastructure</h1>
+    <p class="lead">Mapping flood extent along critical infrastructure through cloud and darkness, enabling rapid situational awareness during and after storm events across the UAE.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:10px;">
+  <div class="wrap">
+    <img src="../uploads/usecase_flood_overview.jpg" alt="Flood monitoring overview over railway and pipeline infrastructure corridors across the UAE" style="width:100%;border-radius:var(--radius);border:1px solid var(--border);">
+    <p class="mono-note" style="margin-top:12px;">Overview of the monitoring area across the UAE. Purple: railway corridor. Green: pipeline buffer (1 km). Cyan: critical sections to monitor. Processed in gIQ.</p>
+  </div>
+
+  <div class="wrap narrow prose" style="margin-top:44px;">
+    <section>
+      <h2><span class="num">01</span>Context</h2>
+      <p>Rail and pipeline operators need rapid visibility after heavy rainfall, especially across remote corridors where field inspection takes time and optical imagery may be blocked by cloud cover. SAR provides a practical way to detect flood extent through the same storm systems that create the hazard.</p>
+      <p>This case study focuses on the flood component of a broader infrastructure monitoring programme that also includes <strong>sand accumulation detection</strong> and <strong>ground deformation monitoring</strong>.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">02</span>SAR data &amp; approach</h2>
+      <p>Two complementary SAR data sources were used to cover different scales and response needs:</p>
+      <div class="grid grid-2" style="margin:18px 0;">
+        <div class="callout subtle" style="padding:20px;">
+          <div class="kicker" style="margin-bottom:6px;">Reference case 1</div>
+          <h3 style="font-size:18px;">Sentinel-1 (wide area)</h3>
+          <p style="font-size:14.5px;">Open-source Sentinel-1 data for wide-area screening after major rainfall events.</p>
+          <dl class="spec"><div><dt>Resolution</dt><dd>10 m</dd></div><div><dt>Coverage</dt><dd>250 × 170 km</dd></div><div><dt>Revisit</dt><dd>12 days</dd></div><div><dt>Inputs</dt><dd>2 images per scene for CD</dd></div></dl>
+        </div>
+        <div class="callout subtle" style="padding:20px;">
+          <div class="kicker" style="margin-bottom:6px;">Reference case 2</div>
+          <h3 style="font-size:18px;">ICEYE (high resolution)</h3>
+          <p style="font-size:14.5px;">Tasked high-resolution ICEYE data for more detailed assessment around priority infrastructure sections.</p>
+          <dl class="spec"><div><dt>Resolution</dt><dd>3 m</dd></div><div><dt>Coverage</dt><dd>30 × 50 km</dd></div><div><dt>Revisit</dt><dd>2 days</dd></div><div><dt>Inputs</dt><dd>2 images per scene for CD</dd></div></dl>
+        </div>
+      </div>
+      <p><strong><a href="../analytics/amplitude_change_detection.html">Amplitude Change Detection</a></strong> was applied to both datasets. Water is radar-dark — its smooth surface deflects the pulse away — so flooding produces a sharp backscatter drop that the ACD workflow highlights in colour.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">03</span>Corridor-scale flood detection</h2>
+      <img src="../uploads/usecase_flood_acd_pipeline.jpg" alt="ACD result showing flooded areas near pipeline in Abu Dhabi — red indicates backscatter drop (water)" style="width:100%;border-radius:var(--radius);border:1px solid var(--border);">
+      <p class="mono-note" style="margin-top:12px;">Sentinel-1 ACD between 31 January and 12 February 2024. Red areas indicate a significant drop in radar backscatter, the signature of standing water. Railway and pipeline infrastructure overlays provide operational context.</p>
+      <p>The change detection between 31 January and 12 February 2024 revealed large flooded areas near critical infrastructure corridors. The radar-dark signature of water produces a strong backscatter drop, allowing the workflow to highlight flood-affected zones even when optical imagery is unavailable.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">04</span>Detected flood extent</h2>
+      <img src="../uploads/usecase_flood_extent.jpg" alt="Extracted flood extent polygons overlaid on the ACD result — blue polygons delineate inundated areas" style="width:100%;border-radius:var(--radius);border:1px solid var(--border);">
+      <p class="mono-note" style="margin-top:12px;">Flood extent (blue polygons) automatically extracted from the ACD product over the same area. Enables rapid assessment of which infrastructure sections are affected.</p>
+      <p>From the ACD product, flood extent polygons can be extracted automatically. Operators can use these layers to identify affected sections, prioritise inspection, and understand where saturated ground may increase secondary risks such as slope instability or access disruption.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">05</span>High-resolution ICEYE flood mapping</h2>
+      <img src="../uploads/usecase_flood_iceye/iceye-flood-acd-road-junction.jpg" alt="High-resolution ICEYE amplitude change detection showing flood-related change around a road junction and nearby infrastructure" style="width:100%;border-radius:var(--radius);border:1px solid var(--border);">
+      <p class="mono-note" style="margin-top:12px;">ICEYE ACD between 8 March and 10 March 2024. High-resolution SAR highlights flood-related change around a road junction and nearby infrastructure.</p>
+      <p>With tasked ICEYE imagery, the same ACD workflow can be used at finer spatial detail around priority assets. This helps teams move from wide-area flood screening to targeted inspection planning for road junctions, rail sections, pipeline crossings and access routes.</p>
+      <img src="../uploads/usecase_flood_iceye/iceye-flood-extent-road-junction.jpg" alt="Extracted flood extent from high-resolution ICEYE ACD with blue polygons showing water-affected areas" style="width:100%;border-radius:var(--radius);border:1px solid var(--border);margin-top:24px;">
+      <p class="mono-note" style="margin-top:12px;">Flood extent extracted from the ICEYE ACD product. Blue polygons show water-affected areas that can be converted into GIS layers for operational response.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">06</span>What this enables</h2>
+      <ul>
+        <li><strong>All-weather monitoring:</strong> SAR maps flood extent through the very storms that cause it — no dependence on clear skies.</li>
+        <li><strong>Multi-scale coverage:</strong> Sentinel-1 for wide-area screening, ICEYE for high-resolution detail on critical sections.</li>
+        <li><strong>Rapid turnaround:</strong> from acquisition to flood extent map within hours, supporting emergency response timelines.</li>
+        <li><strong>Infrastructure risk assessment:</strong> flood proximity to railway and pipeline segments quantified automatically.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="num">07</span>Operational boundaries</h2>
+      <p>SAR flood mapping is strongest where standing water creates a clear backscatter drop between acquisitions. Wind-roughened water, dense urban areas, steep terrain and timing gaps between rainfall and satellite acquisition can affect interpretation. A production service should combine SAR change detection with weather-triggered tasking, terrain context, asset layers and field validation.</p>
+    </section>
+
+    <div class="callout" style="margin-top:8px;"><div class="kicker">Related</div><h3>Rail monitoring components</h3><div class="grid grid-2" style="margin-top:18px;"><a class="card" href="sand-accumulation.html"><div class="badges"><span class="badge badge-grd">GRD</span><span class="badge badge-change">ACD</span></div><h3 style="font-size:18px;">Sand Accumulation</h3><span class="card-link">Read case study <span class="arrow">→</span></span></a><a class="card" href="rail-ground-deformation.html"><div class="badges"><span class="badge badge-slc">SLC</span><span class="badge badge-ts">time-series</span></div><h3 style="font-size:18px;">Ground Deformation Monitoring</h3><span class="card-link">Read case study <span class="arrow">→</span></span></a><a class="card" href="../analytics/amplitude_change_detection.html"><div class="badges"><span class="badge badge-grd">GRD</span><span class="badge badge-img">2 images</span><span class="badge badge-change">change</span></div><h3 style="font-size:18px;">Amplitude Change Detection</h3><span class="card-link">Open workflow <span class="arrow">→</span></span></a><a class="card" href="../solutions/energy-infrastructure.html"><div class="badges"><span class="badge badge-change">Energy</span><span class="badge badge-grd">Infrastructure</span></div><h3 style="font-size:18px;">Energy &amp; Infrastructure Solutions</h3><span class="card-link">Explore domain <span class="arrow">→</span></span></a></div></div>
+
+    <div class="cluster" style="margin-top:40px;"><a class="btn btn-ghost" href="../use-cases.html">← Back to Solutions</a></div>
+  </div>
+</section>
+
+<footer class="footer"><div class="wrap"><div class="footer-inner">
+<div><a class="brand" href="../index.html"><img class="brand-logo" src="../uploads/sar-knowledge-logo.svg" alt="SAR-Knowledge"><small>SAR</small></a>
+<p class="footer-tag">Part of the <a href="../index.html" target="_blank" rel="noopener">SAR-Knowledge intelligence platform</a> — radar data access and purpose-built analytics, anywhere on Earth.</p></div>
+<nav class="footer-nav"><a href="../what-is-sar.html">What is SAR?</a><a href="../sar-data-products.html">Data Products</a><a href="../sar-providers.html">Providers</a><a href="../case-studies.html">Case Studies</a>
+  <a href="../analytics/index.html">gIQ Platform</a><a href="../use-cases.html">Solutions</a><a href="../index.html" target="_blank" rel="noopener">SAR-Knowledge ↗</a></nav>
+</div><div class="footer-base"><span>© 2026 SAR-Knowledge · SAR Solutions</span><span>Synthetic Aperture Radar · all-weather · day &amp; night</span></div></div></footer>
+<script>
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('#nav-learn')) {
+      var dd = document.getElementById('nav-learn');
+      if (dd) dd.classList.remove('open');
+    }
+  });
+</script>
+</body>
+</html>

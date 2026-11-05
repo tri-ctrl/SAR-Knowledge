@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ground Deformation Monitoring — Railway Infrastructure | SAR-Knowledge Case Study</title>
+<meta name="description" content="How SAR-Knowledge uses InSAR time-series and the gIQ SAR digital twin platform to monitor ground deformation risk for railway infrastructure.">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../uploads/sar-knowledge-logo.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="bg-grid"></div>
+<header class="nav"><div class="nav-inner">
+<a class="brand" href="../index.html"><img class="brand-logo" src="../uploads/sar-knowledge-logo.svg" alt="SAR-Knowledge"><small>SAR</small></a>
+<button class="nav-toggle" aria-label="Menu" onclick="this.nextElementSibling.classList.toggle('open')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+<nav class="nav-links">
+  <a href="../use-cases.html" class="active">Solutions</a>
+  <a href="../gallery.html">Gallery</a>
+  <a href="../providers/foresight.html">FORESIGHT</a>
+  <a href="../case-studies.html">Case Studies</a>
+  <a href="../analytics/index.html">gIQ Platform</a>
+  <a href="../blog.html">Blog</a>
+  <div class="nav-dropdown" id="nav-learn">
+    <button onclick="document.getElementById('nav-learn').classList.toggle('open')">Learn <span class="chevron">▾</span></button>
+    <div class="dropdown-menu">
+      <div class="drop-label">Education</div>
+      <a href="../what-is-sar.html">What is SAR?</a>
+      <a href="../sar-data-products.html">Data Products</a>
+      <a href="../sar-providers.html">Providers</a>
+    </div>
+  </div>
+  <a class="ext" href="../index.html" target="_blank" rel="noopener">SAR-Knowledge ↗</a>
+</nav>
+</div></header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../use-cases.html">Solutions</a><span class="sep">/</span><span class="cur">Ground Deformation</span></div>
+    <div class="badges" style="margin-top:20px;"><span class="badge badge-slc">SLC</span><span class="badge badge-interf">InSAR</span><span class="badge badge-ts">time-series</span></div>
+    <h1>Ground Deformation Monitoring for Railway Safety</h1>
+    <p class="lead">Using InSAR time-series and the gIQ SAR digital twin to detect millimetre-scale ground movement, classify risk and support preventive maintenance along critical rail corridors.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:10px;">
+  <div class="wrap" style="max-width:1100px;">
+    <img src="../uploads/usecase_etihad_deformation/sar-digital-twin-platform.jpg" alt="SAR digital twin platform showing InSAR deformation points over railway corridor terrain" style="width:100%;border-radius:var(--radius);border:1px solid var(--border);">
+    <p class="mono-note" style="margin-top:12px;">SAR digital twin view in gIQ over the Al Ain area. Persistent scatterer points are coloured by line-of-sight velocity to highlight stable and moving ground.</p>
+  </div>
+
+  <div class="wrap narrow prose" style="margin-top:44px;">
+    <section>
+      <h2><span class="num">01</span>Context</h2>
+      <p>Railway infrastructure in desert and mountainous environments is exposed to ground instability, sand movement and flooding that can affect safety and service continuity. The broader monitoring programme combines three SAR workflows: <strong>ground deformation monitoring</strong>, <strong>sand accumulation detection</strong> and <strong>flood monitoring</strong>.</p>
+      <p>This case study focuses on the deformation component: how SAR-Knowledge turns satellite radar archives into operational indicators of subsidence, uplift and slope instability.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">02</span>InSAR monitoring approach</h2>
+      <div class="callout subtle" style="padding:20px;">
+        <h3 style="font-size:18px;">Historical baseline plus automated updates</h3>
+        <p style="font-size:14.5px;">Sentinel-1 archives are used to build a long-term deformation baseline, then new acquisitions are processed as they become available. Commercial SAR can be tasked where higher spatial resolution or shorter revisit is required.</p>
+        <dl class="spec"><div><dt>Core method</dt><dd>PSI / SBAS InSAR time-series</dd></div><div><dt>Primary source</dt><dd>Sentinel-1, 12-day revisit</dd></div><div><dt>Commercial sources</dt><dd>TerraSAR-X and other providers as needed</dd></div><div><dt>Output</dt><dd>Velocity, cumulative displacement, coherence and per-point trend reports</dd></div></dl>
+      </div>
+      <p style="margin-top:18px;">InSAR compares the phase of repeat SAR acquisitions to measure subtle line-of-sight displacement. Over railway corridors, this supports early detection of subsidence, slope movement, embankment settlement and areas where deformation trends are changing over time.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">03</span>Operational digital twin</h2>
+      <p>The gIQ SAR digital twin turns deformation products into an interactive operational dashboard. Teams can switch between point views, cluster analysis, heatmaps and contour lines, then inspect individual measurement points with velocity, cumulative displacement, coherence and location metadata.</p>
+      <p>Instead of delivering only a static map, the platform keeps the deformation layer connected to the asset context. This makes it easier to prioritise inspections, compare risk areas and explain why a specific location needs attention.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">04</span>Point-level reporting</h2>
+      <img src="../uploads/usecase_etihad_deformation/ground-deformation-report-example.jpg" alt="Ground deformation point report showing critical subsidence alert, velocity, displacement and trend chart" style="width:100%;max-width:760px;margin:0 auto;border-radius:var(--radius);border:1px solid var(--border);">
+      <p class="mono-note" style="margin-top:12px;">Example point report generated from the SAR digital twin. The selected point shows mean velocity, cumulative displacement, quality metrics and a time-series trend.</p>
+      <p>For each measurement point, the system can generate a report with deformation velocity, total displacement, elevation, data quality and trend behaviour. This supports rapid interpretation by operational teams who may not be InSAR specialists.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">05</span>Alerts and risk classification</h2>
+      <p>The platform can cluster affected zones into polygons and classify them by risk level. When predefined thresholds are exceeded, alerts can be generated for locations showing accelerated movement, non-linear trends, high subsidence rates or other deformation anomalies.</p>
+      <p>For railway operations, that means deformation monitoring becomes part of a preventive maintenance workflow: identify the area, inspect the asset, validate the risk and act before track geometry or slope stability becomes a service issue.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">06</span>What this enables</h2>
+      <ul>
+        <li><strong>Millimetre-scale monitoring:</strong> detect slow ground motion that is invisible to optical imagery and difficult to capture by field inspection alone.</li>
+        <li><strong>Network-scale awareness:</strong> screen long corridors without installing sensors everywhere.</li>
+        <li><strong>Actionable reporting:</strong> turn InSAR points into readable alerts, trend plots and risk summaries.</li>
+        <li><strong>Integrated hazard view:</strong> combine deformation with sand accumulation and flood monitoring in the same operational environment.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="num">07</span>Operational boundaries</h2>
+      <p>InSAR is most effective for slow, cumulative ground motion over coherent surfaces. It is less suited to sudden rockfalls that occur between satellite passes, highly dynamic sand surfaces, or areas with poor phase coherence. For a complete rail safety picture, deformation monitoring should be combined with change detection, weather-triggered tasking, field validation and asset data.</p>
+    </section>
+
+    <div class="callout" style="margin-top:8px;"><div class="kicker">Related</div><h3>Rail monitoring components</h3><div class="grid grid-2" style="margin-top:18px;"><a class="card" href="flood-monitoring.html"><div class="badges"><span class="badge badge-grd">GRD</span><span class="badge badge-change">ACD</span></div><h3 style="font-size:18px;">Flood Monitoring</h3><span class="card-link">Read case study <span class="arrow">→</span></span></a><a class="card" href="sand-accumulation.html"><div class="badges"><span class="badge badge-grd">GRD</span><span class="badge badge-change">ACD</span></div><h3 style="font-size:18px;">Sand Accumulation</h3><span class="card-link">Read case study <span class="arrow">→</span></span></a><a class="card" href="../analytics/sbas_mintpy.html"><div class="badges"><span class="badge badge-slc">SLC</span><span class="badge badge-ts">time-series</span></div><h3 style="font-size:18px;">SBAS Time-Series Workflow</h3><span class="card-link">Open workflow <span class="arrow">→</span></span></a><a class="card" href="../solutions/energy-infrastructure.html"><div class="badges"><span class="badge badge-change">Energy</span><span class="badge badge-grd">Infrastructure</span></div><h3 style="font-size:18px;">Energy &amp; Infrastructure Solutions</h3><span class="card-link">Explore domain <span class="arrow">→</span></span></a></div></div>
+
+    <div class="cluster" style="margin-top:40px;"><a class="btn btn-ghost" href="../use-cases.html">← Back to Solutions</a></div>
+  </div>
+</section>
+
+<footer class="footer"><div class="wrap"><div class="footer-inner">
+<div><a class="brand" href="../index.html"><img class="brand-logo" src="../uploads/sar-knowledge-logo.svg" alt="SAR-Knowledge"><small>SAR</small></a>
+<p class="footer-tag">Part of the <a href="../index.html" target="_blank" rel="noopener">SAR-Knowledge intelligence platform</a> — radar data access and purpose-built analytics, anywhere on Earth.</p></div>
+<nav class="footer-nav"><a href="../what-is-sar.html">What is SAR?</a><a href="../sar-data-products.html">Data Products</a><a href="../sar-providers.html">Providers</a><a href="../case-studies.html">Case Studies</a>
+  <a href="../analytics/index.html">gIQ Platform</a><a href="../use-cases.html">Solutions</a><a href="../index.html" target="_blank" rel="noopener">SAR-Knowledge ↗</a></nav>
+</div><div class="footer-base"><span>© 2026 SAR-Knowledge · SAR Solutions</span><span>Synthetic Aperture Radar · all-weather · day &amp; night</span></div></div></footer>
+<script>
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('#nav-learn')) {
+      var dd = document.getElementById('nav-learn');
+      if (dd) dd.classList.remove('open');
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pipeline Corridor Monitoring with SAR | SAR-Knowledge Case Study</title>
+<meta name="description" content="How SAR-Knowledge used high-resolution ICEYE SAR amplitude change detection to monitor pipeline corridors for vehicles, facility activity, construction material and sand accumulation.">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../uploads/sar-knowledge-logo.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="bg-grid"></div>
+<header class="nav"><div class="nav-inner">
+<a class="brand" href="../index.html"><img class="brand-logo" src="../uploads/sar-knowledge-logo.svg" alt="SAR-Knowledge"><small>SAR</small></a>
+<button class="nav-toggle" aria-label="Menu" onclick="this.nextElementSibling.classList.toggle('open')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+<nav class="nav-links">
+  <a href="../use-cases.html" class="active">Solutions</a>
+  <a href="../gallery.html">Gallery</a>
+  <a href="../providers/foresight.html">FORESIGHT</a>
+  <a href="../case-studies.html">Case Studies</a>
+  <a href="../analytics/index.html">gIQ Platform</a>
+  <a href="../blog.html">Blog</a>
+  <div class="nav-dropdown" id="nav-learn">
+    <button onclick="document.getElementById('nav-learn').classList.toggle('open')">Learn <span class="chevron">▾</span></button>
+    <div class="dropdown-menu">
+      <div class="drop-label">Education</div>
+      <a href="../what-is-sar.html">What is SAR?</a>
+      <a href="../sar-data-products.html">Data Products</a>
+      <a href="../sar-providers.html">Providers</a>
+    </div>
+  </div>
+  <a class="ext" href="../index.html" target="_blank" rel="noopener">SAR-Knowledge ↗</a>
+</nav>
+</div></header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../use-cases.html">Solutions</a><span class="sep">/</span><span class="cur">Pipeline Corridor Monitoring</span></div>
+    <div class="badges" style="margin-top:20px;"><span class="badge badge-grd">GRD</span><span class="badge badge-change">ACD</span><span class="badge badge-img">ICEYE 1 m</span></div>
+    <h1>Pipeline Corridor Monitoring with SAR Change Detection</h1>
+    <p class="lead">Monitoring critical pipeline corridors for surface change, vehicle activity and sand accumulation using high-resolution radar imagery that works through cloud, haze and darkness.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:10px;">
+  <div class="wrap" style="max-width:1100px;">
+    <img src="../uploads/usecase_adnoc_pipeline/adnoc-pipeline-monitoring-scenario.jpg" alt="Pipeline monitoring scenario with ICEYE footprints over UAE pipeline corridor" style="width:100%;border-radius:var(--radius);border:1px solid var(--border);">
+    <p class="mono-note" style="margin-top:12px;">Monitoring scenario for two critical pipeline segments. Blue line: pipeline corridor. Red boxes: ICEYE SAR footprints selected for repeat-pass change detection.</p>
+  </div>
+
+  <div class="wrap narrow prose" style="margin-top:44px;">
+    <section>
+      <h2><span class="num">01</span>Operational need</h2>
+      <p>Pipeline operators need persistent awareness across long, remote corridors where field inspection is expensive and optical imagery can be limited by clouds, haze, lighting and revisit timing. The goal of this assessment was to show how SAR can help screen priority sections for relevant ground changes near the corridor.</p>
+      <p>SAR-Knowledge focused the case study on SAR results only: detecting visible surface changes, vehicles, facility activity, construction material and sand accumulation using repeat-pass radar imagery.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">02</span>SAR data &amp; approach</h2>
+      <div class="callout subtle" style="padding:20px;">
+        <h3 style="font-size:18px;">High-resolution repeat-pass SAR tasking</h3>
+        <p style="font-size:14.5px;">Eight ICEYE Spot Extended Area scenes were acquired over four AOIs between 23 December 2023 and 12 January 2024. Each AOI used two acquisitions over the same footprint to enable amplitude change detection.</p>
+        <dl class="spec"><div><dt>Sensor</dt><dd>ICEYE X-band SAR</dd></div><div><dt>Product</dt><dd>SLEA, approximately 1 m resolution</dd></div><div><dt>Coverage</dt><dd>15 x 15 km per scene</dd></div><div><dt>Cadence</dt><dd>5 to 10 day image pairs</dd></div></dl>
+      </div>
+      <p style="margin-top:18px;"><strong><a href="../analytics/amplitude_change_detection.html">Amplitude Change Detection</a></strong> compares radar backscatter between two acquisitions. The output highlights objects or surface conditions that appeared, disappeared or changed between dates. In this workflow, blue indicates features stronger in the second image, red indicates features stronger in the first image, and neutral tones indicate limited change.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">03</span>Corridor-scale screening</h2>
+      <img src="../uploads/usecase_adnoc_pipeline/adnoc-pipeline-acd-overview.jpg" alt="ACD maps generated across four pipeline monitoring AOIs" style="width:100%;border-radius:var(--radius);border:1px solid var(--border);">
+      <p class="mono-note" style="margin-top:12px;">ACD overview across the monitored AOIs. Repeat-pass SAR was used to screen each footprint for surface changes close to the pipeline corridor.</p>
+      <p>The workflow produced change maps across four AOIs covering mountainous terrain and sandy desert corridors. This allowed analysts to separate quiet sections from locations that warranted closer review, reducing the amount of imagery that needed manual inspection.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">04</span>Detected activity around facilities</h2>
+      <img src="../uploads/usecase_adnoc_pipeline/adnoc-pipeline-facility-activity.jpg" alt="SAR ACD result showing facility activity near pipeline corridor" style="width:100%;border-radius:var(--radius);border:1px solid var(--border);">
+      <p class="mono-note" style="margin-top:12px;">Example of detected activity near a facility. Yellow boxes highlight changes visible in the ACD product and the two SAR acquisitions.</p>
+      <p>The SAR results highlighted activity in and around facilities near the monitored corridor, including likely vehicle movement and material changes. These detections can be packaged as review points for operations, security or field teams.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">05</span>Sand accumulation and vehicle indicators</h2>
+      <img src="../uploads/usecase_adnoc_pipeline/adnoc-pipeline-sand-vehicle-change.jpg" alt="SAR ACD close-up showing sand accumulation and possible vehicle activity near a pipeline corridor" style="width:100%;border-radius:var(--radius);border:1px solid var(--border);">
+      <p class="mono-note" style="margin-top:12px;">Yellow box 3 highlights likely sand accumulation around a tunnel or construction area. Yellow box 4 highlights a possible vehicle or agricultural equipment signature near the corridor.</p>
+      <p>Across the desert AOIs, SAR change detection identified signatures consistent with both sand accumulation and vehicle presence. For arid infrastructure corridors, these are operationally relevant because sand movement, access-road activity and parked vehicles can all indicate locations that deserve targeted inspection.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">06</span>What this enables</h2>
+      <ul>
+        <li><strong>Persistent corridor awareness:</strong> repeat-pass SAR provides monitoring independent of cloud, haze and daylight.</li>
+        <li><strong>Prioritised field response:</strong> analysts can turn long corridors into a short list of locations requiring review.</li>
+        <li><strong>Change categories that matter:</strong> vehicles, activity around facilities, construction material and large sand movement were visible in the SAR results.</li>
+        <li><strong>Operational packaging:</strong> detections can be delivered as GIS layers, bounding boxes, location tables and recurring monitoring reports.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="num">07</span>Operational boundaries</h2>
+      <p>SAR ACD is strongest for changes that are large enough relative to the image resolution and that occur during the acquisition window. Very small features, subtle defects, fine cracks, fence condition or leak signatures below the spatial resolution are not suitable targets for SAR ACD alone. A production monitoring service should combine repeat SAR collections with customer event logs, ground validation and optical context where available.</p>
+    </section>
+
+    <div class="callout" style="margin-top:8px;"><div class="kicker">Related</div><h3>Explore further</h3><div class="grid grid-2" style="margin-top:18px;"><a class="card" href="../solutions/energy-infrastructure.html"><div class="badges"><span class="badge badge-change">Energy</span><span class="badge badge-grd">Infrastructure</span></div><h3 style="font-size:18px;">Energy &amp; Infrastructure Solutions</h3><span class="card-link">Explore domain <span class="arrow">→</span></span></a><a class="card" href="../analytics/amplitude_change_detection.html"><div class="badges"><span class="badge badge-grd">GRD</span><span class="badge badge-img">2 images</span><span class="badge badge-change">change</span></div><h3 style="font-size:18px;">Amplitude Change Detection</h3><span class="card-link">Open workflow <span class="arrow">→</span></span></a></div></div>
+
+    <div class="cluster" style="margin-top:40px;"><a class="btn btn-ghost" href="../use-cases.html">← Back to Solutions</a></div>
+  </div>
+</section>
+
+<footer class="footer"><div class="wrap"><div class="footer-inner">
+<div><a class="brand" href="../index.html"><img class="brand-logo" src="../uploads/sar-knowledge-logo.svg" alt="SAR-Knowledge"><small>SAR</small></a>
+<p class="footer-tag">Part of the <a href="../index.html" target="_blank" rel="noopener">SAR-Knowledge intelligence platform</a> — radar data access and purpose-built analytics, anywhere on Earth.</p></div>
+<nav class="footer-nav"><a href="../what-is-sar.html">What is SAR?</a><a href="../sar-data-products.html">Data Products</a><a href="../sar-providers.html">Providers</a><a href="../case-studies.html">Case Studies</a>
+  <a href="../analytics/index.html">gIQ Platform</a><a href="../use-cases.html">Solutions</a><a href="../index.html" target="_blank" rel="noopener">SAR-Knowledge ↗</a></nav>
+</div><div class="footer-base"><span>© 2026 SAR-Knowledge · SAR Solutions</span><span>Synthetic Aperture Radar · all-weather · day &amp; night</span></div></div></footer>
+<script>
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('#nav-learn')) {
+      var dd = document.getElementById('nav-learn');
+      if (dd) dd.classList.remove('open');
+    }
+  });
+</script>
+</body>
+</html>

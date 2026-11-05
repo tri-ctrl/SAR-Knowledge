@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Building Digital Surface Models from SAR Stereo | SAR-Knowledge Blog</title>
+<meta name="description" content="A simple explanation of how multiple SAR images can be combined with a reference DEM to produce radargrammetric digital surface models for terrain and infrastructure analysis.">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../uploads/sar-knowledge-logo.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="bg-grid"></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../uploads/sar-knowledge-logo.svg" alt="SAR-Knowledge"><small>SAR</small></a>
+    <button class="nav-toggle" aria-label="Menu" onclick="this.nextElementSibling.classList.toggle('open')">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h14M3 10h14M3 14h14"/></svg>
+    </button>
+    <nav class="nav-links">
+      <a href="../use-cases.html">Solutions</a>
+      <a href="../gallery.html">Gallery</a>
+      <a href="../providers/foresight.html">FORESIGHT</a>
+      <a href="../case-studies.html">Case Studies</a>
+      <a href="../analytics/index.html">gIQ Platform</a>
+      <a href="../blog.html" class="active">Blog</a>
+      <div class="nav-dropdown" id="nav-learn">
+        <button onclick="document.getElementById('nav-learn').classList.toggle('open')">Learn <span class="chevron">▾</span></button>
+        <div class="dropdown-menu">
+          <div class="drop-label">Education</div>
+          <a href="../what-is-sar.html">What is SAR?</a>
+          <a href="../sar-data-products.html">Data Products</a>
+          <a href="../sar-providers.html">Providers</a>
+        </div>
+      </div>
+      <a class="ext" href="../index.html" target="_blank" rel="noopener">SAR-Knowledge ↗</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../blog.html">Blog</a><span class="sep">/</span><span class="cur">SAR stereo DSM</span></div>
+    <div style="margin-top:24px;">
+      <span class="post-tag post-tag-deepdives">Deep Dive</span>
+      <span class="post-tag post-tag-applications">Applications</span>
+    </div>
+    <h1 style="max-width:25ch;margin-top:20px;">Building digital surface models from SAR stereo</h1>
+    <div class="blog-meta">
+      <span class="bm-author">SAR-Knowledge SAR Team</span>
+      <span class="bm-sep">·</span>
+      <span class="bm-date">July 2026</span>
+      <span class="bm-sep">·</span>
+      <span class="bm-read">5 min read</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px;">
+  <div class="wrap narrow prose">
+
+    <p class="lede">A digital surface model, or DSM, describes the height of the visible surface: terrain, buildings, bridges, embankments, industrial pads and other objects above ground. Optical stereo is a familiar way to generate this type of product. SAR can also do it, with one important advantage: radar can collect through cloud, haze and darkness.</p>
+
+    <p>The approach described here is radargrammetric DSM generation. Instead of relying on colour photographs, it uses multiple SAR images taken from different viewing geometries. By matching the same surface features across those radar views, the workflow estimates height and builds a surface model that can support terrain analysis, infrastructure planning and operational monitoring.</p>
+
+    <figure class="article-figure-wide" style="margin:34px 0;">
+      <div class="blog-dsm-placeholder">
+        <div>
+          <span class="kicker">Placeholder</span>
+          <strong>Test Case A illustration</strong>
+          <p>DSM result, reference DEM comparison and quality layers will be added here.</p>
+        </div>
+      </div>
+      <figcaption class="mono-note" style="margin-top:12px;">Placeholder for Test Case A. Final figures can show the SAR-derived DSM, the reference surface and the residual or confidence view.</figcaption>
+    </figure>
+
+    <h2><span class="num">01</span>Why generate DSMs from SAR?</h2>
+
+    <p>Surface height is a core layer for many geospatial workflows. It helps teams understand drainage, line-of-sight, construction progress, flood exposure, slope stability and access constraints. In fast-moving or cloud-prone environments, waiting for clean optical stereo imagery can slow down the analysis.</p>
+
+    <p>SAR stereo gives another path. When a stack of SAR images covers the same area from different headings or incidence angles, the geometry contains height information. The challenge is that radar imagery is speckled, directional and harder to match than optical imagery. A useful production workflow therefore needs more than simple stereo matching. It needs quality control, a terrain prior and robust fusion.</p>
+
+    <h2><span class="num">02</span>The simple idea</h2>
+
+    <p>The workflow starts with a reference elevation layer, such as Copernicus GLO-30. This does not replace the SAR result. It provides a stable terrain guide so the matching process searches within a realistic height range instead of trying to solve everything from scratch.</p>
+
+    <p>Multiple SAR image pairs are then tested. For each pair, the system asks a practical question: if we assume a certain height at this location, do the two radar images line up? Repeating that test across many height candidates creates a best estimate of the surface height.</p>
+
+    <div class="callout subtle" style="margin:30px 0;">
+      <div class="kicker">In plain language</div>
+      <p>The reference DEM gives the workflow a starting shape. SAR stereo adds new evidence from radar viewing geometry. Robust fusion keeps the useful height estimates and reduces the influence of noisy or inconsistent matches.</p>
+    </div>
+
+    <h2><span class="num">03</span>Why quality control matters</h2>
+
+    <p>Not every SAR pair is equally useful for DSM generation. Some pairs have better overlap, viewing diversity and image stability. Others may be affected by temporal change, weak texture, speckle or poor geometric consistency.</p>
+
+    <p>That is why the technical pipeline uses several confidence checks before accepting height evidence. Local image matching measures whether features align. Interferogram and coherence-like checks help identify stable areas and weak pairs. Forward and backward consistency tests help detect matches that only work in one direction. The goal is to avoid publishing a height value just because one noisy pair produced a number.</p>
+
+    <h2><span class="num">04</span>From many height estimates to one DSM</h2>
+
+    <p>Once candidate heights are available, the workflow combines them using robust statistics. Outliers are rejected or downweighted, and the remaining estimates are fused into a smoother and more reliable surface. This is especially important in SAR, where bright scatterers, layover, shadows and changing surfaces can produce local errors.</p>
+
+    <p>A stable production approach works in stages. A coarser internal surface, for example around 10 m, is used to build the main terrain model. The output can then be published on a practical GIS grid, such as 5 m. Higher-detail refinement, such as 2 m, should be reserved for selected areas where the quality checks are strong enough.</p>
+
+    <figure class="article-figure-medium" style="margin:34px 0;">
+      <div class="blog-dsm-placeholder compact">
+        <div>
+          <span class="kicker">Placeholder</span>
+          <strong>DSM quality view</strong>
+          <p>Confidence, residual or accepted-pair support layer.</p>
+        </div>
+      </div>
+      <figcaption class="mono-note" style="margin-top:12px;">A production DSM should be delivered with quality layers, not only a height raster.</figcaption>
+    </figure>
+
+    <h2><span class="num">05</span>What this enables</h2>
+
+    <ul>
+      <li><strong>Terrain awareness in difficult conditions:</strong> generate elevation evidence where optical collection is limited by cloud, haze or darkness.</li>
+      <li><strong>Infrastructure context:</strong> support analysis around corridors, ports, industrial sites, bridges, embankments and built-up areas.</li>
+      <li><strong>Repeatable production:</strong> use a controlled workflow that ranks SAR pairs, fuses height estimates and publishes confidence layers.</li>
+      <li><strong>Targeted high-detail refinement:</strong> focus higher-resolution DSM generation on areas that pass quality thresholds.</li>
+    </ul>
+
+    <h2><span class="num">06</span>Operational boundaries</h2>
+
+    <p>SAR stereo DSM is powerful, but it is not magic. It works best when the image stack has suitable geometry, enough stable texture and limited scene change between acquisitions. Dense urban areas can be affected by layover and shadow. Smooth water, dynamic surfaces and weak radar texture are difficult. Validation against independent data such as LiDAR, aerial photogrammetry or trusted survey data remains important.</p>
+
+    <p>The practical message is straightforward: SAR-derived DSMs are most valuable when they are delivered as an operational product, with clear quality masks, confidence layers and acceptance rules. That turns the result from a technical raster into something analysts and decision-makers can use.</p>
+
+    <div class="callout" style="margin-top:44px;">
+      <div style="display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between;">
+        <div style="max-width:52ch;">
+          <div class="kicker">Related capability</div>
+          <h3>DSM generation in gIQ workflows</h3>
+          <p>Stereo DSM generation complements interferometry, backscatter processing and change detection by adding a surface-height layer to the SAR analytics stack.</p>
+        </div>
+        <div class="cluster">
+          <a class="btn btn-primary" href="../analytics/dem_generation.html">Open DEM workflow <span class="arrow">→</span></a>
+          <a class="btn btn-ghost" href="../analytics/index.html">Browse gIQ workflows <span class="arrow">→</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:56px;">
+      <div class="group-label">Related</div>
+      <div class="grid grid-2" style="margin-top:18px;">
+        <a class="card" href="../analytics/dem_generation.html">
+          <div class="badges"><span class="badge badge-slc">SLC</span><span class="badge badge-img">stereo</span><span class="badge badge-pre">DSM</span></div>
+          <h3>DEM Generation</h3>
+          <p>Generate terrain and surface elevation products from SAR image geometry and supporting reference data.</p>
+          <span class="card-link">Open workflow <span class="arrow">→</span></span>
+        </a>
+        <a class="card" href="../analytics/interferogram.html">
+          <div class="badges"><span class="badge badge-slc">SLC</span><span class="badge badge-interf">phase</span></div>
+          <h3>Interferogram</h3>
+          <p>Use phase information and coherence-like layers to assess pair quality and surface stability.</p>
+          <span class="card-link">Open workflow <span class="arrow">→</span></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="cluster" style="margin-top:48px;">
+      <a class="btn btn-ghost" href="../blog.html">← Back to Blog</a>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer"><div class="wrap"><div class="footer-inner">
+<div><a class="brand" href="../index.html"><img class="brand-logo" src="../uploads/sar-knowledge-logo.svg" alt="SAR-Knowledge"><small>SAR</small></a>
+<p class="footer-tag">Part of the <a href="../index.html" target="_blank" rel="noopener">SAR-Knowledge intelligence platform</a> — radar data access and purpose-built analytics, anywhere on Earth.</p></div>
+<div style="display:flex;gap:40px;flex-wrap:wrap;">
+  <div>
+    <div class="footer-col-label">Solutions</div>
+    <nav class="footer-nav" style="flex-direction:column;gap:6px;">
+      <a href="../use-cases.html">Use Cases</a>
+      <a href="../gallery.html">SAR Gallery</a>
+      <a href="../case-studies.html">Case Studies</a>
+      <a href="../analytics/index.html">gIQ Platform</a>
+      <a href="../providers/foresight.html">FORESIGHT</a>
+    </nav>
+  </div>
+  <div>
+    <div class="footer-col-label">Learn</div>
+    <nav class="footer-nav" style="flex-direction:column;gap:6px;">
+      <a href="../what-is-sar.html">What is SAR?</a>
+      <a href="../sar-data-products.html">Data Products</a>
+      <a href="../sar-providers.html">Providers</a>
+      <a href="../index.html" target="_blank" rel="noopener">SAR-Knowledge ↗</a>
+    </nav>
+  </div>
+</div>
+</div><div class="footer-base"><span>© 2026 SAR-Knowledge · SAR Solutions</span><span>Synthetic Aperture Radar · all-weather · day &amp; night</span></div></div></footer>
+
+<script>
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('#nav-learn')) {
+      var dd = document.getElementById('nav-learn');
+      if (dd) dd.classList.remove('open');
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Oil Spill Monitoring — UAE Gulf Coast, October–November 2026 | SAR-Knowledge Case Study</title>
+<meta name="description" content="How SAR-Knowledge monitored the October 2026 oil spill off the UAE's northern emirates for two weeks, combining FORESIGHT, Sentinel-1 and ICEYE SAR, AI screening plus expert analysts, and 72-hour drift forecasts.">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../uploads/sar-knowledge-logo.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="bg-grid"></div>
+<header class="nav"><div class="nav-inner">
+<a class="brand" href="../index.html"><img class="brand-logo" src="../uploads/sar-knowledge-logo.svg" alt="SAR-Knowledge"><small>SAR</small></a>
+<button class="nav-toggle" aria-label="Menu" onclick="this.nextElementSibling.classList.toggle('open')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+<nav class="nav-links">
+      <a href="../use-cases.html" class="active">Solutions</a>
+      <a href="../gallery.html">Gallery</a>
+      <a href="../providers/foresight.html">FORESIGHT</a>
+      <a href="../case-studies.html">Case Studies</a>
+  <a href="../analytics/index.html">gIQ Platform</a>
+      <a href="../blog.html">Blog</a>
+      <div class="nav-dropdown" id="nav-learn">
+        <button onclick="document.getElementById('nav-learn').classList.toggle('open')">Learn <span class="chevron">▾</span></button>
+        <div class="dropdown-menu">
+          <div class="drop-label">Education</div>
+          <a href="../what-is-sar.html">What is SAR?</a>
+          <a href="../sar-data-products.html">Data Products</a>
+          <a href="../sar-providers.html">Providers</a>
+        </div>
+      </div>
+      <a class="ext" href="../index.html" target="_blank" rel="noopener">SAR-Knowledge ↗</a>
+    </nav>
+</div></header>
+
+<section class="page-hero">
+  <div class="wrap" style="max-width:1100px;">
+    <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../case-studies.html">Case Studies</a><span class="sep">/</span><a href="../solutions/maritime.html">Maritime</a><span class="sep">/</span><span class="cur">Oil Spill Monitoring</span></div>
+    <div class="badges" style="margin-top:20px;"><span class="badge badge-change">Maritime</span><span class="badge badge-grd">GRD</span><span class="badge badge-vis">AI detection</span><span class="badge badge-ts">drift forecast</span><span class="badge badge-img">FORESIGHT + Sentinel-1 + ICEYE</span></div>
+    <h1>Oil Spill Monitoring</h1>
+    <p class="lead">In late October 2026, a tanker spill reached the coast of the UAE's northern emirates and closed beaches in Umm Al Quwain, Ras Al Khaimah and Sharjah. SAR-Knowledge tracked the slick for two weeks, with satellite observations on 13 of the 14 days. The service combined SAR-Knowledge's FORESIGHT constellation with open Sentinel-1 radar and Sentinel-2 optical data and commercial ICEYE imagery, AI screening by a SAR-Knowledge model plus expert analysts, and 72-hour drift forecasts, and delivered the results to UAE government agencies.</p>
+
+    <div class="stats-strip">
+      <div class="stat-item">
+        <div class="stat-num">13 / 14 days</div>
+        <div class="stat-label">Days observed</div>
+        <div class="stat-sub">21 Oct – 3 Nov 2026</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">16</div>
+        <div class="stat-label">Satellite observations</div>
+        <div class="stat-sub">4 sources, SAR and optical</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">~1,000 km²</div>
+        <div class="stat-label">Peak slick extent</div>
+        <div class="stat-sub">~80 km of coastline, 28 Oct</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">72 h</div>
+        <div class="stat-label">Drift forecast horizon</div>
+        <div class="stat-sub">ensemble, renewed on each pass</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:10px;">
+  <div class="wrap">
+    <img src="../uploads/usecase_oil_spill/oilspill_tracking_panels.jpg" alt="Fourteen small maps, one per observation from 21 October to 3 November 2026, showing the slick outline in red off the coast between Dubai and Ras Al Khaimah. It grows to about 1,008 km² on 28 October, then breaks into patches and shrinks to about 76 km² by 3 November." style="width:100%;border-radius:var(--radius);border:1px solid var(--border);background:#fff;">
+    <p class="mono-note" style="margin-top:12px;">The main slick from first detection to 3 November. Red fill: analyst-validated outline on that date. Dashed grey: previous observation. Areas are image-derived and approximate. Sources: FORESIGHT (SAR-Knowledge), Sentinel-1 and Sentinel-2 (ESA Copernicus), ICEYE.</p>
+  </div>
+
+  <div class="wrap narrow prose" style="margin-top:44px;">
+    <section>
+      <h2><span class="num">01</span>The event</h2>
+      <p>On 23 October 2026, the UAE Ministry of Climate Change and Environment announced that a tanker oil spill was affecting the beaches of Umm Al Quwain. Residents of Sharjah, Ajman, Umm Al Quwain and parts of Dubai had reported a fuel-like smell. Umm Al Quwain closed all its beaches. Ras Al Khaimah and Sharjah followed with precautionary closures, and more than 35 beaches and coastal areas were closed or restricted across the northern emirates. Authorities linked the spill to the tanker <em>Gem No. 2</em>, which had been involved in an incident in UAE waters earlier in the month.</p>
+      <p>Clean-up teams were deployed along the coast and water utilities increased monitoring at desalination intakes. On 30 October the ministry reported a "noticeable decline" in pollution intensity, with the oil concentrated off Umm Al Quwain and extending towards Ras Al Khaimah, Ajman and Sharjah.</p>
+      <p class="mono-note">Sources: <a href="https://www.thenationalnews.com/news/uae/2026/10/23/umm-al-quwain-beaches-uae-tanker-oil-spill/" target="_blank" rel="noopener">The National, 23 Oct</a> · <a href="https://gcaptain.com/oil-spill-off-uae-widens-satellite-images-show-prompting-more-beach-closures/" target="_blank" rel="noopener">Reuters via gCaptain, 26 Oct</a> · <a href="https://www.khaleejtimes.com/uae/sharjah-temporarily-closes-all-its-beaches-after-oil-spill-off-uae-shores" target="_blank" rel="noopener">Khaleej Times, Sharjah beach closures</a> · <a href="https://www.khaleejtimes.com/uae/uae-noticeable-decline-pollution-oil-spill-cleanup" target="_blank" rel="noopener">Khaleej Times / WAM, 30 Oct</a></p>
+      <p>SAR-Knowledge had been running a daily oil spill monitoring service over the UAE's Gulf waters for UAE government agencies since summer 2026. The slick was detected in imagery of <strong>21 October</strong> and from then on was re-mapped on every satellite pass.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">02</span>What it looked like from space</h2>
+      <p>Satellite radar (SAR) provides its own illumination and sees through cloud, haze, dust and darkness. Oil damps the small wind-driven waves that make the sea surface bright to radar, so a slick shows up as a <strong>dark, smooth patch</strong> on brighter water. This is why SAR is the operational standard for oil spill monitoring.</p>
+      <p>On the morning of 21 October, the Sentinel-1 pass captured the slick a few kilometres off the Umm Al Quwain coast.</p>
+      <div class="grid grid-2" style="margin-top:8px;">
+        <figure style="margin:0;"><img src="../uploads/usecase_oil_spill/oilspill_s1_21oct_detail.jpg" alt="Sentinel-1 SAR close-up of 21 October 2026 at 02:14 UTC showing an elongated dark oil slick, outlined in red, parallel to the Umm Al Quwain coast" style="width:100%;border-radius:var(--radius);border:1px solid var(--border);"><figcaption class="mono-note" style="margin-top:10px;"><strong>Sentinel-1, 21 Oct 2026, 02:14 UTC:</strong> a ~169 km² slick, about 40 km long and parallel to the coast. Copernicus Sentinel data (2026), processed by SAR-Knowledge.</figcaption></figure>
+        <figure style="margin:0;"><img src="../uploads/usecase_oil_spill/oilspill_foresight_21oct_detail.jpg" alt="FORESIGHT SAR close-up of 21 October 2026 at 08:30 UTC, showing the same dark oil slick outlined in red off the Umm Al Quwain coast" style="width:100%;border-radius:var(--radius);border:1px solid var(--border);"><figcaption class="mono-note" style="margin-top:10px;"><strong>FORESIGHT, 21 Oct 2026, 08:30 UTC:</strong> the same slick, with a similar shape and extent.</figcaption></figure>
+      </div>
+      <p class="mono-note" style="margin-top:10px;">Red: analyst-validated outline.</p>
+      <p>A FORESIGHT acquisition six hours later confirmed it independently, with a similar shape and extent. Two sensors agreeing on the same morning gave strong confidence that this was a real, persistent slick rather than a natural look-alike such as a calm-water patch. Combining sources in this way is central to the service.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">03</span>What responders need</h2>
+      <p>Environmental agencies, coast guards, ports, utilities and offshore operators ask the same three questions during a spill, and they ask them every day:</p>
+      <ul>
+        <li><strong>Where is the oil now, and how big is it?</strong></li>
+        <li><strong>Where will it go next, and which stretch of coast is exposed?</strong></li>
+        <li><strong>Is it growing, moving or breaking up?</strong></li>
+      </ul>
+      <p>Answering them requires frequent revisits, fast processing and outputs that responders can trust and load directly into their own systems.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">04</span>The SAR-Knowledge solution</h2>
+      <div class="grid grid-2" style="margin:18px 0;">
+        <div class="card"><div class="kicker">Multi-source SAR and optical</div><h3 style="font-size:17px;">Daily coverage, whatever the weather</h3><p style="font-size:14.5px;">Tasked <strong>FORESIGHT</strong> wide-swath passes form the backbone, completed by open Sentinel-1 data and commercial ICEYE tasking to fill revisit gaps. Sentinel-2 optical imagery adds a visual cross-check on clear days. No single constellation saw the slick every day; together they covered 13 of the 14 days, sometimes twice a day.</p></div>
+        <div class="card"><div class="kicker">SAR-Knowledge AI model</div><h3 style="font-size:17px;">Trained on Gulf waters</h3><p style="font-size:14.5px;">A SAR-Knowledge segmentation model, trained on regional FORESIGHT, ICEYE and Sentinel-1 imagery, screens each scene for slicks. Contextual evidence (wind, offshore platforms, recurrence) ranks candidates and removes known artefacts.</p></div>
+        <div class="card"><div class="kicker">Expert analysts</div><h3 style="font-size:17px;">AI screening plus expert analysts</h3><p style="font-size:14.5px;">The AI flags candidates; expert SAR analysts validate each one before it is reported. Each decision is fed back into training, so the model improves with every event.</p></div>
+        <div class="card"><div class="kicker">Drift forecast</div><h3 style="font-size:17px;">72 hours ahead</h3><p style="font-size:14.5px;">Each significant slick seeds an ensemble drift forecast driven by wind, current and wave forecasts. It shows where the oil is expected at +24, +48 and +72 h and when it reaches the shore.</p></div>
+      </div>
+      <p>The agencies received a <strong>daily report</strong> (coverage map, per-scene detections, slick tracking and drift forecasts) together with <strong>GeoJSON outlines</strong> ready for their own GIS.</p>
+      <h3 style="font-size:18px;margin-top:26px;">Inside the daily report</h3>
+      <p>Each report opens with a <strong>day summary</strong>: which satellite passes covered the area, how many possible slicks were found and their total area. It then gives <strong>one page per scene</strong> with the SAR overview, a close-up of each slick, its 72-hour drift forecast and a table of key facts (area, position, distance to the coast).</p>
+      <div class="grid grid-2" style="margin:14px 0 0;">
+        <figure style="margin:0;"><a href="../uploads/usecase_oil_spill/oilspill_report_22oct_summary.jpg"><img src="../uploads/usecase_oil_spill/oilspill_report_22oct_summary.jpg" alt="Day summary page of the 22 October 2026 oil spill report: two scenes processed, one possible slick, 473 km² total area, a coverage map of the FORESIGHT and Sentinel-1 footprints and a table of acquisitions" style="width:100%;border-radius:var(--radius);border:1px solid var(--border);"></a><figcaption class="mono-note" style="margin-top:8px;">Day summary: coverage of the day's passes and headline figures.</figcaption></figure>
+        <figure style="margin:0;"><a href="../uploads/usecase_oil_spill/oilspill_report_22oct_scene.jpg"><img src="../uploads/usecase_oil_spill/oilspill_report_22oct_scene.jpg" alt="Scene page of the 22 October 2026 oil spill report for the FORESIGHT pass: SAR overview, slick close-up, 72-hour drift forecast map and a detection table" style="width:100%;border-radius:var(--radius);border:1px solid var(--border);"></a><figcaption class="mono-note" style="margin-top:8px;">Scene page: FORESIGHT pass with slick close-up, drift forecast and key facts.</figcaption></figure>
+      </div>
+      <p class="mono-note" style="margin-top:10px;">Sample pages from the 22 October 2026 report. Click to enlarge.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">05</span>Two weeks of tracking</h2>
+      <div style="margin-top:8px;">
+      <img src="../uploads/usecase_oil_spill/oilspill_area_timeline.png" alt="Chart of the main slick's detected area from 21 October to 3 November 2026, coloured by sensor. It rises from 169 km² to about 1,008 km² on 28 October, then falls to between 214 and 387 km² from 29 October to 1 November and to 63–76 km² on 2–3 November." style="width:100%;border-radius:var(--radius);border:1px solid var(--border);">
+      <p class="mono-note" style="margin-top:12px;">Detected area of the main slick per observation, coloured by source. Areas from different sensors and wind conditions are indicative; the 29 Oct optical outline includes clean water between streaks.</p>
+      </div>
+      <p>The record shows two distinct phases:</p>
+      <ul>
+        <li><strong>21–28 October, spreading along the coast.</strong> The slick grew from about 170 km² to about 1,000 km², stretching some 80 km from Ajman to Ras Al Khaimah. It did not drift out to sea: its centre stayed within a few kilometres, and its landward edge stayed pressed against the Umm Al Quwain shoreline. This matched the beach closures in the news.</li>
+        <li><strong>29 October – 3 November, break-up and decline.</strong> The slick broke into separate patches and its total area fell to 200–400 km². From 1 November the remaining oil moved about 34 km south-west towards Sharjah and Dubai. By 2–3 November, only about 60–80 km² remained, in three patches between the Dubai–Sharjah border and Ajman. This is consistent with the decline the ministry reported on 30 October.</li>
+      </ul>
+      <p style="margin-top:24px;">The drift forecasts, renewed on every pass, told the same story ahead of time: small net movement over three days and early, sustained contact with the Umm Al Quwain shore. That told responders where to concentrate booms and clean-up crews, and which desalination intakes and ports to warn.</p>
+      <div class="grid grid-2" style="margin-top:12px;align-items:start;">
+        <figure style="margin:0;"><img src="../uploads/usecase_oil_spill/oilspill_foresight_22oct_overview.jpg" alt="Full FORESIGHT wide-swath SAR scene of 22 October 2026 covering the UAE coast from western Abu Dhabi to the Musandam peninsula and the Gulf of Oman, with the oil slick outlined in red off Umm Al Quwain" style="width:100%;display:block;border-radius:var(--radius);border:1px solid var(--border);"><figcaption class="mono-note" style="margin-top:10px;"><strong>FORESIGHT, 22 Oct 2026, 08:10 UTC:</strong> one wide-swath pass covers the UAE's Gulf coast from western Abu Dhabi to Musandam, plus the Gulf of Oman coast. The slick, outlined in red (~473 km²), lies off Umm Al Quwain.</figcaption></figure>
+        <figure style="margin:0;"><img src="../uploads/usecase_oil_spill/oilspill_drift_22oct.jpg" alt="72-hour drift forecast from the 22 October 2026 FORESIGHT observation, showing floating oil at +24, +48 and +72 hours moving towards the coast and oil stranding from Ajman to Umm Al Quwain" style="width:100%;display:block;border-radius:var(--radius);border:1px solid var(--border);"><figcaption class="mono-note" style="margin-top:10px;"><strong>72-hour drift forecast from that pass:</strong> 14-member ensemble. The slick centre moves only about 14 km in 72 h, first landfall is expected about 4 hours after the observation, and oil strands from Ajman to Umm Al Quwain (red triangles). The observations of 24–25 October confirmed a slick pressed against this shoreline.</figcaption></figure>
+      </div>
+    </section>
+
+    <section>
+      <h2><span class="num">06</span>Why it matters</h2>
+      <p>Gulf states depend on the sea for drinking water, trade, energy and tourism, and the region's shipping lanes and offshore fields carry constant spill risk. This event shows what a satellite-based service brings to that risk:</p>
+      <ul>
+        <li><strong>Early warning:</strong> wide-area screening of the whole coastline every day, independent of weather and daylight.</li>
+        <li><strong>A shared operational picture:</strong> one validated outline per pass, comparable from day to day, that every agency can work from.</li>
+        <li><strong>Forward-looking response:</strong> drift forecasts that show which coast is exposed and when, to protect desalination plants, ports, beaches and habitats.</li>
+        <li><strong>Evidence and accountability:</strong> a timestamped, traceable record of the spill's extent, useful for incident investigation, liability and insurance.</li>
+        <li><strong>Sovereign capability:</strong> a UAE-operated constellation and models trained on regional waters, scalable from a single emirate to the whole Gulf.</li>
+      </ul>
+      <p>The same service can be delivered as <strong>continuous monitoring</strong> for governments and offshore operators, as <strong>on-demand event response</strong> when an incident occurs, or as an <strong>alert feed</strong> into existing maritime and environmental systems.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">07</span>Limits to keep in mind</h2>
+      <p><strong>SAR detections indicate possible oil, not confirmed oil.</strong> No satellite method, SAR included, can confirm a slick with 100% certainty: natural films, calm water and other look-alikes can produce similar signatures. Each detection is a validated indication of a possible slick, which helps agencies focus their aerial and ground resources where they matter most.</p>
+      <p>SAR shows where oil damps the sea surface. It does not measure thickness or volume, and very calm or very rough seas reduce contrast. Areas from different sensors are indicative rather than strictly comparable, and drift forecasts depend on the quality of wind and current forecasts. Satellite monitoring is most effective combined with aerial surveillance, vessel data and field sampling, and the SAR-Knowledge outputs are designed to feed that picture.</p>
+    </section>
+
+    <div class="callout" style="margin-top:8px;"><div class="kicker">Related</div><h3>Maritime and SAR</h3><div class="grid grid-2" style="margin-top:18px;"><a class="card" href="../solutions/maritime.html"><div class="badges"><span class="badge badge-change">Maritime</span><span class="badge badge-grd">Oil spill</span></div><h3 style="font-size:18px;">Maritime Monitoring Solutions</h3><span class="card-link">Explore solution <span class="arrow">→</span></span></a><a class="card" href="../providers/foresight.html"><div class="badges"><span class="badge badge-img">FORESIGHT</span><span class="badge badge-grd">SAR-Knowledge</span></div><h3 style="font-size:18px;">The FORESIGHT Constellation</h3><span class="card-link">Learn more <span class="arrow">→</span></span></a><a class="card" href="port-activity-intelligence.html"><div class="badges"><span class="badge badge-slc">SLC</span><span class="badge badge-change">CCD</span></div><h3 style="font-size:18px;">Port Activity Intelligence</h3><span class="card-link">Read case study <span class="arrow">→</span></span></a><a class="card" href="../data/what-sar-can-and-cannot-see.html"><div class="badges"><span class="badge badge-pre">Learn</span></div><h3 style="font-size:18px;">What SAR Can and Cannot See</h3><span class="card-link">Read article <span class="arrow">→</span></span></a></div></div>
+
+    <div class="cluster" style="margin-top:40px;"><a class="btn btn-ghost" href="../case-studies.html">← Back to Case Studies</a><a class="btn btn-ghost" href="../solutions/maritime.html">Maritime Solutions →</a></div>
+  </div>
+</section>
+
+<footer class="footer"><div class="wrap"><div class="footer-inner">
+<div><a class="brand" href="../index.html"><img class="brand-logo" src="../uploads/sar-knowledge-logo.svg" alt="SAR-Knowledge"><small>SAR</small></a>
+<p class="footer-tag">Part of the <a href="../index.html" target="_blank" rel="noopener">SAR-Knowledge intelligence platform</a> — radar data access and purpose-built analytics, anywhere on Earth.</p></div>
+<nav class="footer-nav"><a href="../what-is-sar.html">What is SAR?</a><a href="../sar-data-products.html">Data Products</a><a href="../sar-providers.html">Providers</a><a href="../case-studies.html">Case Studies</a>
+  <a href="../analytics/index.html">gIQ Platform</a><a href="../use-cases.html">Solutions</a><a href="../index.html" target="_blank" rel="noopener">SAR-Knowledge ↗</a></nav>
+</div><div class="footer-base"><span>© 2026 SAR-Knowledge · SAR Solutions</span><span>Synthetic Aperture Radar · all-weather · day &amp; night</span></div></div></footer>
+<script>
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('#nav-learn')) {
+      var dd = document.getElementById('nav-learn');
+      if (dd) dd.classList.remove('open');
+    }
+  });
+</script>
+</body>
+</html>

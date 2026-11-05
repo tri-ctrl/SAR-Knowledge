@@ -1,0 +1,162 @@
+{
+  "tool": "Built-in imagegen",
+  "method": "Generated replacement branding was composited only into the specified branding regions of the original source images. The original map, radar and measurement regions were retained. Images remain at their original dimensions.",
+  "prompt": "Replace Space42 / SPACE42 / Space 42 branding with the exact text SAR-Knowledge. Preserve the complete framing, aspect ratio, all map and radar imagery, measurements, coordinates, dates, UI, report content, and all other text. Change only the specified logo or text.",
+  "specific_prompts": {
+    "sarDigitalTwin": "Replace the top header wordmark only, retaining the SAR DIGITAL TWIN title.",
+    "sandOverview": "Replace the bottom-right wordmark and the Space42 reference in the right-hand sidebar paragraph.",
+    "floodOverview": "Replace the bottom-right wordmark and both Space42 references in the right-hand sidebar paragraphs.",
+    "interferogram": "Replace the Copyright and Processing brand names in the bottom-right legend. Retain all scientific content and other credits.",
+    "oilSummary": "Replace the top-right logo, the FORESIGHT source label in the table, and the footer brand name.",
+    "oilScene": "Replace the IMAGE SOURCE brand name, the SAR overview caption brand name, and the footer brand name.",
+    "other_images": "Replace the bottom-right wordmark only; retain adjacent GIQ branding."
+  },
+  "assets": {
+    "uploads/usecase_etihad_deformation/sar-digital-twin-platform.jpg": {
+      "sha256": "719c974b472f43767436759edbd942e12ace03f61ead062e6c570561d6918b00",
+      "regions": [
+        [
+          0.128,
+          0.951,
+          0.12,
+          0.042
+        ]
+      ]
+    },
+    "uploads/usecase_flood_extent.jpg": {
+      "sha256": "6b97aaff1eb63924efcd8a2f83542e5c1ef7e6ee0eb3df67791af7be8330ba60",
+      "regions": [
+        [
+          0.82,
+          0.01,
+          0.179,
+          0.075
+        ]
+      ]
+    },
+    "uploads/usecase_sand_railway.jpg": {
+      "sha256": "6cfb2b936673827ba6e54a024b236fc27827d87f6085b282b2d97d5571187708",
+      "regions": [
+        [
+          0.82,
+          0.01,
+          0.179,
+          0.075
+        ]
+      ]
+    },
+    "uploads/usecase_flood_acd_pipeline.jpg": {
+      "sha256": "6fd1918ca05309a7fbb0693e1e46a9b3cef0a91c9eb1711e870374adccb2a82d",
+      "regions": [
+        [
+          0.82,
+          0.01,
+          0.179,
+          0.075
+        ]
+      ]
+    },
+    "uploads/usecase_sand_pipeline.jpg": {
+      "sha256": "2f9203a3ddea6a0e3fbe2d0e1718064b7115c68ac18cd2bdf95c49c1c75077ce",
+      "regions": [
+        [
+          0.82,
+          0.01,
+          0.179,
+          0.075
+        ]
+      ]
+    },
+    "uploads/usecase_sand_overview.jpg": {
+      "sha256": "192d831cd1fdde0cd23c092a659dc1c2f3af5c99913496e3931128d126b96c38",
+      "regions": [
+        [
+          0.82,
+          0.01,
+          0.179,
+          0.075
+        ],
+        [
+          0.77,
+          0.615,
+          0.22,
+          0.125
+        ]
+      ]
+    },
+    "uploads/usecase_flood_overview.jpg": {
+      "sha256": "ccbbd65d2782accde058db6e1e21b392a9f0ff17045dc1aebb166bce0496159d",
+      "regions": [
+        [
+          0.82,
+          0.01,
+          0.179,
+          0.075
+        ],
+        [
+          0.77,
+          0.39,
+          0.22,
+          0.16
+        ]
+      ]
+    },
+    "uploads/blog/venezuela-earthquake/venezuela-sentinel1-interferogram.jpg": {
+      "sha256": "5574525ce14a5e66448282f4ed1807a0be6526c04ab83419d144badeaf229f2e",
+      "regions": [
+        [
+          0.793,
+          0.075,
+          0.206,
+          0.075
+        ]
+      ]
+    },
+    "uploads/usecase_oil_spill/oilspill_report_22oct_summary.jpg": {
+      "sha256": "a3ea9aaa9ef616efdb2f8e41e75c1e24ac196e29855a775b48b7c5ed2b8b5332",
+      "regions": [
+        [
+          0.85,
+          0.897,
+          0.12,
+          0.044
+        ],
+        [
+          0.529,
+          0.54,
+          0.22,
+          0.04
+        ],
+        [
+          0.75,
+          0.012,
+          0.22,
+          0.04
+        ]
+      ]
+    },
+    "uploads/usecase_oil_spill/oilspill_report_22oct_scene.jpg": {
+      "sha256": "33ee88605ba3c7a252c2ba487389a6f22bd2f46b783326703e8c54ccdae72c80",
+      "regions": [
+        [
+          0.835,
+          0.82,
+          0.15,
+          0.055
+        ],
+        [
+          0.44,
+          0.185,
+          0.255,
+          0.033
+        ],
+        [
+          0.73,
+          0.025,
+          0.24,
+          0.036
+        ]
+      ]
+    }
+  }
+}

@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Normalized Geocoded Backscatter Processing — SAR-Knowledge SAR Analytics</title>
+<meta name="description" content="In flat terrain, raw backscatter is fine. In mountains it misleads — slopes facing the radar blaze bright and slopes facing away fall dark, regardless">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .page-layout { display: grid; grid-template-columns: 200px minmax(0,760px); gap: 56px; align-items: start; }
+  .page-toc { position: sticky; top: 90px; display: flex; flex-direction: column; gap: 1px; align-self: start; max-height: calc(100vh - 120px); overflow-y: auto; }
+  .page-toc-label {
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px;
+  }
+  .page-toc a {
+    font-family: var(--font-mono); font-size: 12.5px; color: var(--text-muted); text-decoration: none;
+    padding: 6px 0 6px 12px; border-left: 2px solid var(--border); line-height: 1.4;
+    transition: color .15s, border-color .15s;
+  }
+  .page-toc a:hover { color: var(--text); border-color: var(--border-hi); }
+  .page-toc a.active { color: var(--accent); border-color: var(--accent); }
+  @media (max-width: 980px) {
+    .page-layout { grid-template-columns: 1fr; }
+    .page-toc { display: none; }
+  }
+</style>
+<link rel="icon" href="../uploads/sar-knowledge-logo.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="bg-grid"></div>
+<header class="nav"><div class="nav-inner">
+<a class="brand" href="../index.html"><img class="brand-logo" src="../uploads/sar-knowledge-logo.svg" alt="SAR-Knowledge"><small>SAR</small></a>
+<button class="nav-toggle" aria-label="Menu" onclick="this.nextElementSibling.classList.toggle('open')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+<nav class="nav-links">
+      <a href="../use-cases.html">Solutions</a>
+      <a href="../gallery.html">Gallery</a>
+      <a href="../providers/foresight.html">FORESIGHT</a>
+      <a href="../case-studies.html">Case Studies</a>
+      <a href="../analytics/index.html" class="active">gIQ Platform</a>
+      <a href="../blog.html">Blog</a>
+      <div class="nav-dropdown" id="nav-learn">
+        <button onclick="document.getElementById('nav-learn').classList.toggle('open')">Learn <span class="chevron">▾</span></button>
+        <div class="dropdown-menu">
+          <div class="drop-label">Education</div>
+          <a href="../what-is-sar.html">What is SAR?</a>
+          <a href="../sar-data-products.html">Data Products</a>
+          <a href="../sar-providers.html">Providers</a>
+        </div>
+      </div>
+      <a class="ext" href="../index.html" target="_blank" rel="noopener">SAR-Knowledge ↗</a>
+    </nav>
+</div></header>
+<section class="page-hero">
+  <div class="wrap">
+    <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Analytics</a><span class="sep">/</span><span class="cur">Normalized Geocoded Backscatter Processing</span></div>
+    <div class="badges" style="margin-top:20px;"><span class="badge badge-grd">GRD → RTC</span><span class="badge badge-img">1 image</span><span class="badge badge-pre">preprocessing</span></div>
+    <h1>Normalized Geocoded Backscatter Processing</h1>
+    <p class="lead">In flat terrain, raw backscatter is fine. In mountains it misleads — slopes facing the radar blaze bright and slopes facing away fall dark, regardless of what is actually on the ground. RTC removes that bias so brightness means the same thing everywhere.</p>
+  </div>
+</section>
+<section class="section" style="padding-top:10px;">
+  <div class="wrap">
+    <div class="page-layout">
+      <nav class="page-toc" aria-label="Table of contents">
+        <div class="page-toc-label">On this page</div>
+        <a href="#purpose">01 Purpose</a>
+        <a href="#key-benefits">02 Key Benefits</a>
+        <a href="#concept">03 Concept</a>
+        <a href="#example-product">04 Example Product</a>
+        <a href="#why-it-is-useful">05 Why It Is Useful</a>
+        <a href="#high-level-processing-workflow">06 High-Level Processing Workflow</a>
+        <a href="#inputs">07 Inputs</a>
+        <a href="#output">08 Output</a>
+        <a href="#main-user-parameters">09 Main User Parameters</a>
+        <a href="#input-requirements">10 Input Requirements</a>
+        <a href="#interpretation-guide">11 Interpretation Guide</a>
+        <a href="#best-use-cases">12 Best Use Cases</a>
+        <a href="#limitations">13 Limitations</a>
+        <a href="#summary">14 Summary</a>
+      </nav>
+      <div class="prose">
+    <section><h2 id="purpose"><span class="num">01</span>Purpose</h2><p>Apply <strong>radiometric terrain correction</strong> so that backscatter values are normalised for the local terrain geometry. The output — typically terrain-flattened gamma-naught — is comparable across slopes, look angles and scenes, making it the right foundation for any backscatter comparison in real topography.</p></section>
+    <section><h2 id="key-benefits"><span class="num">02</span>Key Benefits</h2><ul><li><strong>Terrain brightness bias removed.</strong> Slope-driven over- and under-illumination is corrected.</li><li><strong>Cross-geometry comparability.</strong> Values line up across different look angles and orbits.</li><li><strong>Reliable time-series.</strong> The prerequisite for honest backscatter change tracking.</li><li><strong>Better classification.</strong> Land-cover separability improves once topography is removed.</li></ul></section>
+    <section><h2 id="concept"><span class="num">03</span>Concept</h2><p>Radiometric calibration converts the sensor's recorded values into normalised radar cross-section (sigma-naught), and a speckle filter reduces the grainy noise inherent to coherent radar. Using a DEM, the processor then models the <strong>actual illuminated ground area</strong> contributing to each pixel and normalises the radiometry accordingly — converting σ⁰ into terrain-flattened γ⁰. Combined with geocoding, this yields an analysis-ready backscatter product in map coordinates.</p></section>
+    <section><h2 id="example-product"><span class="num">04</span>Example Product</h2>
+    <img src="../uploads/normalized_backscatter_s1_fujairah.png" alt="Normalized geocoded backscatter (γ⁰ dB) — Sentinel-1, Fujairah region, terrain-flattened" style="width:65%;display:block;margin:0 auto;border-radius:var(--radius);border:1px solid var(--border);">
+    <p class="mono-note" style="margin-top:12px;">Sentinel-1 data over the Fujairah region (UAE). Unlike standard geocoded backscatter — which corrects only <strong>geometric</strong> distortions (foreshortening, layover) — normalized geocoded processing also removes the <strong>radiometric</strong> bias induced by terrain. Slopes facing the radar no longer appear artificially bright and slopes facing away no longer appear artificially dark, so backscatter values become comparable across the full scene regardless of topography. The Hajar mountain range is visible, but its brightness now reflects the surface properties rather than the slope angle.</p></section>
+    <section><h2 id="why-it-is-useful"><span class="num">05</span>Why It Is Useful</h2><p>Without RTC, a backscatter time-series in hilly terrain confuses topography with change. RTC strips the topographic signal so that what remains reflects the surface itself — essential for monitoring, classification and any quantitative comparison.</p></section>
+    <section><h2 id="high-level-processing-workflow"><span class="num">06</span>High-Level Processing Workflow</h2><ol><li>Ingest the single SAR acquisition (as full zipped product)</li><li>Radiometric calibration to σ⁰</li><li>Speckle filtering</li><li>Radiometric terrain flattening to γ⁰</li><li>Terrain geocoding to map coordinates</li><li>Conversion to decibels</li></ol></section>
+    <section><h2 id="inputs"><span class="num">07</span>Inputs</h2><ul><li>One SAR scene (GRD)</li></ul></section>
+    <section><h2 id="output"><span class="num">08</span>Output</h2><p>A <strong>radiometrically terrain-corrected γ⁰ backscatter</strong> raster in map geometry — analysis-ready and comparable across terrain.</p></section>
+    <section><h2 id="main-user-parameters"><span class="num">09</span>Main User Parameters</h2><div class="table-wrap"><table class="data"><thead><tr><th>Parameter</th><th>What it controls</th></tr></thead><tbody><tr><td>Output name</td><td style="font-weight:400;color:var(--text-soft);">Name assigned to the generated product</td></tr><tr><td>Polarization</td><td style="font-weight:400;color:var(--text-soft);">Polarization channel used (VV, VH, HH, HV, limited to what's available in the input data)</td></tr><tr><td>Geometric correction method</td><td style="font-weight:400;color:var(--text-soft);">Auto, terrain correction, or ellipsoid correction</td></tr><tr><td>DEM</td><td style="font-weight:400;color:var(--text-soft);">Digital elevation model used for correction, auto, SRTM 30m/90m, or Copernicus 30m/90m</td></tr><tr><td>Number of looks</td><td style="font-weight:400;color:var(--text-soft);">Multilooking factor (default 1, i.e. no multilooking)</td></tr><tr><td>Subset WKT</td><td style="font-weight:400;color:var(--text-soft);">Optional AOI subset, drawn interactively in gIQ</td></tr></tbody></table></div></section>
+    <section><h2 id="input-requirements"><span class="num">10</span>Input Requirements</h2><ul><li>One GRD-level SAR layer, ingested as full zipped product</li></ul></section>
+    <section><h2 id="interpretation-guide"><span class="num">11</span>Interpretation Guide</h2><p>Backscatter is now comparable from slope to slope: differences in brightness reflect surface type and condition, not the angle of the hillside. Ideal for stacking and differencing over time.</p></section>
+    <section><h2 id="best-use-cases"><span class="num">12</span>Best Use Cases</h2><ul><li>Backscatter time-series in mountainous terrain</li><li>Land-cover classification across varied relief</li><li>Cross-geometry or cross-sensor backscatter comparison</li></ul></section>
+    <section><h2 id="limitations"><span class="num">13</span>Limitations</h2><ul><li>Highly dependent on DEM accuracy and resolution</li><li>Radar shadow remain unrecoverable</li><li>A single-scene preprocessing step — not change analysis itself</li></ul></section>
+    <section><h2 id="summary"><span class="num">14</span>Summary</h2><p>Analysis-ready, terrain-normalised backscatter. The correct base layer whenever you intend to compare radar brightness across terrain, satellite passes or through time.</p></section>
+    <div class="callout" style="margin-top:8px;"><div class="kicker">Next steps</div><h3>Related workflows</h3><div class="grid grid-2" style="margin-top:18px;"><a class="card" href="radar_backscatter_processing.html"><div class="badges"><span class="badge badge-grd">GRD</span><span class="badge badge-img">1 image</span><span class="badge badge-pre">preprocessing</span></div><h3 style="font-size:18px;">Radar Backscatter Processing</h3><span class="card-link">Open <span class="arrow">→</span></span></a><a class="card" href="sbas_mintpy.html"><div class="badges"><span class="badge badge-slc">SLC</span><span class="badge badge-img">10+ images</span><span class="badge badge-ts">time-series</span></div><h3 style="font-size:18px;">SBAS Time-Series</h3><span class="card-link">Open <span class="arrow">→</span></span></a></div></div>
+
+    <div class="cluster" style="margin-top:40px;"><a class="btn btn-ghost" href="index.html">← Back to Analytics</a></div>
+  </div>
+    </div>
+  </div>
+</section>
+<script>
+  (function(){
+    var links = Array.prototype.slice.call(document.querySelectorAll('.page-toc a'));
+    if(!links.length) return;
+    var targets = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); }).filter(Boolean);
+    if(!('IntersectionObserver' in window)){ return; }
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        var link = links[targets.indexOf(entry.target)];
+        if(!link) return;
+        if(entry.isIntersecting){
+          links.forEach(function(a){ a.classList.remove('active'); });
+          link.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-96px 0px -70% 0px', threshold: 0 });
+    targets.forEach(function(t){ observer.observe(t); });
+  })();
+</script>
+<footer class="footer"><div class="wrap"><div class="footer-inner">
+<div><a class="brand" href="../index.html"><img class="brand-logo" src="../uploads/sar-knowledge-logo.svg" alt="SAR-Knowledge"><small>SAR</small></a>
+<p class="footer-tag">Part of the <a href="../index.html" target="_blank" rel="noopener">SAR-Knowledge intelligence platform</a> — radar data access and purpose-built analytics, anywhere on Earth.</p></div>
+<nav class="footer-nav"><a href="../what-is-sar.html">What is SAR?</a><a href="../sar-data-products.html">Data Products</a><a href="../sar-providers.html">Providers</a><a href="../case-studies.html">Case Studies</a>
+  <a href="../analytics/index.html">gIQ Platform</a><a href="../use-cases.html">Solutions</a><a href="../index.html" target="_blank" rel="noopener">SAR-Knowledge ↗</a></nav>
+</div><div class="footer-base"><span>© 2026 SAR-Knowledge · SAR Solutions</span><span>Synthetic Aperture Radar · all-weather · day &amp; night</span></div></div></footer>
+<script>
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('#nav-learn')) {
+      var dd = document.getElementById('nav-learn');
+      if (dd) dd.classList.remove('open');
+    }
+  });
+</script>
+</body></html>

@@ -1,0 +1,619 @@
+{
+  "source": "https://exploresar-shared.giq.project.internal",
+  "pages": 36,
+  "files": {
+    "analytics/amplitude_change_detection.html": {
+      "path": "analytics/amplitude_change_detection.html",
+      "bytes": 15573,
+      "sha256": "40feba00eac32104282a21e01f95261534e5cf64ac690b51a71c496e6c5b74a5"
+    },
+    "analytics/coherence.html": {
+      "path": "analytics/coherence.html",
+      "bytes": 13806,
+      "sha256": "4ea1a9e19dc5825c71b1ca446e0843af57bc93a46cd0cba661d52c741487d231"
+    },
+    "analytics/coherent_change_detection.html": {
+      "path": "analytics/coherent_change_detection.html",
+      "bytes": 15690,
+      "sha256": "4aa789883775abdc0fb5dab705927cff15eae55b34fd49f4743764f9cd96aca5"
+    },
+    "analytics/dem_generation.html": {
+      "path": "analytics/dem_generation.html",
+      "bytes": 14238,
+      "sha256": "85832f43273b67928556a873c138da97e24c76533956e2954f06ed0de88334d4"
+    },
+    "analytics/geocoded_backscatter_processing.html": {
+      "path": "analytics/geocoded_backscatter_processing.html",
+      "bytes": 13865,
+      "sha256": "2cfb89bf30db08270145f9069f3a9b21d2b6e92b0aa112a3746a94694231780e"
+    },
+    "analytics/index.html": {
+      "path": "analytics/index.html",
+      "bytes": 12079,
+      "sha256": "ea54a7ce2a5e876ca85e62acc6c00473eae11acfdac7cd2f7509a65f62bc2c36"
+    },
+    "analytics/interferogram.html": {
+      "path": "analytics/interferogram.html",
+      "bytes": 16269,
+      "sha256": "1a40f3a6d73c1034763a1208f5c51b5e1984a77aa5c5b32a2980a496d9d19b38"
+    },
+    "analytics/pseudo_csi.html": {
+      "path": "analytics/pseudo_csi.html",
+      "bytes": 17770,
+      "sha256": "b530829f942df59856a7c6ef89edd981ae34ef2bb0232b4c0a8603048c29a215"
+    },
+    "analytics/radar_backscatter_processing.html": {
+      "path": "analytics/radar_backscatter_processing.html",
+      "bytes": 13250,
+      "sha256": "7f46ca6fb1166fbee2ec5a099436cddb9b8dbd58f7c61cc97153b93e0aab510b"
+    },
+    "analytics/rtc_backscatter_processing.html": {
+      "path": "analytics/rtc_backscatter_processing.html",
+      "bytes": 13929,
+      "sha256": "18ccc56acc4bbbc295eb13eb428cc9bf8002d0fa9d85803215ed8c4c9aff18ee"
+    },
+    "analytics/sbas_mintpy.html": {
+      "path": "analytics/sbas_mintpy.html",
+      "bytes": 14914,
+      "sha256": "38f9c0b2a46a2d67a12ba3048b64f6de6e097250a1f227d92998701c8fbc1788"
+    },
+    "blog.html": {
+      "path": "blog.html",
+      "bytes": 11857,
+      "sha256": "b882e4f72047d1d9ff53c04f6f991c1a6f9cf0901a573635d1377c9cedbd6e19"
+    },
+    "blog/foresight-pseudo-csi-al-reem.html": {
+      "path": "blog/foresight-pseudo-csi-al-reem.html",
+      "bytes": 15583,
+      "sha256": "0fdbf23285f60671e6bb7fab6aa557c8f7ec9e324e116aae9d87a6efd9c37a2b"
+    },
+    "blog/pseudo-csi-giza-20-images.html": {
+      "path": "blog/pseudo-csi-giza-20-images.html",
+      "bytes": 17158,
+      "sha256": "59be0b8e16d96ec6e74e5bd8df0818bb699ef05fc05cd1cab4a776e109b83222"
+    },
+    "blog/pseudo-csi-standardization-generalization.html": {
+      "path": "blog/pseudo-csi-standardization-generalization.html",
+      "bytes": 48223,
+      "sha256": "2acb1071a69a7033a43cde22d3dc49e48bd42ac4f0456adef27d7a5029ae973a"
+    },
+    "blog/space42-venezuela-earthquake-response.html": {
+      "path": "blog/sar-knowledge-venezuela-earthquake-response.html",
+      "bytes": 12254,
+      "sha256": "675b3e8f61f45de007eafcc687f8875c3fdad255fbbd8f7338745cb2d9043697"
+    },
+    "blog/stereo-dsm-from-sar.html": {
+      "path": "blog/stereo-dsm-from-sar.html",
+      "bytes": 13271,
+      "sha256": "a11060f4700de39a9fc4c67a36fabb6533f19c0ea5dc7be57888704103155f57"
+    },
+    "blog/why-own-your-constellation.html": {
+      "path": "blog/why-own-your-constellation.html",
+      "bytes": 16526,
+      "sha256": "c69e46aef024b850a23a899565372ec6c06b2d30fc0cae679ac2f04934f7b1cf"
+    },
+    "case-studies.html": {
+      "path": "case-studies.html",
+      "bytes": 7966,
+      "sha256": "8705e4a57f5571b014b57cf8cf3d50b0a727d925be34cb3d897168f0969b4276"
+    },
+    "gallery.html": {
+      "path": "gallery.html",
+      "bytes": 14957,
+      "sha256": "058a5815334b812e8223701585941f7821636abd5c8a63525da63a863974b1ac"
+    },
+    "index.html": {
+      "path": "index.html",
+      "bytes": 23580,
+      "sha256": "7f336860080ffc56b39c765126c7108f00b93e4747ff66dfa7ff42436be313ab"
+    },
+    "providers/foresight.html": {
+      "path": "providers/foresight.html",
+      "bytes": 46136,
+      "sha256": "1fe56bb091dc58e69f6f6867fbd0dcff121b69f8ba6ed84a902200d68e1278c9"
+    },
+    "sar-data-products.html": {
+      "path": "sar-data-products.html",
+      "bytes": 41691,
+      "sha256": "9c5055b5d128983ae96da0da14ffe970310996e0893d3c39ebe5604a6d7154c9"
+    },
+    "sar-providers.html": {
+      "path": "sar-providers.html",
+      "bytes": 14096,
+      "sha256": "a27b3b542042600ec78668cc226c280afdd6497819bc1439dfa874cb615869cd"
+    },
+    "solutions/agriculture.html": {
+      "path": "solutions/agriculture.html",
+      "bytes": 5831,
+      "sha256": "218070bca65e912f4e3dcbf310968a8cfe4763276d856dfec5784ecb9e902950"
+    },
+    "solutions/defence-security.html": {
+      "path": "solutions/defence-security.html",
+      "bytes": 6626,
+      "sha256": "f34afc07552ded58c7a13fc349655120387a174283287540f518ff226df78fe8"
+    },
+    "solutions/energy-infrastructure.html": {
+      "path": "solutions/energy-infrastructure.html",
+      "bytes": 7261,
+      "sha256": "bc48da08383efcb7736566aad91d5ebb24e7a9bbd7899c994a0f3758d71710a5"
+    },
+    "solutions/maritime.html": {
+      "path": "solutions/maritime.html",
+      "bytes": 7817,
+      "sha256": "78cc2a5f61a1eddfd17082058daff9b3a4bd9731765144de886ab67024385326"
+    },
+    "style.css": {
+      "path": "style.css",
+      "bytes": 44308,
+      "sha256": "e26a7470ade50868f8c5f0cbb2d33b2ab4ab2f8e2aecb40017d3e1188bea7d87"
+    },
+    "uploads/amplitude_change_detection.png": {
+      "path": "uploads/amplitude_change_detection.png",
+      "bytes": 2025128,
+      "sha256": "2f1d93ec37cfe178b22cd9d8002c2f6183ee9cdcf913c381cf444caab49f36e8"
+    },
+    "uploads/blog/pseudo-csi-generalization/pseudo_csi_2images_pseudoCSI_1_3Apr2026_asc_az_55_94deg.png": {
+      "path": "uploads/blog/pseudo-csi-generalization/pseudo_csi_2images_pseudoCSI_1_3Apr2026_asc_az_55_94deg.png",
+      "bytes": 1329787,
+      "sha256": "854627e8c9d03e48b1b4b48b8e555ca708d94b1fbde5dc435d4a83496f68ed24"
+    },
+    "uploads/blog/pseudo-csi-generalization/pseudo_csi_2images_pseudoCSI_2_3Apr2026_asc_az_68_81deg.png": {
+      "path": "uploads/blog/pseudo-csi-generalization/pseudo_csi_2images_pseudoCSI_2_3Apr2026_asc_az_68_81deg.png",
+      "bytes": 1304085,
+      "sha256": "80f9c4e2a877968bedcceb1ecadf464a6dc292fa0379fd3a47187e5ea4fdb61e"
+    },
+    "uploads/blog/pseudo-csi-generalization/pseudo_csi_2images_pseudoCSI_3_4Apr2026_desc_az_255_305deg.png": {
+      "path": "uploads/blog/pseudo-csi-generalization/pseudo_csi_2images_pseudoCSI_3_4Apr2026_desc_az_255_305deg.png",
+      "bytes": 1232314,
+      "sha256": "61f05f830448faefeb8f23df3fd451eaa543fbe2eedab997d7cc3d73791e721b"
+    },
+    "uploads/blog/pseudo-csi-generalization/pseudo_csi_4images_configuration.png": {
+      "path": "uploads/blog/pseudo-csi-generalization/pseudo_csi_4images_configuration.png",
+      "bytes": 1364142,
+      "sha256": "44cbaa873982c60821f59d62550bad3d47107a7387d79ed6f94ec6a47c2b41ab"
+    },
+    "uploads/blog/pseudo-csi-generalization/pseudo_csi_4images_pseudoCSI.png": {
+      "path": "uploads/blog/pseudo-csi-generalization/pseudo_csi_4images_pseudoCSI.png",
+      "bytes": 1405995,
+      "sha256": "7767803e38084ec0803a222a3a37afe2ad49552e83bc15acb4635d6235462622"
+    },
+    "uploads/blog/pseudo-csi-generalization/pseudo_csi_4images_pseudoCSI_with_zoom.png": {
+      "path": "uploads/blog/pseudo-csi-generalization/pseudo_csi_4images_pseudoCSI_with_zoom.png",
+      "bytes": 2301237,
+      "sha256": "dcb1d3f01dafe5d4d12874163a4caa8115bcf06aaed2a4b278e413ac0d430250"
+    },
+    "uploads/blog/pseudo-csi-generalization/zoom1.png": {
+      "path": "uploads/blog/pseudo-csi-generalization/zoom1.png",
+      "bytes": 1379346,
+      "sha256": "3745e0ab8f87a8187dbedaee7c57842c5fba45b8471ee71e0020b73adaa1788c"
+    },
+    "uploads/blog/pseudo-csi-generalization/zoom2.png": {
+      "path": "uploads/blog/pseudo-csi-generalization/zoom2.png",
+      "bytes": 2318837,
+      "sha256": "a2aceed2d5bc647a154e27b91f8da84b3a26a03ce5be7c1cf08808f05f6ba4c4"
+    },
+    "uploads/blog/pseudo-csi-giza/pseudo_csi_20images_configuration.png": {
+      "path": "uploads/blog/pseudo-csi-giza/pseudo_csi_20images_configuration.png",
+      "bytes": 1706385,
+      "sha256": "7b7cbe25a1f5ca4030991c797050d741ac9a930b244314cc97e556043f198ed4"
+    },
+    "uploads/blog/pseudo-csi-giza/pseudo_csi_20images_pseudoCSI.png": {
+      "path": "uploads/blog/pseudo-csi-giza/pseudo_csi_20images_pseudoCSI.png",
+      "bytes": 1189264,
+      "sha256": "3a620eb638c53f277da899734d773c9288d4ea892e7fee5df505f6211c521d8c"
+    },
+    "uploads/blog/pseudo-csi-giza/pseudo_csi_20images_pseudoCSI_with_zoom.png": {
+      "path": "uploads/blog/pseudo-csi-giza/pseudo_csi_20images_pseudoCSI_with_zoom.png",
+      "bytes": 2068760,
+      "sha256": "67db771a4c95f5ef578d398d1326554078d87bc1beb5b7bd18d8ba6c36703a38"
+    },
+    "uploads/blog/pseudo-csi-giza/zoom1_pyramid_and_cavity.png": {
+      "path": "uploads/blog/pseudo-csi-giza/zoom1_pyramid_and_cavity.png",
+      "bytes": 1364002,
+      "sha256": "15708594d8cf2043dcde9d7667d8e975ce23fb59fa363af374cfe198d50d6f5a"
+    },
+    "uploads/blog/pseudo-csi-giza/zoom2_museum_building.png": {
+      "path": "uploads/blog/pseudo-csi-giza/zoom2_museum_building.png",
+      "bytes": 1573376,
+      "sha256": "97256d1a27dc29d5f0cf7a1f75be51ba58684288db0129f2b8df43c670698376"
+    },
+    "uploads/blog/pseudo-csi-giza/zoom3_construction_area.png": {
+      "path": "uploads/blog/pseudo-csi-giza/zoom3_construction_area.png",
+      "bytes": 1318652,
+      "sha256": "de986d8366cd97a891c86b7d2591385f8b005507040a6a9706ec73c533bd5f21"
+    },
+    "uploads/blog/pseudo-csi-giza/zoom_4_urban_area.png": {
+      "path": "uploads/blog/pseudo-csi-giza/zoom_4_urban_area.png",
+      "bytes": 1351768,
+      "sha256": "b819d99a2a987584b8b149ae4fcc893fd49b7eacff85c7a40df26c87b22ed429"
+    },
+    "uploads/blog/pseudo-csi/al-reem-foresight-image-1-zoom-1.jpg": {
+      "path": "uploads/blog/pseudo-csi/al-reem-foresight-image-1-zoom-1.jpg",
+      "bytes": 268043,
+      "sha256": "c919dbae7c02234a946d4753742b29deb7e21bc800d9035ceb57f5c87ade9b7e"
+    },
+    "uploads/blog/pseudo-csi/al-reem-foresight-image-1-zoom-2.jpg": {
+      "path": "uploads/blog/pseudo-csi/al-reem-foresight-image-1-zoom-2.jpg",
+      "bytes": 274433,
+      "sha256": "a5d59a4e0dff22ea8b09533103864e7c6d1caf754478444ce247eabc5d02e67f"
+    },
+    "uploads/blog/pseudo-csi/al-reem-foresight-image-1.jpg": {
+      "path": "uploads/blog/pseudo-csi/al-reem-foresight-image-1.jpg",
+      "bytes": 428961,
+      "sha256": "d45064fe2129134a2763cea4a85981d838989ac2d7e90ab0d24c0600d9615b39"
+    },
+    "uploads/blog/pseudo-csi/al-reem-foresight-image-2-zoom-1.jpg": {
+      "path": "uploads/blog/pseudo-csi/al-reem-foresight-image-2-zoom-1.jpg",
+      "bytes": 264977,
+      "sha256": "85d8f48675949009894d4e80032f50da3ce4e44ee9d7eed1dd1fee39dbcabd3c"
+    },
+    "uploads/blog/pseudo-csi/al-reem-foresight-image-2-zoom-2.jpg": {
+      "path": "uploads/blog/pseudo-csi/al-reem-foresight-image-2-zoom-2.jpg",
+      "bytes": 266504,
+      "sha256": "50567a2cac086222735b7fb2e0d757eaaa3ec6cbd8e6575173dfdc81702726b8"
+    },
+    "uploads/blog/pseudo-csi/al-reem-foresight-image-2.jpg": {
+      "path": "uploads/blog/pseudo-csi/al-reem-foresight-image-2.jpg",
+      "bytes": 433512,
+      "sha256": "542ebcb068784d1481fc9d31695fb676a55a300076c8776023c1c88c5627b17c"
+    },
+    "uploads/blog/pseudo-csi/al-reem-pseudo-csi-overview-crop.jpg": {
+      "path": "uploads/blog/pseudo-csi/al-reem-pseudo-csi-overview-crop.jpg",
+      "bytes": 470313,
+      "sha256": "1f42adb71acfd662fbfe61305e738e3d21275fa918298440ca1fd40a738b3df7"
+    },
+    "uploads/blog/pseudo-csi/al-reem-pseudo-csi-zoom-1.jpg": {
+      "path": "uploads/blog/pseudo-csi/al-reem-pseudo-csi-zoom-1.jpg",
+      "bytes": 317280,
+      "sha256": "ba8f287bb12bb99c3ba849757c54d90147a081c832cb82c21a15f768b7feafb7"
+    },
+    "uploads/blog/pseudo-csi/al-reem-pseudo-csi-zoom-2.jpg": {
+      "path": "uploads/blog/pseudo-csi/al-reem-pseudo-csi-zoom-2.jpg",
+      "bytes": 328983,
+      "sha256": "ad33bef0f12d512709c991e657590aac3d81aafe3207f367a62b3b29497ef456"
+    },
+    "uploads/blog/venezuela-earthquake/venezuela-earthquake-card.jpg": {
+      "path": "uploads/blog/venezuela-earthquake/venezuela-earthquake-card.jpg",
+      "bytes": 189242,
+      "sha256": "6c833412943561b935d61b38616fdd3cdcb4377fcad6848174404a899c705619"
+    },
+    "uploads/blog/venezuela-earthquake/venezuela-foresight-sar-damage.jpg": {
+      "path": "uploads/blog/venezuela-earthquake/venezuela-foresight-sar-damage.jpg",
+      "bytes": 252169,
+      "sha256": "5fe85c59fafe14e1093c0f1f66de60f2eee76972f099e6f39d1a481d341e2688"
+    },
+    "uploads/blog/venezuela-earthquake/venezuela-optical-damage.jpg": {
+      "path": "uploads/blog/venezuela-earthquake/venezuela-optical-damage.jpg",
+      "bytes": 208246,
+      "sha256": "995404027a1da998c4e07236f4a0f1d7ab1be74767b5ec56b196feff7c871970"
+    },
+    "uploads/blog/venezuela-earthquake/venezuela-sentinel1-interferogram.jpg": {
+      "path": "uploads/blog/venezuela-earthquake/venezuela-sentinel1-interferogram.jpg",
+      "bytes": 1708610,
+      "sha256": "5574525ce14a5e66448282f4ed1807a0be6526c04ab83419d144badeaf229f2e"
+    },
+    "uploads/coherence.png": {
+      "path": "uploads/coherence.png",
+      "bytes": 1110682,
+      "sha256": "d19fe334670bc3d27c3f656dfd1f7c4b717fc3d3c4a14fabcf39f3f584ade742"
+    },
+    "uploads/coherent_change_detection.png": {
+      "path": "uploads/coherent_change_detection.png",
+      "bytes": 1864204,
+      "sha256": "0717ca6d8af7db69578182ae6e42ed2907f3605d6c964e8d46299308143272b3"
+    },
+    "uploads/dem_generation.png": {
+      "path": "uploads/dem_generation.png",
+      "bytes": 114596,
+      "sha256": "67f61367d4aea86accf020ecd3071609756c9885a85038bff9b06c48d3b7c2af"
+    },
+    "uploads/foresight/AD_Downtown_Ortho-1.jpg": {
+      "path": "uploads/foresight/AD_Downtown_Ortho-1.jpg",
+      "bytes": 468879,
+      "sha256": "308f074728c3f9b690dcce6199ad0594fbaa4054259a55bda99e254bfcb9ef38"
+    },
+    "uploads/foresight/AUH2_CSIa-1.jpg": {
+      "path": "uploads/foresight/AUH2_CSIa-1.jpg",
+      "bytes": 528460,
+      "sha256": "3700f35e48da8e1c1bb8f7dbac143ce56093f5f4937ebc9e829b7306cc84d722"
+    },
+    "uploads/foresight/Grand_Mosque_GRD_3000-1.jpg": {
+      "path": "uploads/foresight/Grand_Mosque_GRD_3000-1.jpg",
+      "bytes": 268030,
+      "sha256": "f9215c69124a4665edf2855fefe962411432c709c735506788d2e7fd59750eb4"
+    },
+    "uploads/foresight/Makkah_VID_67-1.jpg": {
+      "path": "uploads/foresight/Makkah_VID_67-1.jpg",
+      "bytes": 578406,
+      "sha256": "954b030ac53caf4b55baf72cd8d16649e74bf306aef3e2a9074d5d215f58b1c1"
+    },
+    "uploads/foresight/YAS_GRD-1.jpg": {
+      "path": "uploads/foresight/YAS_GRD-1.jpg",
+      "bytes": 454578,
+      "sha256": "ca3e65b850f32de0052fcc4c2ac61623ef7c7b0eddc6e62c4f4582ad4ac23681"
+    },
+    "uploads/foresight/budapest-sc-2025-05-23-15m.jpg": {
+      "path": "uploads/foresight/budapest-sc-2025-05-23-15m.jpg",
+      "bytes": 730931,
+      "sha256": "c56b5b857f5c374cf773e7870ca2cb1a888d6046ed78c6a049c9f57a23981095"
+    },
+    "uploads/foresight/hachinohe-port-japan-sledf-2025-05-23-50cm.jpg": {
+      "path": "uploads/foresight/hachinohe-port-japan-sledf-2025-05-23-50cm.jpg",
+      "bytes": 701006,
+      "sha256": "6826bba703c5a08a7b21ff412c743c08227550e1b5b3aa272acf508dafc7de41"
+    },
+    "uploads/foresight/singapore-port-sm-2025-05-26-3m.jpg": {
+      "path": "uploads/foresight/singapore-port-sm-2025-05-26-3m.jpg",
+      "bytes": 466244,
+      "sha256": "2ca32c9c522aec26d9d7700b37f77e349e5dd5c4cea3168ee132ed6d45050894"
+    },
+    "uploads/geocoded_backscatter_s1_fujairah.png": {
+      "path": "uploads/geocoded_backscatter_s1_fujairah.png",
+      "bytes": 1362680,
+      "sha256": "fd9593993dc44eafb7e9e9eb92193e74753df1038eea54ee26fc77cb59db0a89"
+    },
+    "uploads/interferogram_venezuela.png": {
+      "path": "uploads/interferogram_venezuela.png",
+      "bytes": 689810,
+      "sha256": "ef499c7fe5e55aa1bcada70f9a8ad0e325cce7c5ebae0047f3f951bb3a1cb875"
+    },
+    "uploads/normalized_backscatter_s1_fujairah.png": {
+      "path": "uploads/normalized_backscatter_s1_fujairah.png",
+      "bytes": 1333152,
+      "sha256": "2353663413bc07a0493c2027c31097005d7906253952355835be3b262d4bba64"
+    },
+    "uploads/pseudo_csi_example.png": {
+      "path": "uploads/pseudo_csi_example.png",
+      "bytes": 2699892,
+      "sha256": "43a5963123824bd3490927d491aa858aa18bbba9c201a021cfcc3c5de4d9125f"
+    },
+    "uploads/pseudo_csi_features.png": {
+      "path": "uploads/pseudo_csi_features.png",
+      "bytes": 1734023,
+      "sha256": "ea25a29980d019a2fd67bc674ee5d48b0dcc82f2acd83dc0014e7a988f5bc188"
+    },
+    "uploads/pseudo_csi_moving.png": {
+      "path": "uploads/pseudo_csi_moving.png",
+      "bytes": 1966706,
+      "sha256": "93ccf1a3c6fbdcc21677a1d95468dbfb138c9a55cbcf20ad552349b52e49b043"
+    },
+    "uploads/radar_backscatter_processing.png": {
+      "path": "uploads/radar_backscatter_processing.png",
+      "bytes": 1098590,
+      "sha256": "1824035f8c820b22ca20c9f435ce68562d1d3ae00900fff8150037d9f5c08baa"
+    },
+    "uploads/sar_insar_okmok_volcano.jpg": {
+      "path": "uploads/sar_insar_okmok_volcano.jpg",
+      "bytes": 133114,
+      "sha256": "eeb3dcefd6621e5005b0bd87472e16186a9e0e9ca9d398572cf9acefcc75a8ee"
+    },
+    "uploads/sar_interferogram_fringes.jpg": {
+      "path": "uploads/sar_interferogram_fringes.jpg",
+      "bytes": 222299,
+      "sha256": "ad6cbd7766d81a6d946f88c88f7bb3a834951f7b4d1ed15ebaa56542cf1a5b9b"
+    },
+    "uploads/sar_microwave_spectrum.jpg": {
+      "path": "uploads/sar_microwave_spectrum.jpg",
+      "bytes": 44166,
+      "sha256": "aae8fe622daa673fdaf7658649f62602e5f0c8625757fd86967c9b395f447d3b"
+    },
+    "uploads/sar_palm_jumeirah_capella.jpg": {
+      "path": "uploads/sar_palm_jumeirah_capella.jpg",
+      "bytes": 359576,
+      "sha256": "20dc5981faa1898735a3247416fe0933a9345f7e544fcb8ec5e374a708c032fa"
+    },
+    "uploads/sbas_mintpy.png": {
+      "path": "uploads/sbas_mintpy.png",
+      "bytes": 809320,
+      "sha256": "934f1b75c68cb5ac251c8fc92bdc8728e4b0584928b83dbf47ad2235c9fca3c6"
+    },
+    "uploads/usecase_adnoc_pipeline/adnoc-pipeline-acd-overview.jpg": {
+      "path": "uploads/usecase_adnoc_pipeline/adnoc-pipeline-acd-overview.jpg",
+      "bytes": 243247,
+      "sha256": "6fd1c6529a7c3f8780a2f6f85f099a6004db7f3f1ecfa4b6d946c4f8641bc210"
+    },
+    "uploads/usecase_adnoc_pipeline/adnoc-pipeline-facility-activity.jpg": {
+      "path": "uploads/usecase_adnoc_pipeline/adnoc-pipeline-facility-activity.jpg",
+      "bytes": 698637,
+      "sha256": "ae057c19f9ecd6348ea6ddc72a14430b91da4d592b46a19361fbc7225714eb2b"
+    },
+    "uploads/usecase_adnoc_pipeline/adnoc-pipeline-monitoring-scenario.jpg": {
+      "path": "uploads/usecase_adnoc_pipeline/adnoc-pipeline-monitoring-scenario.jpg",
+      "bytes": 189955,
+      "sha256": "83c7e11cface614d3bc264514f5de6ec957248300e5041ba53394f5ff8b60066"
+    },
+    "uploads/usecase_adnoc_pipeline/adnoc-pipeline-sand-vehicle-change.jpg": {
+      "path": "uploads/usecase_adnoc_pipeline/adnoc-pipeline-sand-vehicle-change.jpg",
+      "bytes": 572594,
+      "sha256": "fd095d39e1f8b446083c987749f672700f6272590de452f2b6bbad31d0fa3d94"
+    },
+    "uploads/usecase_etihad_deformation/ground-deformation-report-example.jpg": {
+      "path": "uploads/usecase_etihad_deformation/ground-deformation-report-example.jpg",
+      "bytes": 291463,
+      "sha256": "c7c2728e9b858f173dd01ae70bde7be3653a9558fd8fc81c89f56fe3da2869bd"
+    },
+    "uploads/usecase_etihad_deformation/sar-digital-twin-platform.jpg": {
+      "path": "uploads/usecase_etihad_deformation/sar-digital-twin-platform.jpg",
+      "bytes": 1854531,
+      "sha256": "719c974b472f43767436759edbd942e12ace03f61ead062e6c570561d6918b00"
+    },
+    "uploads/usecase_flood_acd_pipeline.jpg": {
+      "path": "uploads/usecase_flood_acd_pipeline.jpg",
+      "bytes": 1166981,
+      "sha256": "6fd1918ca05309a7fbb0693e1e46a9b3cef0a91c9eb1711e870374adccb2a82d"
+    },
+    "uploads/usecase_flood_extent.jpg": {
+      "path": "uploads/usecase_flood_extent.jpg",
+      "bytes": 1262364,
+      "sha256": "6b97aaff1eb63924efcd8a2f83542e5c1ef7e6ee0eb3df67791af7be8330ba60"
+    },
+    "uploads/usecase_flood_iceye/iceye-flood-acd-road-junction.jpg": {
+      "path": "uploads/usecase_flood_iceye/iceye-flood-acd-road-junction.jpg",
+      "bytes": 551792,
+      "sha256": "7b1c8aad239e4583aedf1801387e7d30876dc30b0121932b4b362a4cc08dbe9e"
+    },
+    "uploads/usecase_flood_iceye/iceye-flood-extent-road-junction.jpg": {
+      "path": "uploads/usecase_flood_iceye/iceye-flood-extent-road-junction.jpg",
+      "bytes": 561826,
+      "sha256": "923a22bfdcde53ccbe4ec733c444365fb9487221ef6edc998f10211afbfc62f2"
+    },
+    "uploads/usecase_flood_overview.jpg": {
+      "path": "uploads/usecase_flood_overview.jpg",
+      "bytes": 701187,
+      "sha256": "ccbbd65d2782accde058db6e1e21b392a9f0ff17045dc1aebb166bce0496159d"
+    },
+    "uploads/usecase_oil_spill/oilspill_area_timeline.png": {
+      "path": "uploads/usecase_oil_spill/oilspill_area_timeline.png",
+      "bytes": 75898,
+      "sha256": "262b001c79fb023c71916b71483823a3479e28b8a1c22eb7015c470f2e405c33"
+    },
+    "uploads/usecase_oil_spill/oilspill_drift_22oct.jpg": {
+      "path": "uploads/usecase_oil_spill/oilspill_drift_22oct.jpg",
+      "bytes": 318204,
+      "sha256": "bf9c8de0a008a5397e65140e0ad06c2159c1adb2ccb29865007e439bf1031b8d"
+    },
+    "uploads/usecase_oil_spill/oilspill_foresight_21oct_detail.jpg": {
+      "path": "uploads/usecase_oil_spill/oilspill_foresight_21oct_detail.jpg",
+      "bytes": 273372,
+      "sha256": "b1f3729b35bd5ac924f43a827b81b501f7983108ce2353997abec4f8e6120459"
+    },
+    "uploads/usecase_oil_spill/oilspill_foresight_22oct_overview.jpg": {
+      "path": "uploads/usecase_oil_spill/oilspill_foresight_22oct_overview.jpg",
+      "bytes": 245129,
+      "sha256": "fda2cbfa40a528baba16e508cf715b5764a201d6611fdfd5e74b5ca934361728"
+    },
+    "uploads/usecase_oil_spill/oilspill_report_22oct_scene.jpg": {
+      "path": "uploads/usecase_oil_spill/oilspill_report_22oct_scene.jpg",
+      "bytes": 751350,
+      "sha256": "33ee88605ba3c7a252c2ba487389a6f22bd2f46b783326703e8c54ccdae72c80"
+    },
+    "uploads/usecase_oil_spill/oilspill_report_22oct_summary.jpg": {
+      "path": "uploads/usecase_oil_spill/oilspill_report_22oct_summary.jpg",
+      "bytes": 401696,
+      "sha256": "a3ea9aaa9ef616efdb2f8e41e75c1e24ac196e29855a775b48b7c5ed2b8b5332"
+    },
+    "uploads/usecase_oil_spill/oilspill_s1_21oct_detail.jpg": {
+      "path": "uploads/usecase_oil_spill/oilspill_s1_21oct_detail.jpg",
+      "bytes": 182962,
+      "sha256": "11606a2b68cab6b6bc0b93dfec999788c1586559e615a1faf07d8f08291b40e9"
+    },
+    "uploads/usecase_oil_spill/oilspill_tracking_panels.jpg": {
+      "path": "uploads/usecase_oil_spill/oilspill_tracking_panels.jpg",
+      "bytes": 358149,
+      "sha256": "9e8478da29abfd11ad84b4055b0e74cc86ffe83994dae9490d9976467be61c0a"
+    },
+    "uploads/usecase_port_activity/page6-after.jpg": {
+      "path": "uploads/usecase_port_activity/page6-after.jpg",
+      "bytes": 321508,
+      "sha256": "571eb2e01f63a5e005a72adf7f04ef08c971d603193a714d0169d18bb074289f"
+    },
+    "uploads/usecase_port_activity/page6-before.jpg": {
+      "path": "uploads/usecase_port_activity/page6-before.jpg",
+      "bytes": 315514,
+      "sha256": "560a0d97439a0c2ff38716eff8954944bdbe47444da9d3dfa8b77c33a17e51b8"
+    },
+    "uploads/usecase_port_activity/page8-after-closeup.jpg": {
+      "path": "uploads/usecase_port_activity/page8-after-closeup.jpg",
+      "bytes": 298496,
+      "sha256": "63db3b9e1b75071515ae4f9717b387bac42218f57f42cb71e7490b11e1127fff"
+    },
+    "uploads/usecase_port_activity/page8-before-closeup.jpg": {
+      "path": "uploads/usecase_port_activity/page8-before-closeup.jpg",
+      "bytes": 301482,
+      "sha256": "621978ddfb723a9435bedb9311c833128b9814dabbb21d360837807d5ed00549"
+    },
+    "uploads/usecase_sand_overview.jpg": {
+      "path": "uploads/usecase_sand_overview.jpg",
+      "bytes": 662246,
+      "sha256": "192d831cd1fdde0cd23c092a659dc1c2f3af5c99913496e3931128d126b96c38"
+    },
+    "uploads/usecase_sand_pipeline.jpg": {
+      "path": "uploads/usecase_sand_pipeline.jpg",
+      "bytes": 1365175,
+      "sha256": "2f9203a3ddea6a0e3fbe2d0e1718064b7115c68ac18cd2bdf95c49c1c75077ce"
+    },
+    "uploads/usecase_sand_railway.jpg": {
+      "path": "uploads/usecase_sand_railway.jpg",
+      "bytes": 1012078,
+      "sha256": "6cfb2b936673827ba6e54a024b236fc27827d87f6085b282b2d97d5571187708"
+    },
+    "use-cases.html": {
+      "path": "use-cases.html",
+      "bytes": 8480,
+      "sha256": "7b1176e796f85c249a420a146f57016eece29024e88e2a66306843e012f84acb"
+    },
+    "use-cases/adnoc-pipeline-monitoring.html": {
+      "path": "use-cases/adnoc-pipeline-monitoring.html",
+      "bytes": 11269,
+      "sha256": "870a9d8581d91e82cceb2296081322e0a9ceb7b7e802b2fe4c52a18889384aed"
+    },
+    "use-cases/flood-monitoring.html": {
+      "path": "use-cases/flood-monitoring.html",
+      "bytes": 12882,
+      "sha256": "b344d745333d0000f84adf90db34edc86c5459ee61cc736d8516830e72b1b3f6"
+    },
+    "use-cases/oil-spill-monitoring.html": {
+      "path": "use-cases/oil-spill-monitoring.html",
+      "bytes": 22663,
+      "sha256": "3889ab7ebc57b8e32c38758335bf68bf85841127472dab75f4c187a86d4ed150"
+    },
+    "use-cases/port-activity-intelligence.html": {
+      "path": "use-cases/port-activity-intelligence.html",
+      "bytes": 11268,
+      "sha256": "7d9253c56e51e973fbcf1b5141c34e93fd97eceff018d6f84e286e4c7c1d1a07"
+    },
+    "use-cases/rail-ground-deformation.html": {
+      "path": "use-cases/rail-ground-deformation.html",
+      "bytes": 11243,
+      "sha256": "a2a9ba40e45d16ca30d6ee3f91ff875ea9624d33fd15bd22caec983d9de67285"
+    },
+    "use-cases/sand-accumulation.html": {
+      "path": "use-cases/sand-accumulation.html",
+      "bytes": 10800,
+      "sha256": "69f0d551e0664a5d688c1dae15a79dfa79258b1a4f803e45d1688d2f8cba04c1"
+    },
+    "what-is-sar.html": {
+      "path": "what-is-sar.html",
+      "bytes": 23608,
+      "sha256": "f97ac9c0056e51e4d70d8a3dbc194e9019a00256054565e259690f39f469d599"
+    }
+  },
+  "unavailable": {
+    "data/what-sar-can-and-cannot-see.html": "HTTP Error 404: Not Found"
+  },
+  "external_references": [
+    "https://docs.umbra.space",
+    "https://earthdata.nasa.gov/learn/backgrounders/what-is-sar",
+    "https://gcaptain.com/oil-spill-off-uae-widens-satellite-images-show-prompting-more-beach-closures/",
+    "https://sar.iceye.com/6.0.2/productspecification/imagingmodes/",
+    "https://science.nasa.gov/mission/nisar/get-to-know-sar/",
+    "https://sentinel.esa.int/web/sentinel/missions/sentinel-1",
+    "https://sentinel.esa.int/web/sentinel/technical-guides/sentinel-1-sar/products-algorithms",
+    "https://support.capellaspace.com",
+    "https://umbra.space",
+    "https://www.capellaspace.com",
+    "https://www.iceye.com",
+    "https://www.iceye.com/blog",
+    "https://www.iceye.com/sar-data",
+    "https://www.intelligence-airbusds.com/imagery/constellation/terrasar-x/",
+    "https://www.khaleejtimes.com/uae/sharjah-temporarily-closes-all-its-beaches-after-oil-spill-off-uae-shores",
+    "https://www.khaleejtimes.com/uae/uae-noticeable-decline-pollution-oil-spill-cleanup",
+    "https://www.space42.ai",
+    "https://www.thenationalnews.com/news/uae/2026/10/23/umm-al-quwain-beaches-uae-tanker-oil-spill/"
+  ],
+  "rebranded_assets": [
+    "uploads/blog/venezuela-earthquake/venezuela-sentinel1-interferogram.jpg",
+    "uploads/usecase_etihad_deformation/sar-digital-twin-platform.jpg",
+    "uploads/usecase_flood_acd_pipeline.jpg",
+    "uploads/usecase_flood_extent.jpg",
+    "uploads/usecase_flood_overview.jpg",
+    "uploads/usecase_oil_spill/oilspill_report_22oct_scene.jpg",
+    "uploads/usecase_oil_spill/oilspill_report_22oct_summary.jpg",
+    "uploads/usecase_sand_overview.jpg",
+    "uploads/usecase_sand_pipeline.jpg",
+    "uploads/usecase_sand_railway.jpg"
+  ],
+  "fallbacks": {
+    "data/what-sar-can-and-cannot-see.html": "what-is-sar.html"
+  }
+}

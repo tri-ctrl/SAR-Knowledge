@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coherent Change Detection (CCD) — SAR-Knowledge SAR Analytics</title>
+<meta name="description" content="Some changes leave no mark on brightness at all, a vehicle that crossed bare ground, a footpath worn overnight. Coherent Change Detection reads the radar phase to build a false-color composite highlighting where the surface changed.">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .page-layout { display: grid; grid-template-columns: 200px minmax(0,760px); gap: 56px; align-items: start; }
+  .page-toc { position: sticky; top: 90px; display: flex; flex-direction: column; gap: 1px; align-self: start; max-height: calc(100vh - 120px); overflow-y: auto; }
+  .page-toc-label {
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px;
+  }
+  .page-toc a {
+    font-family: var(--font-mono); font-size: 12.5px; color: var(--text-muted); text-decoration: none;
+    padding: 6px 0 6px 12px; border-left: 2px solid var(--border); line-height: 1.4;
+    transition: color .15s, border-color .15s;
+  }
+  .page-toc a:hover { color: var(--text); border-color: var(--border-hi); }
+  .page-toc a.active { color: var(--accent); border-color: var(--accent); }
+  @media (max-width: 980px) {
+    .page-layout { grid-template-columns: 1fr; }
+    .page-toc { display: none; }
+  }
+</style>
+<link rel="icon" href="../uploads/sar-knowledge-logo.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="bg-grid"></div>
+<header class="nav"><div class="nav-inner">
+<a class="brand" href="../index.html"><img class="brand-logo" src="../uploads/sar-knowledge-logo.svg" alt="SAR-Knowledge"><small>SAR</small></a>
+<button class="nav-toggle" aria-label="Menu" onclick="this.nextElementSibling.classList.toggle('open')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+<nav class="nav-links">
+      <a href="../use-cases.html">Solutions</a>
+      <a href="../gallery.html">Gallery</a>
+      <a href="../providers/foresight.html">FORESIGHT</a>
+      <a href="../case-studies.html">Case Studies</a>
+      <a href="../analytics/index.html" class="active">gIQ Platform</a>
+      <a href="../blog.html">Blog</a>
+      <div class="nav-dropdown" id="nav-learn">
+        <button onclick="document.getElementById('nav-learn').classList.toggle('open')">Learn <span class="chevron">▾</span></button>
+        <div class="dropdown-menu">
+          <div class="drop-label">Education</div>
+          <a href="../what-is-sar.html">What is SAR?</a>
+          <a href="../sar-data-products.html">Data Products</a>
+          <a href="../sar-providers.html">Providers</a>
+        </div>
+      </div>
+      <a class="ext" href="../index.html" target="_blank" rel="noopener">SAR-Knowledge ↗</a>
+    </nav>
+</div></header>
+<section class="page-hero">
+  <div class="wrap">
+    <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Analytics</a><span class="sep">/</span><span class="cur">Coherent Change Detection (CCD)</span></div>
+    <div class="badges" style="margin-top:20px;"><span class="badge badge-slc">SLC</span><span class="badge badge-img">2 images</span><span class="badge badge-change">change</span></div>
+    <h1>Coherent Change Detection (CCD)</h1>
+    <p class="lead">Some changes leave no mark on brightness at all, a vehicle that crossed bare ground, a footpath worn overnight. Coherent Change Detection reads the radar phase, not just its strength, making it the most sensitive change detector SAR can offer.</p>
+  </div>
+</section>
+<section class="section" style="padding-top:10px;">
+  <div class="wrap">
+    <div class="page-layout">
+      <nav class="page-toc" aria-label="Table of contents">
+        <div class="page-toc-label">On this page</div>
+        <a href="#purpose">01 Purpose</a>
+        <a href="#key-benefits">02 Key Benefits</a>
+        <a href="#concept">03 Concept</a>
+        <a href="#example-product">04 Example Product</a>
+        <a href="#why-it-is-useful">05 Why It Is Useful</a>
+        <a href="#better-feature-visibility">06 Better Feature Visibility</a>
+        <a href="#highlighting-moving-objects">07 Highlighting Moving Objects</a>
+        <a href="#high-level-processing-workflow">08 High-Level Processing Workflow</a>
+        <a href="#inputs">09 Inputs</a>
+        <a href="#output">10 Output</a>
+        <a href="#main-user-parameters">11 Main User Parameters</a>
+        <a href="#input-requirements">12 Input Requirements</a>
+        <a href="#interpretation-guide">13 Interpretation Guide</a>
+        <a href="#best-use-cases">14 Best Use Cases</a>
+        <a href="#limitations">15 Limitations</a>
+        <a href="#summary">16 Summary</a>
+      </nav>
+      <div class="prose">
+    <section><h2 id="purpose"><span class="num">01</span>Purpose</h2><p>Highlight <strong>subtle surface disturbances</strong> between two SLC acquisitions by folding interferometric coherence into a false-color composite alongside the two acquisitions' amplitude. Where the ground has been physically disturbed, even without a visible brightness change, coherence drops and the disturbance shows up as color in the composite.</p></section>
+    <section><h2 id="key-benefits"><span class="num">02</span>Key Benefits</h2><ul><li><strong>Extreme sensitivity.</strong> Detects changes far too subtle for amplitude comparison.</li><li><strong>Sees the invisible.</strong> Surface scuffing, tracks and disturbance leave a coherence signature.</li><li><strong>Disturbance mapping.</strong> Pinpoints exactly where the surface was altered.</li><li><strong>Quantitative under the hood.</strong> The composite's coherence channel is grounded in a measurable 0–1 quantity, not just a visual impression.</li></ul></section>
+    <section><h2 id="concept"><span class="num">03</span>Concept</h2><p>Two precisely co-registered SLC images are used to compute their <strong>complex coherence</strong> over a small window, then combined into a <strong>false-color RGB composite</strong>: R = reference image, G = secondary image, B = coherence. A surface that physically moved between passes loses the fine phase relationship between the two acquisitions, so coherence falls, even if the average brightness is unchanged, pulling that pixel's color away from stable, undisturbed ground. Today the workflow stops at this visual composite. Automatically extracting and classifying disturbed areas with further post-processing, whether thresholding, AI models, or another method, is planned as a future enhancement and not yet part of the deployed pipeline.</p></section>
+    <section><h2 id="example-product"><span class="num">04</span>Example Product</h2><img src="../uploads/coherent_change_detection.png" alt="Coherent change detection, ICEYE SLC pair, false-color composite change map" style="width:65%;display:block;margin:0 auto;border-radius:var(--radius);border:1px solid var(--border);"></section>
+    <section><h2 id="why-it-is-useful"><span class="num">05</span>Why It Is Useful</h2><p>For monitoring and security applications, the question is often <em>did anything happen here?</em> rather than <em>did anything get brighter?</em> CCD answers the former with a sensitivity no amplitude method can match.</p></section>
+    <section><h2 id="better-feature-visibility"><span class="num">06</span>Better Feature Visibility</h2><p>Disturbance footprints that are completely invisible in amplitude imagery, vehicle tracks across hard ground, digging, surface preparation, emerge clearly as color shifts in the composite.</p></section>
+    <section><h2 id="highlighting-moving-objects"><span class="num">07</span>Highlighting Moving Objects</h2><p>Anything that actually moved during or between acquisitions fully decorrelates. CCD therefore excels at flagging that a disturbance occurred on the ground, rather than tracking the moving object itself.</p></section>
+    <section><h2 id="high-level-processing-workflow"><span class="num">08</span>High-Level Processing Workflow</h2><ol><li>Ingest both acquisitions (as full zipped SLC products) and select the subswath, for Sentinel-1 data</li><li>Precisely co-register the SLC pair</li><li>Estimate complex coherence over a moving window</li><li>Apply geometric correction and geocode</li><li>Combine into a false-color RGB composite: R = reference, G = secondary, B = coherence</li></ol></section>
+    <section><h2 id="inputs"><span class="num">09</span>Inputs</h2><ul><li>Two SLC scenes of the same area</li></ul></section>
+    <section><h2 id="output"><span class="num">10</span>Output</h2><p>A <strong>false-color RGB composite</strong> that visually highlights disturbance between the two dates, geocoded for GIS use. The composite is not yet reduced to an extracted or classified disturbance layer, that further post-processing step (which could be thresholding, AI models, or another method) is planned for a future release.</p></section>
+    <section><h2 id="main-user-parameters"><span class="num">11</span>Main User Parameters</h2><div class="table-wrap"><table class="data"><thead><tr><th>Parameter</th><th>What it controls</th></tr></thead><tbody><tr><td>Output name</td><td style="font-weight:400;color:var(--text-soft);">Name assigned to the generated product</td></tr><tr><td>Polarization</td><td style="font-weight:400;color:var(--text-soft);">Polarization channel used (VV, VH, HH, HV, limited to what's available in the input data)</td></tr><tr><td>Geometric correction method</td><td style="font-weight:400;color:var(--text-soft);">Auto, terrain correction, or ellipsoid correction</td></tr><tr><td>DEM</td><td style="font-weight:400;color:var(--text-soft);">Digital elevation model used for correction, auto, SRTM 30m/90m, or Copernicus 30m/90m</td></tr><tr><td>Number of looks</td><td style="font-weight:400;color:var(--text-soft);">Multilooking factor (default 1, i.e. no multilooking)</td></tr><tr><td>Subswath</td><td style="font-weight:400;color:var(--text-soft);">IW1, IW2, or IW3, applies only to Sentinel-1 data</td></tr><tr><td>Subset WKT</td><td style="font-weight:400;color:var(--text-soft);">Optional AOI subset, drawn interactively in gIQ</td></tr></tbody></table></div></section>
+    <section><h2 id="input-requirements"><span class="num">12</span>Input Requirements</h2><ul><li>Two SLC-level SAR layers, ingested as full zipped products</li><li>Same satellite, same orbit direction, same look side</li><li>Same incidence angle</li><li>Footprints overlapping by 90%+</li></ul></section>
+    <section><h2 id="interpretation-guide"><span class="num">13</span>Interpretation Guide</h2><p>Read the composite by color. Stable, undisturbed areas keep high coherence and read close to blue/purple. Color differences mark change: features that disappeared between dates typically read red, newly appeared features typically read green, subtle or partial changes read yellow, and other colors indicate varying degrees of stability. There is no automated post-processing applied yet, interpretation is currently visual, by an analyst reading the composite. Note that vegetation, water and moisture also reduce coherence naturally, not every color shift is human activity.</p></section>
+    <section><h2 id="best-use-cases"><span class="num">14</span>Best Use Cases</h2><ul><li>Site monitoring and security</li><li>Detecting ground disturbance (digging, vehicle tracks)</li><li>Infrastructure and construction change</li><li>Pattern-of-life and activity detection</li></ul></section>
+    <section><h2 id="limitations"><span class="num">15</span>Limitations</h2><ul><li>Output is a visual composite only, automated extraction and classification of disturbed areas (via post-processing such as thresholding, AI models, or other methods) is not yet implemented (planned future work)</li><li>Requires SLC data acquired in same geometry and very precise co-registration</li><li>Naturally low coherence over vegetation/water limits where it works</li><li>Sensitive to baseline and temporal decorrelation</li><li>Two epochs only</li></ul></section>
+    <section><h2 id="summary"><span class="num">16</span>Summary</h2><p>Phase-based change detection of exquisite sensitivity that renders as a false-color composite. Over stable surfaces, CCD sees disturbances no brightness comparison ever could. Automated extraction and classification of disturbed areas is on the roadmap.</p></section>
+    <div class="callout" style="margin-top:8px;"><div class="kicker">Next steps</div><h3>Related workflows</h3><div class="grid grid-2" style="margin-top:18px;"><a class="card" href="coherence.html"><div class="badges"><span class="badge badge-slc">SLC</span><span class="badge badge-img">2 images</span><span class="badge badge-interf">InSAR</span></div><h3 style="font-size:18px;">Interferometric Coherence</h3><span class="card-link">Open <span class="arrow">→</span></span></a><a class="card" href="amplitude_change_detection.html"><div class="badges"><span class="badge badge-grd">GRD</span><span class="badge badge-img">2 images</span><span class="badge badge-change">change</span></div><h3 style="font-size:18px;">Amplitude Change Detection</h3><span class="card-link">Open <span class="arrow">→</span></span></a></div></div>
+
+    <div class="cluster" style="margin-top:40px;"><a class="btn btn-ghost" href="index.html">← Back to Analytics</a></div>
+  </div>
+    </div>
+  </div>
+</section>
+<script>
+  (function(){
+    var links = Array.prototype.slice.call(document.querySelectorAll('.page-toc a'));
+    if(!links.length) return;
+    var targets = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); }).filter(Boolean);
+    if(!('IntersectionObserver' in window)){ return; }
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        var link = links[targets.indexOf(entry.target)];
+        if(!link) return;
+        if(entry.isIntersecting){
+          links.forEach(function(a){ a.classList.remove('active'); });
+          link.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-96px 0px -70% 0px', threshold: 0 });
+    targets.forEach(function(t){ observer.observe(t); });
+  })();
+</script>
+<footer class="footer"><div class="wrap"><div class="footer-inner">
+<div><a class="brand" href="../index.html"><img class="brand-logo" src="../uploads/sar-knowledge-logo.svg" alt="SAR-Knowledge"><small>SAR</small></a>
+<p class="footer-tag">Part of the <a href="../index.html" target="_blank" rel="noopener">SAR-Knowledge intelligence platform</a> — radar data access and purpose-built analytics, anywhere on Earth.</p></div>
+<nav class="footer-nav"><a href="../what-is-sar.html">What is SAR?</a><a href="../sar-data-products.html">Data Products</a><a href="../sar-providers.html">Providers</a><a href="../case-studies.html">Case Studies</a>
+  <a href="../analytics/index.html">gIQ Platform</a><a href="../use-cases.html">Solutions</a><a href="../index.html" target="_blank" rel="noopener">SAR-Knowledge ↗</a></nav>
+</div><div class="footer-base"><span>© 2026 SAR-Knowledge · SAR Solutions</span><span>Synthetic Aperture Radar · all-weather · day &amp; night</span></div></div></footer>
+<script>
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('#nav-learn')) {
+      var dd = document.getElementById('nav-learn');
+      if (dd) dd.classList.remove('open');
+    }
+  });
+</script>
+</body></html>

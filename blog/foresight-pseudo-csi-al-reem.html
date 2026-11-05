@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pseudo-CSI — Turning Two FORESIGHT Looks Into One Readable SAR Image | SAR-Knowledge Blog</title>
+<meta name="description" content="A practical look at pseudo-colour SAR interpretation using two FORESIGHT SLF images acquired from the same satellite pass over Al Reem Island on June 18, 2026.">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../uploads/sar-knowledge-logo.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="bg-grid"></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../uploads/sar-knowledge-logo.svg" alt="SAR-Knowledge"><small>SAR</small></a>
+    <button class="nav-toggle" aria-label="Menu" onclick="this.nextElementSibling.classList.toggle('open')">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h14M3 10h14M3 14h14"/></svg>
+    </button>
+    <nav class="nav-links">
+      <a href="../use-cases.html">Solutions</a>
+      <a href="../gallery.html">Gallery</a>
+      <a href="../providers/foresight.html">FORESIGHT</a>
+      <a href="../case-studies.html">Case Studies</a>
+  <a href="../analytics/index.html">gIQ Platform</a>
+      <a href="../blog.html" class="active">Blog</a>
+      <div class="nav-dropdown" id="nav-learn">
+        <button onclick="document.getElementById('nav-learn').classList.toggle('open')">Learn <span class="chevron">▾</span></button>
+        <div class="dropdown-menu">
+          <div class="drop-label">Education</div>
+          <a href="../what-is-sar.html">What is SAR?</a>
+          <a href="../sar-data-products.html">Data Products</a>
+          <a href="../sar-providers.html">Providers</a>
+        </div>
+      </div>
+      <a class="ext" href="../index.html" target="_blank" rel="noopener">SAR-Knowledge ↗</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../blog.html">Blog</a><span class="sep">/</span><span class="cur">FORESIGHT pseudo-colour SAR</span></div>
+    <div style="margin-top:24px;">
+      <span class="post-tag post-tag-foresight">FORESIGHT</span>
+      <span class="post-tag post-tag-deepdives">Deep Dive</span>
+    </div>
+    <h1 style="max-width:28ch;margin-top:20px;">Pseudo-CSI — Turning two FORESIGHT looks into one readable SAR image</h1>
+    <div class="blog-meta">
+      <span class="bm-author">SAR-Knowledge SAR Team</span>
+      <span class="bm-sep">·</span>
+      <span class="bm-date">July 2026</span>
+      <span class="bm-sep">·</span>
+      <span class="bm-read">5 min read</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px;">
+  <div class="wrap narrow prose">
+
+    <p class="lede">SAR is often shown as a single grey image. That is useful, but it also hides part of the story. Pseudo-CSI is designed for a specific FORESIGHT acquisition mode: two images collected during the same satellite pass, only a few seconds apart, with slightly different viewing geometries. The differences between those near-simultaneous looks can be turned into colour.</p>
+
+    <p>This is the idea behind the pseudo-colour SAR image, also referred to here as pseudo-CSI: process the two same-pass SAR acquisitions independently, align them, then assign each view to a different colour channel. Static features stay visually balanced. Features that respond differently to the two viewing angles stand out.</p>
+
+    <figure class="article-figure-medium" style="margin:34px 0;">
+      <img class="article-image" src="../uploads/blog/pseudo-csi/al-reem-pseudo-csi-overview-crop.jpg" width="1200" height="1170" alt="Pseudo-colour SAR crop over Al Reem Island created from two FORESIGHT SLF images" loading="eager">
+      <figcaption class="mono-note" style="margin-top:12px;">Pseudo-colour SAR composite over Al Reem Island, Abu Dhabi, using two FORESIGHT SLF images acquired during the same satellite pass on June 18, 2026, a few seconds apart.</figcaption>
+    </figure>
+
+    <h2><span class="num">01</span>Why two looks matter</h2>
+
+    <p>A radar image is directional. Bright returns depend on how buildings, roads, waterfront structures, vessels and other surfaces face the sensor. One look direction may light up a facade while another suppresses it. A single image therefore gives a clean but incomplete view of the scene.</p>
+
+    <p>With two FORESIGHT observations collected seconds apart during the same pass, those geometric differences become useful while real-world scene change remains minimal. Instead of treating one image as the answer, the pseudo-colour product makes disagreement between the two looks visible. The result is still an interpretation product, not a quantitative measurement, but it is much easier to scan.</p>
+
+    <div class="callout subtle" style="margin:30px 0;">
+      <div class="kicker">How the colour is built</div>
+      <p>Band 1 uses the first acquisition, band 2 uses the average of both acquisitions, and band 3 uses the second acquisition. When displayed as RGB, this creates colour where the two looks differ and muted tones where they agree.</p>
+    </div>
+
+    <h2><span class="num">02</span>The Al Reem Island example</h2>
+
+    <p>For this example, two FORESIGHT SLF images were acquired over Al Reem Island on <strong>June 18, 2026</strong> during the same satellite pass, separated by only a few seconds. The individual images already show the dense urban fabric, bridges, waterfront edges and high-reflectance structures. The composite makes the directional structure easier to interpret at a glance.</p>
+
+    <figure class="article-figure-wide" style="margin:34px 0;">
+      <div class="article-image-pair">
+        <div>
+          <img class="article-image" src="../uploads/blog/pseudo-csi/al-reem-foresight-image-1.jpg" width="1200" height="1169" alt="First FORESIGHT SLF SAR image over Al Reem Island" loading="lazy">
+          <figcaption class="mono-note" style="margin-top:10px;">First FORESIGHT SLF image.</figcaption>
+        </div>
+        <div>
+          <img class="article-image" src="../uploads/blog/pseudo-csi/al-reem-foresight-image-2.jpg" width="1200" height="1172" alt="Second FORESIGHT SLF SAR image over Al Reem Island" loading="lazy">
+          <figcaption class="mono-note" style="margin-top:10px;">Second FORESIGHT SLF image.</figcaption>
+        </div>
+      </div>
+    </figure>
+
+    <p>Viewed separately, the two images ask the analyst to mentally compare brightness, shadowing and geometry. In the pseudo-colour image, that comparison is embedded into the product. Colour becomes a guide for where the two observations are not telling exactly the same story.</p>
+
+    <h2><span class="num">03</span>What becomes easier to see</h2>
+
+    <p>In urban areas like Al Reem Island, the biggest benefit is readability. Building edges, waterfront infrastructure and road corridors become easier to separate because their radar response changes with viewing angle. The colour does not label objects automatically, but it helps the eye find candidate features faster.</p>
+
+    <ul>
+      <li><strong>Urban structure:</strong> building faces and roof edges can separate from surrounding texture.</li>
+      <li><strong>Linear infrastructure:</strong> roads, bridges and waterfront boundaries become easier to trace.</li>
+      <li><strong>Directional scattering:</strong> surfaces that favour one radar look direction appear colour shifted.</li>
+      <li><strong>Potential movement:</strong> targets that shift between acquisitions may appear displaced or colour separated.</li>
+    </ul>
+
+    <figure class="article-figure-wide" style="margin:34px 0;">
+      <h3>Detail area 1: comparing the two looks</h3>
+      <div class="article-image-triptych">
+        <div>
+          <img class="article-image" src="../uploads/blog/pseudo-csi/al-reem-foresight-image-1-zoom-1.jpg" width="1200" height="898" alt="First FORESIGHT SLF zoom over Al Reem Island detail area 1" loading="lazy">
+          <div class="article-panel-label">First look</div>
+        </div>
+        <div>
+          <img class="article-image" src="../uploads/blog/pseudo-csi/al-reem-foresight-image-2-zoom-1.jpg" width="1200" height="898" alt="Second FORESIGHT SLF zoom over Al Reem Island detail area 1" loading="lazy">
+          <div class="article-panel-label">Second look</div>
+        </div>
+        <div>
+          <img class="article-image" src="../uploads/blog/pseudo-csi/al-reem-pseudo-csi-zoom-1.jpg" width="1200" height="898" alt="Pseudo-colour SAR composite zoom over Al Reem Island detail area 1" loading="lazy">
+          <div class="article-panel-label">Combined pseudo-colour</div>
+        </div>
+      </div>
+      <figcaption class="mono-note" style="margin-top:12px;">The composite encodes differences between the two source looks as colour, making directional urban scattering easier to separate from the surrounding texture.</figcaption>
+    </figure>
+
+    <figure class="article-figure-wide" style="margin:34px 0;">
+      <h3>Detail area 2: where the composite adds contrast</h3>
+      <div class="article-image-triptych">
+        <div>
+          <img class="article-image" src="../uploads/blog/pseudo-csi/al-reem-foresight-image-1-zoom-2.jpg" width="1200" height="898" alt="First FORESIGHT SLF zoom over Al Reem Island detail area 2" loading="lazy">
+          <div class="article-panel-label">First look</div>
+        </div>
+        <div>
+          <img class="article-image" src="../uploads/blog/pseudo-csi/al-reem-foresight-image-2-zoom-2.jpg" width="1200" height="898" alt="Second FORESIGHT SLF zoom over Al Reem Island detail area 2" loading="lazy">
+          <div class="article-panel-label">Second look</div>
+        </div>
+        <div>
+          <img class="article-image" src="../uploads/blog/pseudo-csi/al-reem-pseudo-csi-zoom-2.jpg" width="1200" height="898" alt="Pseudo-colour SAR composite zoom over Al Reem Island detail area 2" loading="lazy">
+          <div class="article-panel-label">Combined pseudo-colour</div>
+        </div>
+      </div>
+      <figcaption class="mono-note" style="margin-top:12px;">In dense urban areas, the combined view reduces the mental comparison work: features that change response between the two looks become visible as colour shifts.</figcaption>
+    </figure>
+
+    <h2><span class="num">04</span>Where this product fits</h2>
+
+    <p>Pseudo-colour SAR is best treated as a rapid visual interpretation layer. It is well suited to intelligence products, urban screening, infrastructure monitoring and operational briefings where non-specialists need to understand what the radar is showing without reading a stack of single-band images.</p>
+
+    <p>It is less appropriate as a stand-alone quantitative product or as a generic two-date change product. Complex topography, large acquisition-geometry differences, or long time gaps between the two inputs can create colour that reflects geometry or scene change rather than the intended same-pass viewing-angle effect. Over relatively flat urban and coastal areas, however, the product can be highly effective.</p>
+
+    <h2><span class="num">05</span>From workflow to product</h2>
+
+    <p>The processing chain is straightforward: calibrate each same-pass image, reduce speckle, convert the backscatter to dB, align the second image to the first, then write a three-band product for RGB display. The value is not in a complicated algorithm. It is in using FORESIGHT's near-simultaneous paired observations to make SAR interpretation faster and more intuitive.</p>
+
+    <div class="callout" style="margin-top:44px;">
+      <div style="display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between;">
+        <div style="max-width:52ch;">
+          <div class="kicker">Related workflow</div>
+          <h3>See the technical analytics page</h3>
+          <p>The analytics note describes the pseudo-colour SAR workflow, expected inputs, output product and interpretation guide.</p>
+        </div>
+        <div class="cluster">
+          <a class="btn btn-primary" href="../analytics/pseudo_csi.html">Open Pseudo-CSI workflow <span class="arrow">→</span></a>
+          <a class="btn btn-ghost" href="../providers/foresight.html">Explore FORESIGHT <span class="arrow">→</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div style="margin-top:56px;">
+      <div class="group-label">Related</div>
+      <div class="grid grid-2" style="margin-top:18px;">
+        <a class="card" href="../analytics/pseudo_csi.html">
+          <div class="badges"><span class="badge badge-grd">GRD</span><span class="badge badge-img">2 images</span><span class="badge badge-vis">visualization</span></div>
+          <h3>FORESIGHT Multi-Angle Visualization</h3>
+          <p>The workflow behind pseudo-colour SAR composites from two same-pass FORESIGHT acquisitions collected seconds apart.</p>
+          <span class="card-link">Open workflow <span class="arrow">→</span></span>
+        </a>
+        <a class="card" href="../analytics/amplitude_change_detection.html">
+          <div class="badges"><span class="badge badge-grd">GRD</span><span class="badge badge-img">2 images</span><span class="badge badge-change">change</span></div>
+          <h3>Amplitude Change Detection</h3>
+          <p>Compare two SAR acquisitions to highlight areas where radar backscatter has changed.</p>
+          <span class="card-link">Open workflow <span class="arrow">→</span></span>
+        </a>
+      </div>
+    </div>
+
+    <div class="cluster" style="margin-top:48px;">
+      <a class="btn btn-ghost" href="../blog.html">← Back to Blog</a>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer"><div class="wrap"><div class="footer-inner">
+<div><a class="brand" href="../index.html"><img class="brand-logo" src="../uploads/sar-knowledge-logo.svg" alt="SAR-Knowledge"><small>SAR</small></a>
+<p class="footer-tag">Part of the <a href="../index.html" target="_blank" rel="noopener">SAR-Knowledge intelligence platform</a> — radar data access and purpose-built analytics, anywhere on Earth.</p></div>
+<div style="display:flex;gap:40px;flex-wrap:wrap;">
+  <div>
+    <div class="footer-col-label">Solutions</div>
+    <nav class="footer-nav" style="flex-direction:column;gap:6px;">
+      <a href="../use-cases.html">Use Cases</a>
+      <a href="../gallery.html">SAR Gallery</a>
+      <a href="../case-studies.html">Case Studies</a>
+  <a href="../analytics/index.html">gIQ Platform</a>
+      <a href="../providers/foresight.html">FORESIGHT</a>
+    </nav>
+  </div>
+  <div>
+    <div class="footer-col-label">Learn</div>
+    <nav class="footer-nav" style="flex-direction:column;gap:6px;">
+      <a href="../what-is-sar.html">What is SAR?</a>
+      <a href="../sar-data-products.html">Data Products</a>
+      <a href="../sar-providers.html">Providers</a>
+      <a href="../index.html" target="_blank" rel="noopener">SAR-Knowledge ↗</a>
+    </nav>
+  </div>
+</div>
+</div><div class="footer-base"><span>© 2026 SAR-Knowledge · SAR Solutions</span><span>Synthetic Aperture Radar · all-weather · day &amp; night</span></div></div></footer>
+
+<script>
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('#nav-learn')) {
+      var dd = document.getElementById('nav-learn');
+      if (dd) dd.classList.remove('open');
+    }
+  });
+</script>
+</body>
+</html>

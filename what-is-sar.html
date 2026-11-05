@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>What is SAR? — SAR-Knowledge SAR Solutions</title>
+<meta name="description" content="A plain-language primer on Synthetic Aperture Radar: how it works, why it sees through clouds and darkness, and the core concepts of backscatter, phase and coherence.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="uploads/sar-knowledge-logo.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="bg-grid"></div>
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><img class="brand-logo" src="uploads/sar-knowledge-logo.svg" alt="SAR-Knowledge"><small>SAR</small></a>
+    <button class="nav-toggle" aria-label="Menu" onclick="this.nextElementSibling.classList.toggle('open')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+    <nav class="nav-links">
+      <a href="use-cases.html">Solutions</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="providers/foresight.html">FORESIGHT</a>
+      <a href="analytics/index.html">gIQ Platform</a>
+      <a href="blog.html">Blog</a>
+      <div class="nav-dropdown" id="nav-learn">
+        <button onclick="document.getElementById('nav-learn').classList.toggle('open')">Learn <span class="chevron">▾</span></button>
+        <div class="dropdown-menu">
+          <div class="drop-label">Education</div>
+          <a href="what-is-sar.html" class="active">What is SAR?</a>
+          <a href="sar-data-products.html">Data Products</a>
+          <a href="sar-providers.html">Providers</a>
+        </div>
+      </div>
+      <a class="ext" href="index.html" target="_blank" rel="noopener">SAR-Knowledge ↗</a>
+    </nav>
+  </div>
+</header>
+<section class="page-hero">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">Home</a><span class="sep">/</span><span class="cur">What is SAR?</span></div>
+    <span class="eyebrow" style="margin-top:22px;"><span class="dot"></span>Primer</span>
+    <h1>What is Synthetic Aperture Radar?</h1>
+    <p class="lead">An active radar that lights its own scene, builds its own lens from motion, and sees the Earth through cloud, smoke and the dark side of midnight. Here is how it works — and why it matters.</p>
+  </div>
+</section>
+<section class="section" style="padding-top:14px;">
+  <div class="wrap narrow prose">
+    <p class="lede">Optical satellites are cameras: they need sunlight and a clear sky. Synthetic Aperture Radar (SAR) needs neither. It is an <strong>active</strong> sensor — it emits its own microwave pulses toward the ground and listens for the echo — so it works in total darkness, through cloud cover, and straight through smoke or storm.</p>
+
+    <section>
+      <h2><span class="num">01</span>A radar that builds its own lens</h2>
+      <figure style="margin:0 0 24px;">
+        <div id="sar-pulse-echo-animation" style="width:100%;max-width:600px;display:block;margin:0 auto;">
+        <svg id="sarSvg" width="100%" viewBox="0 0 680 370" role="img" aria-label="Animated synthetic aperture concept">
+          <title>SAR pulse echo animation</title>
+          <desc>A satellite moves along a flight path. Individual pulses travel from the satellite down to a fixed ground target and echo back to wherever the satellite currently is, while a cyan bar shows the growing synthetic aperture behind the satellite.</desc>
+          <defs>
+            <marker id="sar-arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M2 1L8 5L2 9" fill="none" stroke="context-stroke" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></marker>
+          </defs>
+          <text x="320" y="44" text-anchor="middle" font-family="Verdana, Geneva, sans-serif" font-size="12" font-weight="500" fill="#2396f0">SYNTHETIC APERTURE</text>
+          <line id="apTickStart" x1="140" y1="54" x2="140" y2="66" stroke="#2396f0" stroke-width="1.2"/>
+          <rect id="apBar" x="140" y="59" width="0" height="1.5" fill="#2396f0"/>
+          <line id="apTickEnd" x1="140" y1="54" x2="140" y2="66" stroke="#2396f0" stroke-width="1.2"/>
+          <line x1="80" y1="90" x2="560" y2="90" stroke="#607080" stroke-width="0.5" stroke-dasharray="6,3" marker-end="url(#sar-arrow)"/>
+          <text x="636" y="106" text-anchor="end" font-family="Verdana, Geneva, sans-serif" font-size="12" fill="#607080">flight</text>
+          <line id="beam" x1="140" y1="90" x2="320" y2="300" stroke="#f4a23b" stroke-width="1" stroke-dasharray="4,3" opacity="0.25"/>
+          <g id="satGroup" transform="translate(0,0)">
+            <polygon points="140,82 146,87 146,93 140,98 134,93 134,87" fill="#131b30" stroke="#b4bfd4" stroke-width="1"/>
+            <rect x="118" y="87" width="14" height="6" rx="1" fill="none" stroke="#b4bfd4" stroke-width="0.7"/>
+            <rect x="148" y="87" width="14" height="6" rx="1" fill="none" stroke="#b4bfd4" stroke-width="0.7"/>
+          </g>
+          <line x1="60" y1="300" x2="620" y2="300" stroke="#2a3652" stroke-width="1"/>
+          <circle id="targetRing" cx="320" cy="300" r="5" fill="rgba(45,212,255,0.2)" stroke="#2396f0" stroke-width="1.2"/>
+          <text x="320" y="320" text-anchor="middle" font-family="Verdana, Geneva, sans-serif" font-size="12" fill="#85969F">target</text>
+          <text x="90" y="348" font-family="Verdana, Geneva, sans-serif" font-size="11" fill="#607080">Physical antenna: ~5 m</text>
+          <text x="620" y="348" text-anchor="end" font-family="Verdana, Geneva, sans-serif" font-size="11" fill="#2396f0">Virtual antenna: hundreds of m</text>
+          <g id="pulseLayer"></g>
+        </svg>
+        <script>
+        (function(){
+          var x0=140,x1=500,satY=90,targetX=320,targetY=300;
+          var duration=5000,spawnInterval=550,travelTime=450;
+          var svgNS="http://www.w3.org/2000/svg";
+          var root=document.getElementById('sar-pulse-echo-animation');
+          var satGroup=root.querySelector('#satGroup');
+          var apBar=root.querySelector('#apBar');
+          var apTickEnd=root.querySelector('#apTickEnd');
+          var beam=root.querySelector('#beam');
+          var targetRing=root.querySelector('#targetRing');
+          var pulseLayer=root.querySelector('#pulseLayer');
+          var reduced=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if(reduced){
+            satGroup.setAttribute('transform','translate('+(x1-x0)+',0)');
+            apBar.setAttribute('width', x1-x0);
+            apTickEnd.setAttribute('x1',x1); apTickEnd.setAttribute('x2',x1);
+            beam.setAttribute('x1',x1);
+            return;
+          }
+          var pulses=[];
+          var lastSpawn=-Infinity;
+          var startTs=null;
+          function frame(ts){
+            if(startTs===null) startTs=ts;
+            var elapsed=ts-startTs;
+            var t=(elapsed%duration)/duration;
+            var satX=x0+t*(x1-x0);
+            satGroup.setAttribute('transform','translate('+(satX-x0)+',0)');
+            apBar.setAttribute('width', satX-x0);
+            apTickEnd.setAttribute('x1',satX); apTickEnd.setAttribute('x2',satX);
+            beam.setAttribute('x1',satX);
+            if(elapsed-lastSpawn>spawnInterval){
+              lastSpawn=elapsed;
+              var c=document.createElementNS(svgNS,'circle');
+              c.setAttribute('r','3'); c.setAttribute('fill','#f4a23b');
+              pulseLayer.appendChild(c);
+              pulses.push({start:elapsed, x0:satX, el:c});
+            }
+            var echoFlash=false;
+            pulses=pulses.filter(function(p){
+              var age=elapsed-p.start;
+              if(age<0) age+=duration;
+              if(age>travelTime*2){ p.el.remove(); return false; }
+              var px,py;
+              if(age<=travelTime){
+                var f=age/travelTime;
+                px=p.x0+(targetX-p.x0)*f;
+                py=satY+(targetY-satY)*f;
+              } else {
+                var f2=(age-travelTime)/travelTime;
+                px=targetX+(satX-targetX)*f2;
+                py=targetY+(satY-targetY)*f2;
+                if(f2<0.15) echoFlash=true;
+              }
+              p.el.setAttribute('cx',px); p.el.setAttribute('cy',py);
+              return true;
+            });
+            targetRing.setAttribute('r', echoFlash?8:5);
+            requestAnimationFrame(frame);
+          }
+          requestAnimationFrame(frame);
+        })();
+        </script>
+        </div>
+        <figcaption class="mono-note" style="margin-top:10px;">Synthetic aperture concept. As the satellite flies, pulses from many positions are combined to simulate a much larger antenna, achieving fine resolution from a small physical sensor.</figcaption>
+      </figure>
+      <p>A radar's ability to resolve detail depends on the size of its antenna. A spaceborne antenna large enough to produce sharp imagery would be impossibly long — hundreds of metres. SAR sidesteps the problem with a trick of geometry: as the satellite flies, it fires thousands of pulses and records every echo. Because the platform has moved between pulses, those echoes can be combined as if they came from one enormous antenna — a <em>synthetic aperture</em>.</p>
+      <p>The result is metre- to sub-metre-scale imagery from a physical antenna only a few metres long. The "aperture" is synthesised from motion and signal processing rather than built from metal.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">02</span>Why it beats optical when conditions are bad</h2>
+      <figure style="margin:0 0 24px;">
+        <svg viewBox="0 0 600 230" xmlns="http://www.w3.org/2000/svg" style="width:100%;max-width:600px;display:block;margin:0 auto;" role="img" aria-label="SAR versus optical comparison">
+          <line x1="300" y1="15" x2="300" y2="210" stroke="#2a3652" stroke-width="1" stroke-dasharray="4,3"/>
+          <text x="150" y="18" text-anchor="middle" fill="#f4a23b" font-family="Verdana, Geneva, sans-serif" font-size="11" font-weight="600" letter-spacing="0.1em">OPTICAL</text>
+          <text x="450" y="18" text-anchor="middle" fill="#2396f0" font-family="Verdana, Geneva, sans-serif" font-size="11" font-weight="600" letter-spacing="0.1em">SAR</text>
+          <circle cx="60" cy="52" r="12" fill="none" stroke="#f4a23b" stroke-width="1.5"/>
+          <line x1="60" y1="36" x2="60" y2="30" stroke="#f4a23b" stroke-width="1"/><line x1="60" y1="68" x2="60" y2="74" stroke="#f4a23b" stroke-width="1"/>
+          <line x1="44" y1="52" x2="38" y2="52" stroke="#f4a23b" stroke-width="1"/><line x1="76" y1="52" x2="82" y2="52" stroke="#f4a23b" stroke-width="1"/>
+          <line x1="48" y1="40" x2="44" y2="36" stroke="#f4a23b" stroke-width="1"/><line x1="72" y1="40" x2="76" y2="36" stroke="#f4a23b" stroke-width="1"/>
+          <line x1="48" y1="64" x2="44" y2="68" stroke="#f4a23b" stroke-width="1"/><line x1="72" y1="64" x2="76" y2="68" stroke="#f4a23b" stroke-width="1"/>
+          <g transform="translate(190,52)"><rect x="-8" y="-6" width="16" height="12" rx="2" fill="#131b30" stroke="#f4a23b" stroke-width="1.2"/><circle cx="0" cy="0" r="3" fill="none" stroke="#f4a23b" stroke-width="0.8"/></g>
+          <line x1="190" y1="64" x2="160" y2="105" stroke="#f4a23b" stroke-width="1" stroke-dasharray="3,2" opacity="0.4"/>
+          <text x="172" y="95" fill="#e55" font-family="Verdana, Geneva, sans-serif" font-size="14" font-weight="700">&#x2715;</text>
+          <ellipse cx="150" cy="115" rx="95" ry="14" fill="rgba(127,138,163,0.15)" stroke="#607080" stroke-width="0.7"/>
+          <text x="150" y="119" text-anchor="middle" fill="#607080" font-family="Verdana, Geneva, sans-serif" font-size="8">CLOUD COVER</text>
+          <line x1="55" y1="170" x2="265" y2="170" stroke="#2a3652" stroke-width="1"/>
+          <rect x="80" y="172" width="140" height="14" rx="3" fill="rgba(127,138,163,0.06)" stroke="#2a3652" stroke-width="0.8"/>
+          <text x="150" y="200" text-anchor="middle" fill="#607080" font-family="Verdana, Geneva, sans-serif" font-size="9">No data</text>
+          <text x="150" y="218" text-anchor="middle" fill="#607080" font-family="Verdana, Geneva, sans-serif" font-size="8">Daytime &middot; clear sky only</text>
+          <g transform="translate(450,48)"><polygon points="0,-7 6,-3.5 6,3.5 0,7 -6,3.5 -6,-3.5" fill="#131b30" stroke="#2396f0" stroke-width="1.2"/><rect x="-20" y="-4" width="13" height="8" rx="1" fill="none" stroke="#2396f0" stroke-width="0.8"/><rect x="7" y="-4" width="13" height="8" rx="1" fill="none" stroke="#2396f0" stroke-width="0.8"/></g>
+          <ellipse cx="450" cy="115" rx="95" ry="14" fill="rgba(127,138,163,0.08)" stroke="#607080" stroke-width="0.5"/>
+          <line x1="450" y1="55" x2="430" y2="170" stroke="#2396f0" stroke-width="1" stroke-dasharray="5,3"/>
+          <line x1="450" y1="55" x2="470" y2="170" stroke="#2396f0" stroke-width="1" stroke-dasharray="5,3"/>
+          <text x="478" y="100" fill="#2396f0" font-family="Verdana, Geneva, sans-serif" font-size="11" font-weight="600">&#x2713;</text>
+          <line x1="335" y1="170" x2="545" y2="170" stroke="#2396f0" stroke-width="1" opacity="0.5"/>
+          <rect x="380" y="172" width="140" height="14" rx="3" fill="rgba(45,212,255,0.1)" stroke="#2396f0" stroke-width="0.8"/>
+          <text x="450" y="200" text-anchor="middle" fill="#2396f0" font-family="Verdana, Geneva, sans-serif" font-size="9">Data acquired</text>
+          <text x="450" y="218" text-anchor="middle" fill="#85969F" font-family="Verdana, Geneva, sans-serif" font-size="8">Day &amp; night &middot; all weather</text>
+        </svg>
+        <figcaption class="mono-note" style="margin-top:10px;">SAR vs optical. Optical sensors need sunlight and clear skies. SAR uses microwaves that penetrate cloud, rain and darkness — guaranteeing data on every pass.</figcaption>
+      </figure>
+      <div class="ph" style="margin-bottom:24px;min-height:auto;padding:16px;background-image:none;">
+        <img src="uploads/sar_microwave_spectrum.jpg" alt="The electromagnetic spectrum with microwave bands used by SAR sensors highlighted" style="width:100%;max-width:480px;border-radius:10px;display:block;margin:0 auto;">
+        <span style="margin-top:10px;display:block;">The electromagnetic spectrum — SAR operates in the microwave bands (X, C, L, P), which pass through clouds and rain while visible light cannot. <em>Source: <a href="https://earthdata.nasa.gov/learn/backgrounders/what-is-sar" target="_blank" rel="noopener" style="color:var(--accent);">NASA Earthdata</a></em></span>
+      </div>
+      <p>SAR operates in the microwave part of the spectrum — wavelengths of a few centimetres rather than the fraction of a micron that visible light uses. Microwaves pass through clouds, rain and smoke with little attenuation, and because the sensor supplies its own illumination, it is completely independent of the sun.</p>
+      <ul>
+        <li><strong>All-weather:</strong> cloud, haze and precipitation are effectively transparent at these wavelengths.</li>
+        <li><strong>Day and night:</strong> no reliance on sunlight means consistent imaging at any local time.</li>
+        <li><strong>Reliable revisit:</strong> a scheduled overpass produces usable data every time, which is what makes SAR the sensor of choice for disaster response and monitoring.</li>
+      </ul>
+      <p>The trade-off is that a radar image is not a photograph. Brightness encodes how strongly the surface scattered the radar pulse back toward the sensor — not colour or reflected sunlight — so reading SAR imagery is a different skill from reading an optical scene.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">03</span>The three concepts that matter</h2>
+      <p>Almost every SAR analytics product is built on one or more of these three properties of the returned signal.</p>
+      <div class="ph" style="margin-bottom:24px;min-height:auto;padding:16px;background-image:none;">
+        <img src="uploads/sar_interferogram_fringes.jpg" alt="InSAR interferogram showing concentric phase fringes over Okmok Volcano — each color cycle represents 2.8 cm of ground movement" style="width:100%;border-radius:10px;">
+        <span style="margin-top:10px;display:block;">An InSAR interferogram over Okmok Volcano, Alaska. Each colour cycle encodes a <strong>phase</strong> shift of one wavelength (2.8 cm of ground movement). The concentric pattern is visible only where <strong>coherence</strong> is maintained between passes — and the overall brightness of the underlying SAR image is the <strong>backscatter</strong>. All three concepts in one product. <em>Source: <a href="https://science.nasa.gov/mission/nisar/get-to-know-sar/" target="_blank" rel="noopener" style="color:var(--accent);">NASA / JPL — NISAR</a></em></span>
+      </div>
+      <div class="def"><b>Backscatter</b>The strength of the echo returning to the sensor. Rough surfaces and structures that bounce energy straight back (buildings, ships, rugged terrain) appear bright; smooth surfaces that deflect energy away (calm water, roads, dry sand) appear dark. Backscatter is also sensitive to <strong>moisture</strong>, because water changes the surface's electrical properties — which is why flooded ground and wet soil have a distinct radar signature.</div>
+      <div class="def"><b>Phase</b>The position within the wave cycle of the returning echo. Phase encodes the sensor-to-ground distance at a precision far finer than the pixel size — fractions of the wavelength. Comparing the phase of two passes over the same area reveals ground movement of <strong>millimetres to centimetres</strong>, the foundation of interferometry (InSAR).</div>
+      <div class="def"><b>Coherence</b>A measure of how similar two acquisitions are, point by point. Where the surface is stable — bare rock, pavement, buildings — phase is preserved between passes and coherence is high. Where it has changed — vegetation moving in wind, water, new disturbance, construction — coherence drops. Coherence is therefore a powerful, direct indicator of <strong>change</strong>.</div>
+    </section>
+
+    <section>
+      <h2><span class="num">04</span>Why SAR matters for Earth observation</h2>
+      <div class="grid grid-2" style="margin-bottom:24px;">
+        <div class="ph" style="min-height:auto;padding:16px;background-image:none;">
+          <img src="uploads/sar_insar_okmok_volcano.jpg" alt="InSAR deformation map of Okmok Volcano — colour fringes show ground displacement" style="width:100%;border-radius:10px;">
+          <span style="margin-top:10px;display:block;">Okmok Volcano deformation measured by InSAR. Each colour cycle = 2.8 cm of ground movement. <em>Source: <a href="https://earthdata.nasa.gov/learn/backgrounders/what-is-sar" target="_blank" rel="noopener" style="color:var(--accent);">NASA Earthdata</a></em></span>
+        </div>
+        <div class="ph" style="min-height:auto;padding:16px;background-image:none;">
+          <img src="uploads/sar_palm_jumeirah_capella.jpg" alt="High-resolution SAR image of Palm Jumeirah, Dubai — sub-metre detail showing buildings, boats and wave patterns" style="width:100%;border-radius:10px;">
+          <span style="margin-top:10px;display:block;">Palm Jumeirah, Dubai at sub-metre resolution. Individual buildings, boats and ocean wave patterns are visible — day or night. <em>Source: <a href="https://www.capellaspace.com" target="_blank" rel="noopener" style="color:var(--accent);">Capella Space</a></em></span>
+        </div>
+      </div>
+      <p>Because it is reliable and quantitative, SAR underpins applications where you cannot afford to miss an overpass or wait for clear skies:</p>
+      <ul>
+        <li><strong>Disaster response</strong> — mapping flood extent through storm cloud, often within hours of acquisition.</li>
+        <li><strong>Ground stability</strong> — millimetric measurement of subsidence, landslides, and infrastructure deformation via InSAR.</li>
+        <li><strong>Maritime awareness</strong> — detecting vessels and structures against the dark radar signature of open water, day or night.</li>
+        <li><strong>Security &amp; monitoring</strong> — change detection over sites of interest regardless of weather or daylight.</li>
+        <li><strong>Land &amp; agriculture</strong> — tracking soil moisture, crop structure and land-cover change through the growing season.</li>
+      </ul>
+      <p>SAR-Knowledge takes data with exactly these properties and builds <a href="analytics/index.html">purpose-built analytics workflows</a> on top of it — turning the raw physics of radar into intelligence an analyst can act on.</p>
+    </section>
+
+    <div class="callout" style="margin-top:8px;">
+      <div class="kicker">Go deeper</div>
+      <h3>Trusted external resources</h3>
+      <p>Want the authoritative detail behind this primer? Start with the mission and agency documentation.</p>
+      <div class="res-list">
+        <a href="https://sentinel.esa.int/web/sentinel/missions/sentinel-1" target="_blank" rel="noopener"><span><strong style="color:var(--text);font-weight:600;">ESA — Sentinel-1 mission overview</strong> &middot; <span class="src">sentinel.esa.int</span></span><span class="arrow">↗</span></a>
+        <a href="https://earthdata.nasa.gov/learn/backgrounders/what-is-sar" target="_blank" rel="noopener"><span><strong style="color:var(--text);font-weight:600;">NASA Earthdata — "What is SAR?" backgrounder</strong> &middot; <span class="src">earthdata.nasa.gov</span></span><span class="arrow">↗</span></a>
+        <a href="https://www.iceye.com/blog" target="_blank" rel="noopener"><span><strong style="color:var(--text);font-weight:600;">ICEYE — SAR explainer & blog</strong> &middot; <span class="src">iceye.com</span></span><span class="arrow">↗</span></a>
+      </div>
+    </div>
+
+    <div class="cluster" style="margin-top:40px;">
+      <a class="btn btn-primary" href="sar-data-products.html">Next: Data Products <span class="arrow">→</span></a>
+      <a class="btn btn-ghost" href="analytics/index.html">See the analytics tools <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section><footer class="footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div>
+        <a class="brand" href="index.html"><img class="brand-logo" src="uploads/sar-knowledge-logo.svg" alt="SAR-Knowledge"><small>SAR</small></a>
+        <p class="footer-tag">Part of the <a href="index.html" target="_blank" rel="noopener">SAR-Knowledge intelligence platform</a> — radar data access and purpose-built analytics, anywhere on Earth.</p>
+      </div>
+      <nav class="footer-nav">
+        <a href="what-is-sar.html">What is SAR?</a>
+        <a href="sar-data-products.html">Data Products</a>
+        <a href="sar-providers.html">Providers</a>
+        <a href="analytics/index.html">Analytics</a>
+        <a href="index.html" target="_blank" rel="noopener">SAR-Knowledge ↗</a>
+      </nav>
+    </div>
+    <div class="footer-base"><span>© 2026 SAR-Knowledge · SAR Solutions</span><span>Synthetic Aperture Radar · all-weather · day &amp; night</span></div>
+  </div>
+</footer>
+<script>
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('#nav-learn')) {
+      var dd = document.getElementById('nav-learn');
+      if (dd) dd.classList.remove('open');
+    }
+  });
+</script>
+</body>
+</html>

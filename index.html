@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAR-Knowledge SAR Solutions — Radar Intelligence from Our Own Constellation</title>
+<meta name="description" content="SAR-Knowledge operates FORESIGHT — our own X-band SAR constellation — plus an end-to-end analytics platform that turns radar data into operational intelligence for infrastructure, disaster response, and surveillance.">
+<link rel="stylesheet" href="style.css">
+<style>
+  .blog-slider { position: relative; margin-top: 8px; }
+  .blog-slider-viewport {
+    overflow: hidden; border-radius: var(--radius); border: 1px solid var(--border);
+    background: linear-gradient(135deg, var(--surface) 0%, var(--bg-2) 100%);
+  }
+  .blog-slider-track { display: flex; transition: transform .6s cubic-bezier(.65,0,.35,1); }
+  .blog-slide { flex: 0 0 100%; min-width: 0; display: grid; grid-template-columns: 1fr 1fr; text-decoration: none; color: inherit; }
+  .blog-slide-img { overflow: hidden; min-height: 300px; }
+  .blog-slide-img img {
+    width: 100%; height: 100%; object-fit: cover;
+    filter: brightness(0.78) contrast(1.12) saturate(0.5);
+    transition: transform .4s;
+  }
+  .blog-slide:hover .blog-slide-img img { transform: scale(1.03); }
+  .blog-slide-body { padding: 38px 40px; display: flex; flex-direction: column; justify-content: center; gap: 14px; }
+  .blog-slide-body h3 { font-size: clamp(20px, 2.4vw, 26px); font-weight: 800; letter-spacing: -0.02em; color: var(--heading); margin: 0; }
+  .blog-slide-body p { color: var(--text-soft); font-size: 15.5px; line-height: 1.65; margin: 0; }
+  .blog-slide-meta {
+    display: flex; align-items: center; gap: 14px; flex-wrap: wrap;
+    font-family: var(--font-mono); font-size: 11.5px; color: var(--text-faint);
+    padding-top: 14px; border-top: 1px solid var(--border); margin-top: 2px;
+  }
+  .blog-slide-meta .bc-author { color: var(--text-muted); }
+  .blog-slider-nav {
+    position: absolute; top: 50%; transform: translateY(-50%);
+    width: 40px; height: 40px; border-radius: 50%;
+    background: rgba(7,11,22,0.72); border: 1px solid var(--border-hi); color: var(--text);
+    display: flex; align-items: center; justify-content: center; cursor: pointer; font-size: 18px;
+    transition: background .2s, border-color .2s, color .2s; z-index: 2;
+  }
+  .blog-slider-nav:hover { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent); }
+  .blog-slider-prev { left: 14px; }
+  .blog-slider-next { right: 14px; }
+  .blog-slider-dots { display: flex; justify-content: center; gap: 8px; margin-top: 18px; }
+  .blog-slider-dot {
+    width: 8px; height: 8px; border-radius: 50%; background: var(--border-hi); border: 0; padding: 0;
+    cursor: pointer; transition: background .2s, transform .2s;
+  }
+  .blog-slider-dot.active { background: var(--accent); transform: scale(1.3); }
+  @media (max-width: 820px) {
+    .blog-slide { grid-template-columns: 1fr; }
+    .blog-slide-img { min-height: 200px; }
+    .blog-slider-nav { display: none; }
+  }
+</style>
+<link rel="icon" href="uploads/sar-knowledge-logo.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="bg-grid"></div>
+
+<!-- ===== NAV ===== -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><img class="brand-logo" src="uploads/sar-knowledge-logo.svg" alt="SAR-Knowledge"><small>SAR</small></a>
+    <button class="nav-toggle" aria-label="Menu" onclick="this.nextElementSibling.classList.toggle('open')">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h14M3 10h14M3 14h14"/></svg>
+    </button>
+    <nav class="nav-links">
+      <a href="use-cases.html">Solutions</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="providers/foresight.html">FORESIGHT</a>
+      <a href="case-studies.html">Case Studies</a>
+      <a href="analytics/index.html">gIQ Platform</a>
+      <a href="blog.html">Blog</a>
+      <div class="nav-dropdown" id="nav-learn">
+        <button onclick="document.getElementById('nav-learn').classList.toggle('open')">Learn <span class="chevron">▾</span></button>
+        <div class="dropdown-menu">
+          <div class="drop-label">Education</div>
+          <a href="what-is-sar.html">What is SAR?</a>
+          <a href="sar-data-products.html">Data Products</a>
+          <a href="sar-providers.html">Providers</a>
+        </div>
+      </div>
+      <a class="ext" href="index.html" target="_blank" rel="noopener">SAR-Knowledge ↗</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="wrap">
+    <div class="hero-split">
+
+      <!-- Text column -->
+      <div>
+        <span class="eyebrow"><span class="dot"></span>SAR-Knowledge · FORESIGHT Constellation</span>
+        <h1>We own the satellites.<br>We deliver the <span class="grad">intelligence.</span></h1>
+        <p class="lead">SAR-Knowledge operates FORESIGHT — our sovereign X-band SAR constellation. From satellite tasking and data acquisition to analytics and decision-ready intelligence, the entire value chain is operated by SAR-Knowledge.</p>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="use-cases.html">Explore Solutions <span class="arrow">→</span></a>
+          <a class="btn btn-ghost" href="providers/foresight.html">Discover FORESIGHT <span class="arrow">→</span></a>
+        </div>
+      </div>
+
+      <!-- SAR image showcase -->
+      <div class="sar-showcase">
+        <img
+          src="uploads/foresight/YAS_GRD-1.jpg"
+          alt="FORESIGHT SAR image of Yas Island, Abu Dhabi — X-band GRD"
+          loading="eager"
+        >
+        <div class="sar-showcase-overlay"></div>
+        <div class="sar-showcase-meta">
+          <div>
+            <div class="sar-showcase-label">Yas Island · Abu Dhabi, UAE</div>
+            <div class="sar-showcase-credit">X-band SAR · FORESIGHT constellation</div>
+          </div>
+          <span class="badge badge-grd">SAR · X-band · GRD</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Constellation stats -->
+    <div class="stats-strip">
+      <div class="stat-item">
+        <div class="stat-num stat-num-stacked"><span>Up to</span><strong>25 cm</strong></div>
+        <div class="stat-label">Resolution</div>
+        <div class="stat-sub">Dwell Precise mode</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num stat-num-stacked"><span>Under</span><strong>15 h</strong></div>
+        <div class="stat-label">Revisit Time</div>
+        <div class="stat-sub">Any point on Earth</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num stat-num-stacked"><span>Active</span><strong>5</strong></div>
+        <div class="stat-label">SAR Satellites</div>
+        <div class="stat-sub">X-band constellation</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num stat-num-stacked"><span>All-weather</span><strong>24 / 7</strong></div>
+        <div class="stat-label">Monitoring</div>
+        <div class="stat-sub">Through cloud &amp; at night</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== INTEROPERABLE PROVIDERS STRIP ===== -->
+<section class="section" style="padding-top:32px;padding-bottom:0;">
+  <div class="wrap">
+    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:14px;">
+      <span class="mono-note">Also interoperable with:</span>
+      <div class="badges" style="margin:0;">
+        <span class="badge" style="color:var(--b-grd);">Sentinel-1</span>
+        <span class="badge" style="color:var(--b-slc);">ICEYE</span>
+        <span class="badge" style="color:var(--b-interf);">Capella</span>
+        <span class="badge" style="color:var(--b-change);">Umbra</span>
+        <span class="badge" style="color:var(--b-pre);">TerraSAR-X</span>
+      </div>
+      <a class="card-link" href="sar-providers.html" style="margin-left:auto;color:var(--accent);">See all providers <span class="arrow">→</span></a>
+    </div>
+  </div>
+</section>
+
+<!-- ===== WHAT WE DELIVER ===== -->
+<section class="section" style="padding-top:56px;">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="kicker">End-to-end solutions</div>
+      <h2 class="sec-title">What we deliver</h2>
+      <p class="sec-sub">Sector-focused SAR solutions built from FORESIGHT tasking, multi-provider data access and the gIQ analytics workflows we use in production.</p>
+    </div>
+    <div class="grid grid-4">
+
+      <a class="solution-card" href="solutions/maritime.html">
+        <div class="icon-chip" style="background:rgba(45,212,255,0.14);border-color:rgba(45,212,255,0.35);color:var(--accent);">SEA</div>
+        <h3>Maritime</h3>
+        <p class="outcome">Persistent maritime awareness beyond AIS. Monitor vessels, dark activity, ports, offshore assets and coastal routes through cloud, darkness and weather.</p>
+        <ul class="capability-list"><li>Oil spills</li><li>Dark vessels</li><li>Port activity</li><li>Coastal surveillance</li></ul>
+        <span class="card-link">Explore Maritime <span class="arrow">→</span></span>
+      </a>
+
+      <a class="solution-card" href="solutions/energy-infrastructure.html">
+        <div class="icon-chip" style="background:rgba(244,162,59,0.14);border-color:rgba(244,162,59,0.35);color:var(--b-change);">INF</div>
+        <h3>Energy &amp; Infrastructure</h3>
+        <p class="outcome">Monitor distributed critical assets for flooding, sand encroachment, deformation, construction activity and operational change.</p>
+        <ul class="capability-list"><li>InSAR deformation</li><li>Pipelines</li><li>Critical sites</li><li>Mining</li></ul>
+        <span class="card-link">Explore Energy &amp; Infrastructure <span class="arrow">→</span></span>
+      </a>
+
+      <a class="solution-card" href="solutions/agriculture.html">
+        <div class="icon-chip" style="background:rgba(70,201,138,0.14);border-color:rgba(70,201,138,0.35);color:var(--b-vis);">AGR</div>
+        <h3>Agriculture</h3>
+        <p class="outcome">Track crop condition, irrigation patterns, flood impact, plantations, harvest activity and land-cover change independent of cloud cover.</p>
+        <ul class="capability-list"><li>Irrigation</li><li>Flood impact</li><li>Plantations</li><li>Land cover</li></ul>
+        <span class="card-link">Explore Agriculture <span class="arrow">→</span></span>
+      </a>
+
+      <a class="solution-card" href="solutions/defence-security.html">
+        <div class="icon-chip" style="background:rgba(167,121,240,0.14);border-color:rgba(167,121,240,0.35);color:var(--b-interf);">DEF</div>
+        <h3>Defence &amp; Security</h3>
+        <p class="outcome">Sovereign radar intelligence for persistent site monitoring, border surveillance, activity detection, ISR support and maritime security.</p>
+        <ul class="capability-list"><li>Site monitoring</li><li>Borders</li><li>Aircraft</li><li>ISR</li></ul>
+        <span class="card-link">Explore Defence &amp; Security <span class="arrow">→</span></span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===== FORESIGHT DIFFERENTIATOR ===== -->
+<section class="section" style="padding-top:0;">
+  <div class="wrap">
+    <div class="callout">
+      <div style="display:flex;flex-wrap:wrap;gap:26px;align-items:center;justify-content:space-between;">
+        <div style="max-width:60ch;">
+          <div class="kicker">Our own constellation</div>
+          <h3>The only SAR analytics platform built on its own constellation.</h3>
+          <p>SAR-Knowledge operates <strong style="color:var(--accent);">FORESIGHT</strong> — our own X-band constellation — giving us direct tasking authority, lower latency from acquisition to insight, and full data sovereignty. When you need a collect, we don't wait in a queue.</p>
+        </div>
+        <a class="btn btn-primary" href="providers/foresight.html">Discover FORESIGHT <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== MULTI-CONSTELLATION SOURCING ===== -->
+<section class="section" style="padding-top:0;">
+  <div class="wrap">
+    <div class="callout subtle">
+      <div style="display:flex;flex-wrap:wrap;gap:26px;align-items:center;justify-content:space-between;">
+        <div style="max-width:60ch;">
+          <div class="kicker">Beyond our own constellation</div>
+          <h3>Every major SAR constellation, sourced through one channel.</h3>
+          <p>FORESIGHT covers most tasking needs — but when a job calls for a different band, resolution, incidence geometry or archive depth, we source and deliver imagery from <strong style="color:var(--text);">Sentinel-1, ICEYE, Capella Space, Umbra and TerraSAR-X</strong> through the same pipeline. One point of contact, one analytics layer, whichever constellation fits the task.</p>
+        </div>
+        <a class="btn btn-ghost" href="sar-providers.html">See supported providers <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== gIQ PLATFORM ===== -->
+<section class="section" style="padding-top:0;">
+  <div class="wrap">
+    <div class="callout subtle">
+      <div style="display:flex;flex-wrap:wrap;gap:26px;align-items:center;justify-content:space-between;">
+        <div style="max-width:60ch;">
+          <div class="kicker">The analytics platform</div>
+          <h3>gIQ — every SAR capability an analyst needs, in one place.</h3>
+          <p>From raw GRD/SLC inputs to decision-ready outputs: backscatter processing, change detection, interferometry, deformation time-series and more. gIQ makes the same building blocks we use for SAR-Knowledge solutions available as individual tools for expert analysts.</p>
+        </div>
+        <a class="btn btn-ghost" href="analytics/index.html">Browse the platform <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GEOAI CONSULTING ===== -->
+<section class="section" style="padding-top:0;">
+  <div class="wrap">
+    <div class="callout">
+      <div style="display:flex;flex-wrap:wrap;gap:26px;align-items:center;justify-content:space-between;">
+        <div style="max-width:60ch;">
+          <div class="kicker">Beyond self-serve</div>
+          <h3>When the answer isn't a packaged workflow, our team builds it.</h3>
+          <p>Some questions don't fit a standard tool. Our SAR and geospatial AI specialists design bespoke analytics — combining radar, optical and machine learning — around your specific operational question, then hand off a repeatable workflow or a one-off answer, whichever the job calls for.</p>
+        </div>
+        <a class="btn btn-primary" href="index.html" target="_blank" rel="noopener">Talk to our team <span class="arrow">↗</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FROM THE BLOG ===== -->
+<section class="section">
+  <div class="wrap">
+    <div class="sec-head" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:20px;">
+      <div>
+        <div class="kicker">From the blog</div>
+        <h2 class="sec-title">Latest insights</h2>
+        <p class="sec-sub">Deep dives, case studies and analysis from the SAR-Knowledge SAR team.</p>
+      </div>
+      <a class="card-link" href="blog.html">Visit the blog <span class="arrow">→</span></a>
+    </div>
+
+    <div class="blog-slider" id="blog-slider" role="region" aria-label="Latest blog posts" aria-roledescription="carousel">
+      <div class="blog-slider-viewport">
+        <div class="blog-slider-track" id="blog-slider-track">
+
+          <a class="blog-slide" href="blog/foresight-pseudo-csi-al-reem.html">
+            <div class="blog-slide-img"><img src="uploads/blog/pseudo-csi/al-reem-pseudo-csi-overview-crop.jpg" alt="Pseudo-colour SAR composite over Al Reem Island" loading="lazy"></div>
+            <div class="blog-slide-body">
+              <div class="blog-card-tags"><span class="post-tag post-tag-foresight">FORESIGHT</span><span class="post-tag post-tag-deepdives">Deep Dive</span></div>
+              <h3>Pseudo-CSI — Turning two FORESIGHT looks into one readable SAR image</h3>
+              <p>A practical look at pseudo-colour SAR interpretation using two FORESIGHT SLF images acquired over Al Reem Island on June 18, 2026.</p>
+              <div class="blog-slide-meta"><span class="bc-author">SAR-Knowledge SAR Team</span><span>·</span><span>July 2026</span><span>·</span><span>5 min read</span></div>
+            </div>
+          </a>
+
+          <a class="blog-slide" href="blog/stereo-dsm-from-sar.html">
+            <div class="blog-slide-img blog-dsm-card-placeholder"><div><span>DSM</span><small>SAR stereo surface model</small></div></div>
+            <div class="blog-slide-body">
+              <div class="blog-card-tags"><span class="post-tag post-tag-deepdives">Deep Dive</span><span class="post-tag post-tag-applications">Applications</span></div>
+              <h3>Building digital surface models from SAR stereo</h3>
+              <p>How multiple SAR views, a reference DEM and robust quality control can produce DSM layers for terrain and infrastructure analysis.</p>
+              <div class="blog-slide-meta"><span class="bc-author">SAR-Knowledge SAR Team</span><span>·</span><span>July 2026</span><span>·</span><span>5 min read</span></div>
+            </div>
+          </a>
+
+          <a class="blog-slide" href="blog/sar-knowledge-venezuela-earthquake-response.html">
+            <div class="blog-slide-img"><img src="uploads/blog/venezuela-earthquake/venezuela-earthquake-card.jpg" alt="SAR imagery supporting earthquake response in Venezuela" loading="lazy"></div>
+            <div class="blog-slide-body">
+              <div class="blog-card-tags"><span class="post-tag post-tag-foresight">FORESIGHT</span><span class="post-tag post-tag-applications">Applications</span></div>
+              <h3>Supporting earthquake response in Venezuela with SAR</h3>
+              <p>How SAR-Knowledge used FORESIGHT imagery, optical comparison and Sentinel-1 interferometry to support post-earthquake situational awareness.</p>
+              <div class="blog-slide-meta"><span class="bc-author">SAR-Knowledge SAR Team</span><span>·</span><span>July 2026</span><span>·</span><span>4 min read</span></div>
+            </div>
+          </a>
+
+          <a class="blog-slide" href="blog/why-own-your-constellation.html">
+            <div class="blog-slide-img"><img src="uploads/foresight/YAS_GRD-1.jpg" alt="FORESIGHT SAR image of Yas Island, Abu Dhabi" loading="lazy"></div>
+            <div class="blog-slide-body">
+              <div class="blog-card-tags"><span class="post-tag post-tag-foresight">FORESIGHT</span></div>
+              <h3>Why owning your SAR constellation changes everything</h3>
+              <p>What direct tasking authority, data sovereignty and constellation ownership actually mean for operational SAR intelligence.</p>
+              <div class="blog-slide-meta"><span class="bc-author">SAR-Knowledge SAR Team</span><span>·</span><span>June 2026</span><span>·</span><span>6 min read</span></div>
+            </div>
+          </a>
+
+        </div>
+      </div>
+      <button type="button" class="blog-slider-nav blog-slider-prev" id="blog-slider-prev" aria-label="Previous post">‹</button>
+      <button type="button" class="blog-slider-nav blog-slider-next" id="blog-slider-next" aria-label="Next post">›</button>
+      <div class="blog-slider-dots" id="blog-slider-dots"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div>
+        <a class="brand" href="index.html"><img class="brand-logo" src="uploads/sar-knowledge-logo.svg" alt="SAR-Knowledge"><small>SAR</small></a>
+        <p class="footer-tag">Part of the <a href="index.html" target="_blank" rel="noopener">SAR-Knowledge intelligence platform</a> — radar data access and purpose-built analytics, anywhere on Earth.</p>
+      </div>
+      <div style="display:flex;gap:40px;flex-wrap:wrap;">
+        <div>
+          <div class="footer-col-label">Solutions</div>
+          <nav class="footer-nav" style="flex-direction:column;gap:6px;">
+            <a href="use-cases.html">Sector Solutions</a>
+            <a href="solutions/maritime.html">Maritime</a>
+            <a href="solutions/energy-infrastructure.html">Energy &amp; Infrastructure</a>
+            <a href="solutions/agriculture.html">Agriculture</a>
+            <a href="solutions/defence-security.html">Defence &amp; Security</a>
+            <a href="gallery.html">SAR Gallery</a>
+            <a href="case-studies.html">Case Studies</a>
+      <a href="analytics/index.html">gIQ Platform</a>
+            <a href="providers/foresight.html">FORESIGHT</a>
+          </nav>
+        </div>
+        <div>
+          <div class="footer-col-label">Learn</div>
+          <nav class="footer-nav" style="flex-direction:column;gap:6px;">
+            <a href="what-is-sar.html">What is SAR?</a>
+            <a href="sar-data-products.html">Data Products</a>
+            <a href="sar-providers.html">Providers</a>
+            <a href="index.html" target="_blank" rel="noopener">SAR-Knowledge ↗</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>© 2026 SAR-Knowledge · SAR Solutions</span>
+      <span>Synthetic Aperture Radar · all-weather · day &amp; night</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  (function(){
+    var root = document.getElementById('blog-slider');
+    if (!root) return;
+    var track = document.getElementById('blog-slider-track');
+    var dotsWrap = document.getElementById('blog-slider-dots');
+    var slides = track.children;
+    var n = slides.length;
+    var index = 0;
+    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+    for (var i = 0; i < n; i++) {
+      var dot = document.createElement('button');
+      dot.type = 'button';
+      dot.className = 'blog-slider-dot' + (i === 0 ? ' active' : '');
+      dot.setAttribute('aria-label', 'Go to post ' + (i + 1) + ' of ' + n);
+      dot.addEventListener('click', (function(idx){ return function(){ goTo(idx); resetTimer(); }; })(i));
+      dotsWrap.appendChild(dot);
+    }
+    var dots = dotsWrap.children;
+
+    function goTo(i){
+      index = (i + n) % n;
+      track.style.transform = 'translateX(-' + (index * 100) + '%)';
+      for (var j = 0; j < n; j++) { dots[j].classList.toggle('active', j === index); }
+    }
+
+    document.getElementById('blog-slider-prev').addEventListener('click', function(){ goTo(index - 1); resetTimer(); });
+    document.getElementById('blog-slider-next').addEventListener('click', function(){ goTo(index + 1); resetTimer(); });
+
+    var timer;
+    function startTimer(){
+      if (reduced) return;
+      clearInterval(timer);
+      timer = setInterval(function(){ goTo(index + 1); }, 5000);
+    }
+    function resetTimer(){ clearInterval(timer); startTimer(); }
+
+    root.addEventListener('mouseenter', function(){ clearInterval(timer); });
+    root.addEventListener('mouseleave', startTimer);
+    root.addEventListener('focusin', function(){ clearInterval(timer); });
+    root.addEventListener('focusout', startTimer);
+
+    startTimer();
+  })();
+</script>
+<script>
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('#nav-learn')) {
+      document.getElementById('nav-learn').classList.remove('open');
+    }
+  });
+</script>
+</body>
+</html>

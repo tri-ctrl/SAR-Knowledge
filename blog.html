@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blog — SAR Insights &amp; Thought Leadership | SAR-Knowledge</title>
+<meta name="description" content="Thought leadership, deep dives and industry analysis from the SAR-Knowledge SAR team — on radar intelligence, FORESIGHT constellation operations, and Earth observation in the real world.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="uploads/sar-knowledge-logo.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="bg-grid"></div>
+
+<!-- ===== NAV ===== -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><img class="brand-logo" src="uploads/sar-knowledge-logo.svg" alt="SAR-Knowledge"><small>SAR</small></a>
+    <button class="nav-toggle" aria-label="Menu" onclick="this.nextElementSibling.classList.toggle('open')">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h14M3 10h14M3 14h14"/></svg>
+    </button>
+    <nav class="nav-links">
+      <a href="use-cases.html">Solutions</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="providers/foresight.html">FORESIGHT</a>
+      <a href="case-studies.html">Case Studies</a>
+      <a href="analytics/index.html">gIQ Platform</a>
+      <a href="blog.html" class="active">Blog</a>
+      <div class="nav-dropdown" id="nav-learn">
+        <button onclick="document.getElementById('nav-learn').classList.toggle('open')">Learn <span class="chevron">▾</span></button>
+        <div class="dropdown-menu">
+          <div class="drop-label">Education</div>
+          <a href="what-is-sar.html">What is SAR?</a>
+          <a href="sar-data-products.html">Data Products</a>
+          <a href="sar-providers.html">Providers</a>
+        </div>
+      </div>
+      <a class="ext" href="index.html" target="_blank" rel="noopener">SAR-Knowledge ↗</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="page-hero">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">Home</a><span class="sep">/</span><span class="cur">Blog</span></div>
+    <span class="eyebrow" style="margin-top:22px;"><span class="dot"></span>Insights from the SAR-Knowledge SAR team</span>
+    <h1>SAR Intelligence — the blog</h1>
+    <p class="lead">Thought leadership, deep dives and industry analysis on radar satellites, FORESIGHT constellation operations, and what Earth observation looks like when you own the source.</p>
+  </div>
+</section>
+
+<!-- ===== BLOG CONTENT ===== -->
+<section class="section" style="padding-top:8px;">
+  <div class="wrap">
+
+    <!-- Featured post -->
+    <div class="kicker" style="margin-bottom:18px;">Featured</div>
+    <a class="blog-featured" href="blog/pseudo-csi-standardization-generalization.html">
+      <div class="blog-featured-img">
+        <img
+          src="uploads/blog/pseudo-csi-generalization/pseudo_csi_4images_pseudoCSI.png"
+          alt="Four-image pseudo-CSI product over a test area"
+          loading="eager"
+        >
+      </div>
+      <div class="blog-featured-body">
+        <div class="blog-card-tags">
+          <span class="post-tag post-tag-foresight">FORESIGHT</span>
+          <span class="post-tag post-tag-deepdives">Deep Dive</span>
+        </div>
+        <h2>Standardizing and generalizing the pseudo-CSI product</h2>
+        <p>How fore-to-aft squint order gives pseudo-CSI a stable legend across pairs, passes and larger image stacks.</p>
+        <div class="blog-featured-meta">
+          <span class="bc-author">SAR-Knowledge SAR Team</span>
+          <span class="bm-sep">·</span>
+          <span>July 2026</span>
+          <span class="bm-sep">·</span>
+          <span>6 min read</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- All posts grid -->
+    <div class="sec-head" style="margin-bottom:28px;">
+      <div class="kicker">All articles</div>
+    </div>
+
+    <div class="grid grid-3">
+
+      <!-- Post 1 (same as featured) -->
+      <a class="blog-card" href="blog/pseudo-csi-standardization-generalization.html">
+        <div class="blog-card-img">
+          <img src="uploads/blog/pseudo-csi-generalization/pseudo_csi_4images_pseudoCSI.png" alt="" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-tags"><span class="post-tag post-tag-foresight">FORESIGHT</span><span class="post-tag post-tag-deepdives">Deep Dive</span></div>
+          <div class="blog-card-title">Standardizing and generalizing the pseudo-CSI product</div>
+          <p class="blog-card-teaser">How fore-to-aft squint order gives pseudo-CSI a stable legend across pairs, passes and larger image stacks.</p>
+          <div class="blog-card-meta">
+            <span class="bc-author">SAR-Knowledge SAR Team</span>
+            <span>·</span>
+            <span>July 2026</span>
+            <span>·</span>
+            <span>6 min</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Post 1b -->
+      <a class="blog-card" href="blog/pseudo-csi-giza-20-images.html">
+        <div class="blog-card-img">
+          <img src="uploads/blog/pseudo-csi-giza/pseudo_csi_20images_pseudoCSI.png" alt="" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-tags"><span class="post-tag post-tag-deepdives">Deep Dive</span><span class="post-tag post-tag-applications">Applications</span></div>
+          <div class="blog-card-title">Pseudo-CSI at N=20: twenty looks over the Pyramids of Giza</div>
+          <p class="blog-card-teaser">A worked example of the generalized pseudo-CSI product at scale, built from 20 ICEYE spotlight sub-looks spanning a wide squint sweep over Giza.</p>
+          <div class="blog-card-meta">
+            <span class="bc-author">SAR-Knowledge SAR Team</span>
+            <span>·</span>
+            <span>July 2026</span>
+            <span>·</span>
+            <span>7 min</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Post 2 -->
+      <a class="blog-card" href="blog/foresight-pseudo-csi-al-reem.html">
+        <div class="blog-card-img">
+          <img src="uploads/blog/pseudo-csi/al-reem-pseudo-csi-overview-crop.jpg" alt="" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-tags"><span class="post-tag post-tag-foresight">FORESIGHT</span><span class="post-tag post-tag-deepdives">Deep Dive</span></div>
+          <div class="blog-card-title">Pseudo-CSI — Turning two FORESIGHT looks into one readable SAR image</div>
+          <p class="blog-card-teaser">How pseudo-colour SAR makes two close FORESIGHT observations easier to interpret over Al Reem Island.</p>
+          <div class="blog-card-meta">
+            <span class="bc-author">SAR-Knowledge SAR Team</span>
+            <span>·</span>
+            <span>July 2026</span>
+            <span>·</span>
+            <span>5 min</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Post 3 -->
+      <a class="blog-card" href="blog/stereo-dsm-from-sar.html">
+        <div class="blog-card-img blog-dsm-card-placeholder">
+          <div><span>DSM</span><small>SAR stereo surface model</small></div>
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-tags"><span class="post-tag post-tag-deepdives">Deep Dive</span><span class="post-tag post-tag-applications">Applications</span></div>
+          <div class="blog-card-title">Building digital surface models from SAR stereo</div>
+          <p class="blog-card-teaser">How multiple SAR views, a reference DEM and robust quality control can produce DSM layers for terrain and infrastructure analysis.</p>
+          <div class="blog-card-meta">
+            <span class="bc-author">SAR-Knowledge SAR Team</span>
+            <span>·</span>
+            <span>July 2026</span>
+            <span>·</span>
+            <span>5 min</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Post 4 -->
+      <a class="blog-card" href="blog/sar-knowledge-venezuela-earthquake-response.html">
+        <div class="blog-card-img">
+          <img src="uploads/blog/venezuela-earthquake/venezuela-earthquake-card.jpg" alt="" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-tags"><span class="post-tag post-tag-foresight">FORESIGHT</span><span class="post-tag post-tag-applications">Applications</span></div>
+          <div class="blog-card-title">Supporting earthquake response in Venezuela with SAR</div>
+          <p class="blog-card-teaser">How SAR-Knowledge used FORESIGHT imagery, optical comparison and Sentinel-1 interferometry to support post-earthquake situational awareness.</p>
+          <div class="blog-card-meta">
+            <span class="bc-author">SAR-Knowledge SAR Team</span>
+            <span>·</span>
+            <span>July 2026</span>
+            <span>·</span>
+            <span>4 min</span>
+          </div>
+        </div>
+      </a>
+
+      <!-- Post 5 -->
+      <a class="blog-card" href="blog/why-own-your-constellation.html">
+        <div class="blog-card-img">
+          <img src="uploads/foresight/YAS_GRD-1.jpg" alt="" loading="lazy">
+        </div>
+        <div class="blog-card-body">
+          <div class="blog-card-tags"><span class="post-tag post-tag-foresight">FORESIGHT</span></div>
+          <div class="blog-card-title">Why owning your SAR constellation changes everything</div>
+          <p class="blog-card-teaser">What direct tasking authority, data sovereignty and constellation ownership actually mean for operational SAR intelligence.</p>
+          <div class="blog-card-meta">
+            <span class="bc-author">SAR-Knowledge SAR Team</span>
+            <span>·</span>
+            <span>June 2026</span>
+            <span>·</span>
+            <span>6 min</span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div>
+        <a class="brand" href="index.html"><img class="brand-logo" src="uploads/sar-knowledge-logo.svg" alt="SAR-Knowledge"><small>SAR</small></a>
+        <p class="footer-tag">Part of the <a href="index.html" target="_blank" rel="noopener">SAR-Knowledge intelligence platform</a> — radar data access and purpose-built analytics, anywhere on Earth.</p>
+      </div>
+      <div style="display:flex;gap:40px;flex-wrap:wrap;">
+        <div>
+          <div class="footer-col-label">Solutions</div>
+          <nav class="footer-nav" style="flex-direction:column;gap:6px;">
+            <a href="use-cases.html">Use Cases</a>
+            <a href="gallery.html">SAR Gallery</a>
+            <a href="case-studies.html">Case Studies</a>
+      <a href="analytics/index.html">gIQ Platform</a>
+            <a href="providers/foresight.html">FORESIGHT</a>
+          </nav>
+        </div>
+        <div>
+          <div class="footer-col-label">Learn</div>
+          <nav class="footer-nav" style="flex-direction:column;gap:6px;">
+            <a href="what-is-sar.html">What is SAR?</a>
+            <a href="sar-data-products.html">Data Products</a>
+            <a href="sar-providers.html">Providers</a>
+            <a href="index.html" target="_blank" rel="noopener">SAR-Knowledge ↗</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>© 2026 SAR-Knowledge · SAR Solutions</span>
+      <span>Synthetic Aperture Radar · all-weather · day &amp; night</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('#nav-learn')) {
+      var dd = document.getElementById('nav-learn');
+      if (dd) dd.classList.remove('open');
+    }
+  });
+</script>
+</body>
+</html>

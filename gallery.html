@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAR Image Gallery — What Radar Sees | SAR-Knowledge</title>
+<meta name="description" content="A visual catalogue of high-resolution SAR satellite imagery — ports, cities, coastlines, infrastructure and surveillance targets. Placeholder images will be replaced with FORESIGHT data.">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="uploads/sar-knowledge-logo.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="bg-grid"></div>
+
+<!-- ===== NAV ===== -->
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="index.html"><img class="brand-logo" src="uploads/sar-knowledge-logo.svg" alt="SAR-Knowledge"><small>SAR</small></a>
+    <button class="nav-toggle" aria-label="Menu" onclick="this.nextElementSibling.classList.toggle('open')">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h14M3 10h14M3 14h14"/></svg>
+    </button>
+    <nav class="nav-links">
+      <a href="use-cases.html">Solutions</a>
+      <a href="gallery.html" class="active">Gallery</a>
+      <a href="providers/foresight.html">FORESIGHT</a>
+      <a href="case-studies.html">Case Studies</a>
+      <a href="analytics/index.html">gIQ Platform</a>
+      <a href="blog.html">Blog</a>
+      <div class="nav-dropdown" id="nav-learn">
+        <button onclick="document.getElementById('nav-learn').classList.toggle('open')">Learn <span class="chevron">▾</span></button>
+        <div class="dropdown-menu">
+          <div class="drop-label">Education</div>
+          <a href="what-is-sar.html">What is SAR?</a>
+          <a href="sar-data-products.html">Data Products</a>
+          <a href="sar-providers.html">Providers</a>
+        </div>
+      </div>
+      <a class="ext" href="index.html" target="_blank" rel="noopener">SAR-Knowledge ↗</a>
+    </nav>
+  </div>
+</header>
+
+<!-- ===== HERO ===== -->
+<section class="page-hero">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">Home</a><span class="sep">/</span><span class="cur">SAR Gallery</span></div>
+    <span class="eyebrow" style="margin-top:22px;"><span class="dot"></span>What radar sees</span>
+    <h1>The SAR Image Gallery</h1>
+    <p class="lead">SAR satellites image the world through cloud, darkness and rain. This gallery showcases imagery from SAR-Knowledge's own FORESIGHT X-band constellation alongside public domain reference imagery — cities, ports, coastlines, and critical infrastructure, resolved at up to 25 cm.</p>
+  </div>
+</section>
+
+<!-- ===== GALLERY ===== -->
+<section class="section" style="padding-top:8px;">
+  <div class="wrap">
+
+    <!-- Filter buttons -->
+    <div class="gallery-filters">
+      <button class="filter-btn active" data-cat="all">All</button>
+      <button class="filter-btn" data-cat="maritime">Maritime &amp; Ports</button>
+      <button class="filter-btn" data-cat="urban">Urban &amp; Landmarks</button>
+      <button class="filter-btn" data-cat="surv">Surveillance</button>
+      <button class="filter-btn" data-cat="infra">Infrastructure</button>
+      <button class="filter-btn" data-cat="env">Environment</button>
+    </div>
+
+    <!-- Image grid -->
+    <div class="gallery-grid" id="gallery-grid">
+
+      <!-- 1 — Yas Island, Abu Dhabi (FORESIGHT) -->
+      <div class="gallery-card" data-cat="urban">
+        <div class="gallery-img">
+          <span class="gallery-cat-tag cat-urban">Urban</span>
+          <div class="gallery-scan-tr"></div>
+          <div class="gallery-scan-bl"></div>
+          <img
+            src="uploads/foresight/YAS_GRD-1.jpg"
+            alt="FORESIGHT SAR image of Yas Island, Abu Dhabi — X-band GRD"
+            loading="lazy"
+          >
+        </div>
+        <div class="gallery-info">
+          <h4>Yas Island · Abu Dhabi, UAE</h4>
+          <p class="gi-reveal">Captured on May 21, 2025 in SLEDP mode at 25 cm resolution. The GRD product resolves Yas Island's motorsport circuit, marina and resort infrastructure in X-band radar backscatter.</p>
+          <div class="gi-foot">
+            <span class="gi-sensor">May 21 2025 · SLEDP · 25 cm · GRD</span>
+            <span class="gi-credit">© SAR-Knowledge FORESIGHT</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 — Abu Dhabi Downtown (FORESIGHT) -->
+      <div class="gallery-card" data-cat="urban">
+        <div class="gallery-img">
+          <span class="gallery-cat-tag cat-urban">Urban</span>
+          <div class="gallery-scan-tr"></div>
+          <div class="gallery-scan-bl"></div>
+          <img
+            src="uploads/foresight/AD_Downtown_Ortho-1.jpg"
+            alt="FORESIGHT orthorectified SAR image of Abu Dhabi Downtown"
+            loading="lazy"
+          >
+        </div>
+        <div class="gallery-info">
+          <h4>Abu Dhabi Downtown · UAE</h4>
+          <p class="gi-reveal">Captured on May 29, 2025 in SLF mode at 50 cm resolution. The GRD product shows Abu Dhabi's city centre, road network and dense urban structure aligned to ground coordinates.</p>
+          <div class="gi-foot">
+            <span class="gi-sensor">May 29 2025 · SLF · 50 cm · GRD</span>
+            <span class="gi-credit">© SAR-Knowledge FORESIGHT</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 — Abu Dhabi CSI (FORESIGHT) -->
+      <div class="gallery-card" data-cat="surv">
+        <div class="gallery-img">
+          <span class="gallery-cat-tag cat-surv">Surveillance</span>
+          <div class="gallery-scan-tr"></div>
+          <div class="gallery-scan-bl"></div>
+          <img
+            src="uploads/foresight/AUH2_CSIa-1.jpg"
+            alt="FORESIGHT Coloured Sub-Aperture Image (CSI) of Abu Dhabi"
+            loading="lazy"
+          >
+        </div>
+        <div class="gallery-info">
+          <h4>Abu Dhabi International Airport · UAE</h4>
+          <p class="gi-reveal">Captured on May 22, 2025 in SLEDP mode at 25 cm resolution. The CSI product uses colour to encode sub-aperture differences around Abu Dhabi International Airport.</p>
+          <div class="gi-foot">
+            <span class="gi-sensor">May 22 2025 · SLEDP · 25 cm · CSI</span>
+            <span class="gi-credit">© SAR-Knowledge FORESIGHT</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 4 — Grand Mosque, Saudi Arabia (FORESIGHT) -->
+      <div class="gallery-card" data-cat="urban">
+        <div class="gallery-img">
+          <span class="gallery-cat-tag cat-urban">Urban</span>
+          <div class="gallery-scan-tr"></div>
+          <div class="gallery-scan-bl"></div>
+          <img
+            src="uploads/foresight/Grand_Mosque_GRD_3000-1.jpg"
+            alt="FORESIGHT SAR image of the Sheikh Zayed Grand Mosque, Abu Dhabi, UAE"
+            loading="lazy"
+          >
+        </div>
+        <div class="gallery-info">
+          <h4>Sheikh Zayed Grand Mosque · Abu Dhabi, UAE</h4>
+          <p class="gi-reveal">Captured on May 20, 2025 in SLEDP mode at 25 cm resolution. The GRD product resolves the mosque's domes, courtyard geometry, gardens and surrounding urban fabric.</p>
+          <div class="gi-foot">
+            <span class="gi-sensor">May 20 2025 · SLEDP · 25 cm · GRD</span>
+            <span class="gi-credit">© SAR-Knowledge FORESIGHT</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 5 — Makkah, Saudi Arabia (FORESIGHT) -->
+      <div class="gallery-card" data-cat="urban">
+        <div class="gallery-img">
+          <span class="gallery-cat-tag cat-urban">Urban</span>
+          <div class="gallery-scan-tr"></div>
+          <div class="gallery-scan-bl"></div>
+          <img
+            src="uploads/foresight/Makkah_VID_67-1.jpg"
+            alt="FORESIGHT CSI SAR image of Makkah, Saudi Arabia"
+            loading="lazy"
+          >
+        </div>
+        <div class="gallery-info">
+          <h4>Makkah · Saudi Arabia</h4>
+          <p class="gi-reveal">Captured on May 26, 2025 in SLEDP mode at 25 cm resolution. The CSI product highlights Makkah's dense urban build-up and terrain-driven structure through colour-enhanced SAR interpretation.</p>
+          <div class="gi-foot">
+            <span class="gi-sensor">May 26 2025 · SLEDP · 25 cm · CSI</span>
+            <span class="gi-credit">© SAR-Knowledge FORESIGHT</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 6 — Singapore Port (FORESIGHT) -->
+      <div class="gallery-card" data-cat="maritime">
+        <div class="gallery-img">
+          <span class="gallery-cat-tag cat-maritime">Maritime</span>
+          <div class="gallery-scan-tr"></div>
+          <div class="gallery-scan-bl"></div>
+          <img
+            src="uploads/foresight/singapore-port-sm-2025-05-26-3m.jpg"
+            alt="FORESIGHT SAR image of Singapore port in SM mode at 3 m resolution"
+            loading="lazy"
+          >
+        </div>
+        <div class="gallery-info">
+          <h4>Singapore Port · Singapore</h4>
+          <p class="gi-reveal">Captured on May 26, 2025 in SM mode at 3 m resolution. The image shows dense port activity, vessel patterns and coastal infrastructure in one of the world's busiest maritime hubs.</p>
+          <div class="gi-foot">
+            <span class="gi-sensor">May 26 2025 · SM · 3 m</span>
+            <span class="gi-credit">© SAR-Knowledge FORESIGHT</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 7 — Budapest (FORESIGHT) -->
+      <div class="gallery-card" data-cat="env">
+        <div class="gallery-img">
+          <span class="gallery-cat-tag cat-env">Environment</span>
+          <div class="gallery-scan-tr"></div>
+          <div class="gallery-scan-bl"></div>
+          <img
+            src="uploads/foresight/budapest-sc-2025-05-23-15m.jpg"
+            alt="FORESIGHT SAR image of Budapest in SC mode at 15 m resolution"
+            loading="lazy"
+          >
+        </div>
+        <div class="gallery-info">
+          <h4>Budapest · Hungary</h4>
+          <p class="gi-reveal">Captured on May 23, 2025 in SC mode at 15 m resolution. The wide-area scene captures the Danube corridor, urban fabric and surrounding land cover for environmental and regional monitoring.</p>
+          <div class="gi-foot">
+            <span class="gi-sensor">May 23 2025 · SC · 15 m</span>
+            <span class="gi-credit">© SAR-Knowledge FORESIGHT</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- 8 — Hachinohe Port, Japan (FORESIGHT) -->
+      <div class="gallery-card" data-cat="infra">
+        <div class="gallery-img">
+          <span class="gallery-cat-tag cat-infra">Infrastructure</span>
+          <div class="gallery-scan-tr"></div>
+          <div class="gallery-scan-bl"></div>
+          <img
+            src="uploads/foresight/hachinohe-port-japan-sledf-2025-05-23-50cm.jpg"
+            alt="FORESIGHT SAR image of Hachinohe Port, Japan in SLEDF mode at 50 cm resolution"
+            loading="lazy"
+          >
+        </div>
+        <div class="gallery-info">
+          <h4>Hachinohe Port · Japan</h4>
+          <p class="gi-reveal">Captured on May 23, 2025 in SLEDF mode at 50 cm resolution. Port terminals, breakwaters, bridges and industrial waterfront infrastructure are resolved in high-contrast X-band radar backscatter.</p>
+          <div class="gi-foot">
+            <span class="gi-sensor">May 23 2025 · SLEDF · 50 cm</span>
+            <span class="gi-credit">© SAR-Knowledge FORESIGHT</span>
+          </div>
+        </div>
+      </div>
+
+    </div><!-- /gallery-grid -->
+
+    <!-- Credit note -->
+    <div class="callout subtle" style="margin-top:48px;">
+      <div style="display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;">
+        <div style="max-width:62ch;">
+          <div class="kicker">Image credits</div>
+          <h3>FORESIGHT acquisitions across multiple imaging modes.</h3>
+          <p>All images in this gallery are captured by SAR-Knowledge's own <strong style="color:var(--accent);">FORESIGHT</strong> X-band constellation, spanning urban, maritime, infrastructure and environmental examples.</p>
+        </div>
+        <a class="btn btn-primary" href="providers/foresight.html">About FORESIGHT <span class="arrow">→</span></a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <div class="wrap">
+    <div class="footer-inner">
+      <div>
+        <a class="brand" href="index.html"><img class="brand-logo" src="uploads/sar-knowledge-logo.svg" alt="SAR-Knowledge"><small>SAR</small></a>
+        <p class="footer-tag">Part of the <a href="index.html" target="_blank" rel="noopener">SAR-Knowledge intelligence platform</a> — radar data access and purpose-built analytics, anywhere on Earth.</p>
+      </div>
+      <div style="display:flex;gap:40px;flex-wrap:wrap;">
+        <div>
+          <div class="footer-col-label">Solutions</div>
+          <nav class="footer-nav" style="flex-direction:column;gap:6px;">
+            <a href="use-cases.html">Use Cases</a>
+            <a href="use-cases/flood-monitoring.html">Flood Monitoring</a>
+            <a href="use-cases/sand-accumulation.html">Infrastructure</a>
+            <a href="case-studies.html">Case Studies</a>
+      <a href="analytics/index.html">gIQ Platform</a>
+            <a href="providers/foresight.html">FORESIGHT</a>
+          </nav>
+        </div>
+        <div>
+          <div class="footer-col-label">Learn</div>
+          <nav class="footer-nav" style="flex-direction:column;gap:6px;">
+            <a href="what-is-sar.html">What is SAR?</a>
+            <a href="sar-data-products.html">Data Products</a>
+            <a href="sar-providers.html">Providers</a>
+            <a href="index.html" target="_blank" rel="noopener">SAR-Knowledge ↗</a>
+          </nav>
+        </div>
+      </div>
+    </div>
+    <div class="footer-base">
+      <span>© 2026 SAR-Knowledge · SAR Solutions</span>
+      <span>Synthetic Aperture Radar · all-weather · day &amp; night</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+  /* Category filter */
+  const btns = document.querySelectorAll('.filter-btn');
+  const cards = document.querySelectorAll('.gallery-card');
+  btns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      btns.forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const cat = btn.dataset.cat;
+      cards.forEach(card => {
+        if (cat === 'all' || card.dataset.cat === cat) {
+          card.classList.remove('hidden');
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+    });
+  });
+
+  /* Learn dropdown close on outside click */
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('#nav-learn')) {
+      var dd = document.getElementById('nav-learn');
+      if (dd) dd.classList.remove('open');
+    }
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,606 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SAR Imaging Modes & Data Products — SAR-Knowledge</title>
+<meta name="description" content="SAR imaging modes (Spotlight, Stripmap, ScanSAR) and data products (SLC, GRD, GEO/GEC, SICD/SIDD) explained — what each delivers, and what you can get from each provider.">
+<link rel="stylesheet" href="style.css">
+<style>
+  .page-layout { display: grid; grid-template-columns: 200px minmax(0,760px); gap: 56px; align-items: start; }
+  .page-toc { position: sticky; top: 90px; display: flex; flex-direction: column; gap: 1px; align-self: start; max-height: calc(100vh - 120px); overflow-y: auto; }
+  .page-toc-label {
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px;
+  }
+  .page-toc a {
+    font-family: var(--font-mono); font-size: 12.5px; color: var(--text-muted); text-decoration: none;
+    padding: 6px 0 6px 12px; border-left: 2px solid var(--border); line-height: 1.4;
+    transition: color .15s, border-color .15s;
+  }
+  .page-toc a:hover { color: var(--text); border-color: var(--border-hi); }
+  .page-toc a.active { color: var(--accent); border-color: var(--accent); }
+  @media (max-width: 980px) {
+    .page-layout { grid-template-columns: 1fr; }
+    .page-toc { display: none; }
+  }
+</style>
+<link rel="icon" href="uploads/sar-knowledge-logo.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="bg-grid"></div>
+<header class="nav"><div class="nav-inner">
+<a class="brand" href="index.html"><img class="brand-logo" src="uploads/sar-knowledge-logo.svg" alt="SAR-Knowledge"><small>SAR</small></a>
+<button class="nav-toggle" aria-label="Menu" onclick="this.nextElementSibling.classList.toggle('open')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+<nav class="nav-links">
+      <a href="use-cases.html">Solutions</a>
+      <a href="gallery.html">Gallery</a>
+      <a href="providers/foresight.html">FORESIGHT</a>
+      <a href="case-studies.html">Case Studies</a>
+      <a href="analytics/index.html">gIQ Platform</a>
+      <a href="blog.html">Blog</a>
+      <div class="nav-dropdown" id="nav-learn">
+        <button onclick="document.getElementById('nav-learn').classList.toggle('open')">Learn <span class="chevron">▾</span></button>
+        <div class="dropdown-menu">
+          <div class="drop-label">Education</div>
+          <a href="what-is-sar.html">What is SAR?</a>
+          <a href="sar-data-products.html" class="active">Data Products</a>
+          <a href="sar-providers.html">Providers</a>
+        </div>
+      </div>
+      <a class="ext" href="index.html" target="_blank" rel="noopener">SAR-Knowledge ↗</a>
+    </nav>
+</div></header>
+<section class="page-hero">
+  <div class="wrap">
+    <div class="crumb"><a href="index.html">Home</a><span class="sep">/</span><span class="cur">Data Products</span></div>
+    <span class="eyebrow" style="margin-top:22px;"><span class="dot"></span>Reference</span>
+    <h1>SAR Imaging Modes &amp; Data Products</h1>
+    <p class="lead">A SAR satellite can image the ground in fundamentally different ways — each trading resolution against coverage. That acquisition is then delivered in one of several product formats. Understanding both dimensions is the key to ordering the right data for the job.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:14px;">
+  <div class="wrap">
+    <div class="page-layout">
+      <nav class="page-toc" aria-label="Table of contents">
+        <div class="page-toc-label">On this page</div>
+        <a href="#mode-spotlight">01 Spotlight modes</a>
+        <a href="#mode-stripmap">02 Stripmap</a>
+        <a href="#mode-scansar">03 ScanSAR / TOPS</a>
+        <a href="#modes-by-provider">04 Modes by provider</a>
+        <a href="#format-slc">05 SLC</a>
+        <a href="#format-grd">06 GRD</a>
+        <a href="#format-geo">07 GEO / GEC</a>
+        <a href="#format-sicd-sidd">08 SICD / SIDD</a>
+        <a href="#formats-by-provider">09 Formats by provider</a>
+        <a href="#quick-comparison">10 Quick comparison</a>
+      </nav>
+      <div class="prose">
+
+    <!-- ===== PART 1: IMAGING MODES ===== -->
+    <p class="lede">Part one: <strong>how the sensor collects data.</strong> The imaging mode determines resolution, swath width and scene size — choose it before you choose anything else.</p>
+
+    <section>
+      <h2 id="mode-spotlight"><span class="num">01</span>Spotlight modes — maximum detail</h2>
+      <p>In Spotlight mode the antenna steers to dwell on a single target area, building a longer synthetic aperture and achieving the <strong>finest resolution</strong> the sensor can deliver — typically sub-metre. The trade-off is a small scene footprint.</p>
+      <p>Within the Spotlight family, providers offer several variants:</p>
+      <ul>
+        <li><strong>Spot Fine / Spot:</strong> The standard high-resolution spotlight, typically 25–50 cm. The go-to mode for detailed site monitoring, infrastructure inspection and target characterisation.</li>
+        <li><strong>Spot Dwell / Spot Extended Dwell:</strong> The antenna steers for a longer integration time, pushing resolution even finer or boosting signal-to-noise. Used when maximum detail matters more than area.</li>
+        <li><strong>Spot Super:</strong> An ultra-fine variant offered by some constellations, reaching resolutions below 25 cm at the cost of the smallest scene extent.</li>
+      </ul>
+      <figure style="margin:28px 0 8px;">
+        <div id="sar-spot-animation" style="width:100%;max-width:600px;display:block;margin:0 auto;">
+        <svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;" role="img" aria-label="Spotlight imaging mode animation">
+          <title>Spotlight mode animation</title>
+          <desc>The satellite flies along its orbit while its beam continuously steers back to illuminate the same fixed target box, building a longer synthetic aperture until a look is acquired.</desc>
+          <polygon points="70,248 210,168 510,198 370,278" fill="rgba(14,20,38,0.4)" stroke="#2a3652" stroke-width="1"/>
+          <polygon id="spotFootprint" points="236,232 275,209 344,216 305,239" fill="rgba(45,212,255,0.18)" stroke="#2396f0" stroke-width="1.2"/>
+          <text x="232" y="258" fill="#2396f0" font-family="Verdana, Geneva, sans-serif" font-size="9" font-weight="500">5KM</text>
+          <text x="330" y="203" fill="#2396f0" font-family="Verdana, Geneva, sans-serif" font-size="9" font-weight="500">5KM</text>
+          <path id="spotFlightGuide" d="M470,30 L125,138" fill="none" stroke="#607080" stroke-width="1.2"/>
+          <polygon points="127,132 112,142 130,142" fill="#607080"/>
+          <text x="380" y="60" fill="#85969F" font-family="Verdana, Geneva, sans-serif" font-size="9" transform="rotate(-12,380,60)">~10s arc</text>
+          <path id="spotAperturePath" d="M470,30 L125,138" fill="none" stroke="#2396f0" stroke-width="2" stroke-linecap="round" opacity="0.85"/>
+          <line id="spotBeam1" x1="470" y1="30" x2="236" y2="232" stroke="#f4a23b" stroke-width="1" stroke-dasharray="5,3"/>
+          <line id="spotBeam2" x1="470" y1="30" x2="344" y2="216" stroke="#f4a23b" stroke-width="1" stroke-dasharray="5,3"/>
+          <g id="spotSat" transform="translate(470,30)">
+            <polygon points="0,-7 6,-3.5 6,3.5 0,7 -6,3.5 -6,-3.5" fill="#131b30" stroke="#b4bfd4" stroke-width="1.2"/>
+            <rect x="-20" y="-4" width="13" height="8" rx="1" fill="none" stroke="#b4bfd4" stroke-width="0.8"/>
+            <rect x="7" y="-4" width="13" height="8" rx="1" fill="none" stroke="#b4bfd4" stroke-width="0.8"/>
+          </g>
+          <text id="spotStatus" x="300" y="20" text-anchor="middle" font-family="Verdana, Geneva, sans-serif" font-size="11" font-weight="500" fill="#85969F" letter-spacing="0.06em">TRACKING TARGET</text>
+          <text x="52" y="268" fill="#85969F" font-family="Verdana, Geneva, sans-serif" font-size="10" letter-spacing="0.1em">RANGE</text>
+          <text x="385" y="295" fill="#85969F" font-family="Verdana, Geneva, sans-serif" font-size="10" letter-spacing="0.1em">AZIMUTH</text>
+        </svg>
+        <script>
+        (function(){
+          var root=document.getElementById('sar-spot-animation');
+          var guide=root.querySelector('#spotFlightGuide');
+          var aperture=root.querySelector('#spotAperturePath');
+          var sat=root.querySelector('#spotSat');
+          var beam1=root.querySelector('#spotBeam1');
+          var beam2=root.querySelector('#spotBeam2');
+          var footprint=root.querySelector('#spotFootprint');
+          var status=root.querySelector('#spotStatus');
+          var len=guide.getTotalLength();
+          var travel=2800, pause=600, cycle=travel+pause;
+          var reduced=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          aperture.style.strokeDasharray=len;
+          function setT(t, flashing){
+            var p=guide.getPointAtLength(t*len);
+            sat.setAttribute('transform','translate('+p.x+','+p.y+')');
+            beam1.setAttribute('x1',p.x); beam1.setAttribute('y1',p.y);
+            beam2.setAttribute('x1',p.x); beam2.setAttribute('y1',p.y);
+            aperture.style.strokeDashoffset = len*(1-t);
+            if(flashing){
+              footprint.setAttribute('fill','rgba(45,212,255,0.4)');
+              footprint.setAttribute('stroke-width','2');
+              status.setAttribute('fill','#2396f0');
+              status.textContent='LOOK ACQUIRED';
+            } else {
+              footprint.setAttribute('fill','rgba(45,212,255,0.18)');
+              footprint.setAttribute('stroke-width','1.2');
+              status.setAttribute('fill','#85969F');
+              status.textContent='TRACKING TARGET';
+            }
+          }
+          if(reduced){ setT(1,true); return; }
+          var startTs=null;
+          function frame(ts){
+            if(startTs===null) startTs=ts;
+            var cyclePos=(ts-startTs)%cycle;
+            if(cyclePos<travel){ setT(cyclePos/travel, false); }
+            else { setT(1, true); }
+            requestAnimationFrame(frame);
+          }
+          requestAnimationFrame(frame);
+        })();
+        </script>
+        </div>
+        <figcaption class="mono-note" style="margin-top:10px;">Spotlight mode concept. The satellite illuminates the same target from multiple positions along its orbit, building a longer synthetic aperture for finer resolution — watch the beam continuously re-aim as it flies. Source: adapted from <a href="https://sar.iceye.com/6.0.2/productspecification/imagingmodes/" target="_blank" rel="noopener">ICEYE Product Specification v6.0</a>.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2 id="mode-stripmap"><span class="num">02</span>Stripmap — the balanced workhorse</h2>
+      <p>In Stripmap mode the antenna points in a fixed direction while the satellite flies, painting a continuous strip on the ground. Resolution is moderate — typically <strong>1–5 m</strong> — but the strip can extend for hundreds of kilometres along track, covering large areas efficiently.</p>
+      <p>Stripmap is the default choice when you need a good balance of resolution and coverage: corridor mapping, regional monitoring, maritime surveillance, and baseline backscatter analysis.</p>
+      <figure style="margin:28px 0 8px;">
+        <div id="sar-strip-animation" style="width:100%;max-width:600px;display:block;margin:0 auto;">
+        <svg viewBox="0 0 600 300" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;" role="img" aria-label="Stripmap imaging mode animation">
+          <title>Stripmap mode animation</title>
+          <desc>The antenna points at a fixed angle while the satellite flies forward, painting a continuous strip on the ground that grows behind it until the pass is complete.</desc>
+          <polygon points="70,248 210,168 510,198 370,278" fill="rgba(14,20,38,0.4)" stroke="#2a3652" stroke-width="1"/>
+          <polygon id="stripFootprint" points="429,244 463,224 463,224 429,244" fill="rgba(45,212,255,0.18)" stroke="#2396f0" stroke-width="1"/>
+          <text id="stripSceneLabel" x="290" y="258" fill="#2396f0" font-family="Verdana, Geneva, sans-serif" font-size="9" font-weight="500" text-anchor="middle" opacity="0">&gt;30KM</text>
+          <path id="stripFlightGuide" d="M430,45 L170,110" fill="none" stroke="#607080" stroke-width="1.2"/>
+          <polygon points="173,104 156,113 175,114" fill="#607080"/>
+          <g id="stripSat" transform="translate(430,45)">
+            <polygon points="0,-7 6,-3.5 6,3.5 0,7 -6,3.5 -6,-3.5" fill="#131b30" stroke="#b4bfd4" stroke-width="1.2"/>
+            <rect x="-20" y="-4" width="13" height="8" rx="1" fill="none" stroke="#b4bfd4" stroke-width="0.8"/>
+            <rect x="7" y="-4" width="13" height="8" rx="1" fill="none" stroke="#b4bfd4" stroke-width="0.8"/>
+          </g>
+          <line id="stripBeam1" x1="430" y1="45" x2="429" y2="244" stroke="#f4a23b" stroke-width="1" stroke-dasharray="5,3"/>
+          <line id="stripBeam2" x1="430" y1="45" x2="463" y2="224" stroke="#f4a23b" stroke-width="1" stroke-dasharray="5,3"/>
+          <text id="stripStatus" x="300" y="20" text-anchor="middle" font-family="Verdana, Geneva, sans-serif" font-size="11" font-weight="500" fill="#85969F" letter-spacing="0.06em">PAINTING STRIP</text>
+          <text x="52" y="268" fill="#85969F" font-family="Verdana, Geneva, sans-serif" font-size="10" letter-spacing="0.1em">RANGE</text>
+          <text x="385" y="295" fill="#85969F" font-family="Verdana, Geneva, sans-serif" font-size="10" letter-spacing="0.1em">AZIMUTH</text>
+        </svg>
+        <script>
+        (function(){
+          var root=document.getElementById('sar-strip-animation');
+          var guide=root.querySelector('#stripFlightGuide');
+          var sat=root.querySelector('#stripSat');
+          var beam1=root.querySelector('#stripBeam1');
+          var beam2=root.querySelector('#stripBeam2');
+          var footprint=root.querySelector('#stripFootprint');
+          var sceneLabel=root.querySelector('#stripSceneLabel');
+          var status=root.querySelector('#stripStatus');
+          var len=guide.getTotalLength();
+          var p1=[130,214], p2=[165,194], p3=[463,224], p4=[429,244];
+          function lerp(a,b,t){ return [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t]; }
+          var travel=3800, hold=500, fade=500, cycle=travel+hold+fade;
+          var reduced=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          function setT(t, opacity, label){
+            var sp=guide.getPointAtLength(t*len);
+            sat.setAttribute('transform','translate('+sp.x+','+sp.y+')');
+            var top=lerp(p3,p2,t), bottom=lerp(p4,p1,t);
+            beam1.setAttribute('x1',sp.x); beam1.setAttribute('y1',sp.y);
+            beam1.setAttribute('x2',bottom[0]); beam1.setAttribute('y2',bottom[1]);
+            beam2.setAttribute('x1',sp.x); beam2.setAttribute('y1',sp.y);
+            beam2.setAttribute('x2',top[0]); beam2.setAttribute('y2',top[1]);
+            footprint.setAttribute('points', bottom[0]+','+bottom[1]+' '+top[0]+','+top[1]+' '+p3[0]+','+p3[1]+' '+p4[0]+','+p4[1]);
+            footprint.setAttribute('opacity', opacity);
+            sceneLabel.setAttribute('opacity', t>=1 ? opacity : 0);
+            status.textContent=label;
+            status.setAttribute('fill', t>=1 ? '#2396f0' : '#85969F');
+          }
+          if(reduced){ setT(1,1,'STRIP COMPLETE'); return; }
+          var startTs=null;
+          function frame(ts){
+            if(startTs===null) startTs=ts;
+            var cyclePos=(ts-startTs)%cycle;
+            if(cyclePos<travel){ setT(cyclePos/travel, 1, 'PAINTING STRIP'); }
+            else if(cyclePos<travel+hold){ setT(1, 1, 'STRIP COMPLETE'); }
+            else { setT(1, 1-((cyclePos-travel-hold)/fade), 'STRIP COMPLETE'); }
+            requestAnimationFrame(frame);
+          }
+          requestAnimationFrame(frame);
+        })();
+        </script>
+        </div>
+        <figcaption class="mono-note" style="margin-top:10px;">Stripmap mode concept. The antenna points in a fixed direction while the satellite flies, painting a continuous strip along-track — watch it grow behind the satellite as the pass progresses. Source: adapted from <a href="https://sar.iceye.com/6.0.2/productspecification/imagingmodes/" target="_blank" rel="noopener">ICEYE Product Specification v6.0</a>.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2 id="mode-scansar"><span class="num">03</span>ScanSAR / TOPS — widest coverage</h2>
+      <p>ScanSAR (and its modern variant TOPS, used by Sentinel-1's IW mode) trades resolution for <strong>swath width</strong>. The antenna cycles between several sub-swaths, building a much wider strip — up to 400 km — at coarser resolution (typically <strong>5–20 m</strong>).</p>
+      <p>This is the mode for wide-area, systematic monitoring: regional flood mapping, ice charting, continental land-cover tracking, and any application where revisit and geographic breadth outweigh spatial detail.</p>
+      <figure style="margin:28px 0 8px;">
+        <div id="sar-scan-animation" style="width:100%;max-width:600px;display:block;margin:0 auto;">
+        <svg viewBox="0 0 600 310" xmlns="http://www.w3.org/2000/svg" style="width:100%;display:block;" role="img" aria-label="ScanSAR / TOPS imaging mode animation">
+          <title>ScanSAR / TOPS mode animation</title>
+          <desc>A phased-array antenna cycles through several adjacent sub-swaths in short bursts — sub-swath 1, then 2, then 3, then 4 — each illuminated for one block along-track before returning to sub-swath 1 for its next block, and so on, giving each ground point less illumination time than Stripmap in exchange for much wider coverage. This interleaved TOPS burst pattern keeps illumination even and avoids the brightness banding seen in conventional ScanSAR, assembling one wide image.</desc>
+          <polygon points="50,262 211,170 556,204 395,296" fill="rgba(14,20,38,0.4)" stroke="#2a3652" stroke-width="1"/>
+          <polygon class="scanOutline" points="193,266 211,268 341,193 323,191" fill="none" stroke="rgba(45,212,255,0.25)" stroke-width="0.8" stroke-dasharray="3,2"/>
+          <polygon class="scanOutline" points="217,268 235,270 365,195 347,194" fill="none" stroke="rgba(45,212,255,0.25)" stroke-width="0.8" stroke-dasharray="3,2"/>
+          <polygon class="scanOutline" points="241,271 259,272 389,198 371,196" fill="none" stroke="rgba(45,212,255,0.25)" stroke-width="0.8" stroke-dasharray="3,2"/>
+          <polygon class="scanOutline" points="265,273 283,275 413,200 395,198" fill="none" stroke="rgba(45,212,255,0.25)" stroke-width="0.8" stroke-dasharray="3,2"/>
+          <polygon id="scanReveal0" points="193,266 211,268 341,193 323,191" fill="rgba(45,212,255,0.5)" stroke="#2396f0" stroke-width="1"/>
+          <polygon id="scanReveal1" points="217,268 235,270 365,195 347,194" fill="rgba(59,157,255,0.5)" stroke="#3b9dff" stroke-width="1"/>
+          <polygon id="scanReveal2" points="241,271 259,272 389,198 371,196" fill="rgba(59,130,246,0.5)" stroke="#3b82f6" stroke-width="1"/>
+          <polygon id="scanReveal3" points="265,273 283,275 413,200 395,198" fill="rgba(37,99,235,0.55)" stroke="#2563eb" stroke-width="1"/>
+          <line id="scanHead0" x1="323" y1="191" x2="341" y2="193" stroke="#2396f0" stroke-width="2.5" stroke-linecap="round"/>
+          <line id="scanHead1" x1="347" y1="194" x2="365" y2="195" stroke="#3b9dff" stroke-width="2.5" stroke-linecap="round"/>
+          <line id="scanHead2" x1="371" y1="196" x2="389" y2="198" stroke="#3b82f6" stroke-width="2.5" stroke-linecap="round"/>
+          <line id="scanHead3" x1="395" y1="198" x2="413" y2="200" stroke="#2563eb" stroke-width="2.5" stroke-linecap="round"/>
+          <text x="35" y="278" fill="#85969F" font-family="Verdana, Geneva, sans-serif" font-size="9" font-weight="500">100KM</text>
+          <text x="392" y="310" fill="#85969F" font-family="Verdana, Geneva, sans-serif" font-size="9" font-weight="500">150KM</text>
+          <path id="scanFlightGuide" d="M420,42 L212,102" fill="none" stroke="#607080" stroke-width="1.2"/>
+          <polygon points="214,96 199,106 217,106" fill="#607080"/>
+          <g id="scanSat" transform="translate(420,42)">
+            <polygon points="0,-7 6,-3.5 6,3.5 0,7 -6,3.5 -6,-3.5" fill="#131b30" stroke="#b4bfd4" stroke-width="1.2"/>
+            <rect x="-20" y="-4" width="13" height="8" rx="1" fill="none" stroke="#b4bfd4" stroke-width="0.8"/>
+            <rect x="7" y="-4" width="13" height="8" rx="1" fill="none" stroke="#b4bfd4" stroke-width="0.8"/>
+          </g>
+          <line id="scanBeam1" x1="420" y1="42" x2="341" y2="193" stroke="#f4a23b" stroke-width="1" stroke-dasharray="5,3"/>
+          <line id="scanBeam2" x1="420" y1="42" x2="323" y2="191" stroke="#f4a23b" stroke-width="1" stroke-dasharray="5,3"/>
+          <text id="scanStatus" x="300" y="20" text-anchor="middle" font-family="Verdana, Geneva, sans-serif" font-size="11" font-weight="500" fill="#85969F" letter-spacing="0.06em">SUB-SWATH 1 · BURST 1/4</text>
+        </svg>
+        <script>
+        (function(){
+          var root=document.getElementById('sar-scan-animation');
+          var guide=root.querySelector('#scanFlightGuide');
+          var sat=root.querySelector('#scanSat');
+          var beam1=root.querySelector('#scanBeam1');
+          var beam2=root.querySelector('#scanBeam2');
+          var heads=[0,1,2,3].map(function(i){ return root.querySelector('#scanHead'+i); });
+          var status=root.querySelector('#scanStatus');
+          var reveals=[0,1,2,3].map(function(i){ return root.querySelector('#scanReveal'+i); });
+          var SVGNS='http://www.w3.org/2000/svg';
+          function lerp(a,b,t){ return [a[0]+(b[0]-a[0])*t, a[1]+(b[1]-a[1])*t]; }
+          var len=guide.getTotalLength();
+          var g0=guide.getPointAtLength(0), g1=guide.getPointAtLength(len);
+          var gLen=Math.hypot(g1.x-g0.x, g1.y-g0.y);
+          var Ax=(g1.x-g0.x)/gLen, Ay=(g1.y-g0.y)/gLen; // azimuth (flight) unit vector
+          var n=reveals.length, blocksPerBeam=4, totalSteps=n*blocksPerBeam;
+          // TOPS staircase scan: each sub-swath is split into discrete blocks along its
+          // length. The beam lights one block of sub-swath 1, then the adjacent block of
+          // sub-swath 2, then 3, then 4 — and once the first block of every sub-swath is
+          // lit it returns to sub-swath 1 for its second block, and so on (scan order =
+          // blockRow*n + subSwath). Because the four sub-swaths never differ by more than
+          // one block, their lit leading edges form the diagonal staircase of the figure.
+          // Read each sub-swath's rails and colour from the base polygons, then hide those
+          // polygons — the discrete blocks are drawn on top of them.
+          var bars=reveals.map(function(el){
+            var pts=el.getAttribute('points').trim().split(/\s+/).map(function(pair){ return pair.split(',').map(Number); });
+            el.setAttribute('opacity','0');
+            return { P00:pts[0], P01:pts[1], P11:pts[2], P10:pts[3], fill:el.getAttribute('fill'), stroke:el.getAttribute('stroke') };
+          });
+          heads.forEach(function(h){ h.setAttribute('opacity','0'); });
+          // Block 0 sits at the far end so each swath fills toward the satellite.
+          var blocks=bars.map(function(b){
+            var row=[];
+            for(var j=0;j<blocksPerBeam;j++){
+              var t0=j/blocksPerBeam, t1=(j+1)/blocksPerBeam;
+              var aFar=lerp(b.P11,b.P01,t0), aNear=lerp(b.P11,b.P01,t1);
+              var bFar=lerp(b.P10,b.P00,t0), bNear=lerp(b.P10,b.P00,t1);
+              var poly=document.createElementNS(SVGNS,'polygon');
+              poly.setAttribute('points', bFar[0]+','+bFar[1]+' '+aFar[0]+','+aFar[1]+' '+aNear[0]+','+aNear[1]+' '+bNear[0]+','+bNear[1]);
+              poly.setAttribute('fill', b.fill);
+              poly.setAttribute('stroke', b.stroke);
+              poly.setAttribute('stroke-width','1');
+              poly.setAttribute('stroke-linejoin','round');
+              poly.setAttribute('opacity','0');
+              beam1.parentNode.insertBefore(poly, beam1);
+              row.push({ el:poly, edgeTop:aNear, edgeBottom:bNear });
+            }
+            return row;
+          });
+          var stepDuration=450;
+          var buildEnd=totalSteps*stepDuration;
+          var hold=900, fadeOut=500;
+          var holdEnd=buildEnd+hold, cycle=holdEnd+fadeOut;
+          var wobbleAmp=5, wobblePeriod=150;
+          var reduced=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          function render(elapsed){
+            var inBuild = elapsed<buildEnd;
+            var stepIndex = Math.min(totalSteps-1, Math.floor(elapsed/stepDuration));
+            var stepProgress = inBuild ? (elapsed-stepIndex*stepDuration)/stepDuration : 1;
+            var activeBeam = stepIndex % n;
+            var activeBlock = Math.floor(stepIndex/n);
+            var satT = inBuild ? (stepIndex+stepProgress)/totalSteps : 1;
+            var p = guide.getPointAtLength(satT*len);
+            sat.setAttribute('transform','translate('+p.x+','+p.y+')');
+            var fadeT = elapsed>holdEnd ? Math.min(1,(elapsed-holdEnd)/fadeOut) : 0;
+            var aim=null;
+            for(var i=0;i<n;i++){
+              for(var j=0;j<blocksPerBeam;j++){
+                var order=j*n+i;               // TOPS staircase scan order
+                var blk=blocks[i][j];
+                var op;
+                if(!inBuild || order<stepIndex){ op=0.55; }
+                else if(order===stepIndex){ op=0.18+0.37*stepProgress; aim=blk; }
+                else { op=0; }
+                blk.el.setAttribute('opacity', (op*(1-fadeT)).toFixed(3));
+              }
+            }
+            var tTop, tBot;
+            if(aim){ tTop=aim.edgeTop; tBot=aim.edgeBottom; }
+            else { var last=blocks[n-1][blocksPerBeam-1]; tTop=last.edgeTop; tBot=last.edgeBottom; }
+            var wob = inBuild ? wobbleAmp*Math.sin((elapsed/wobblePeriod)*2*Math.PI) : 0;
+            var beamOpacity = inBuild ? 1 : Math.max(0,1-(elapsed-buildEnd)/300);
+            beam1.setAttribute('x1',p.x); beam1.setAttribute('y1',p.y);
+            beam1.setAttribute('x2',tTop[0]+Ax*wob); beam1.setAttribute('y2',tTop[1]+Ay*wob);
+            beam1.setAttribute('opacity',beamOpacity);
+            beam2.setAttribute('x1',p.x); beam2.setAttribute('y1',p.y);
+            beam2.setAttribute('x2',tBot[0]+Ax*wob); beam2.setAttribute('y2',tBot[1]+Ay*wob);
+            beam2.setAttribute('opacity',beamOpacity);
+            if(inBuild){
+              status.setAttribute('fill','#85969F');
+              status.textContent='SUB-SWATH '+(activeBeam+1)+' · BLOCK '+(activeBlock+1)+'/'+blocksPerBeam;
+            } else {
+              status.setAttribute('fill','#2396f0');
+              status.textContent='SUB-SWATHS ASSEMBLED';
+            }
+          }
+          if(reduced){ render(holdEnd-1); return; }
+          render(0);
+          var startTs=null;
+          function frame(ts){
+            if(startTs===null) startTs=ts;
+            var elapsed=(ts-startTs)%cycle;
+            render(elapsed);
+            requestAnimationFrame(frame);
+          }
+          requestAnimationFrame(frame);
+        })();
+        </script>
+        </div>
+        <figcaption class="mono-note" style="margin-top:10px;">ScanSAR / TOPS mode concept. The beam cycles through adjacent sub-swaths in short bursts &mdash; sub-swath 1, then 2, then 3, then 4 &mdash; illuminating one block of each before returning to sub-swath 1 for its next block along-track, and so on. Modern TOPS implementations also steer the beam sideways in azimuth during each burst, keeping illumination even and avoiding the brightness banding of conventional ScanSAR. Source: adapted from <a href="https://sar.iceye.com/6.0.2/productspecification/imagingmodes/" target="_blank" rel="noopener">ICEYE Product Specification v6.0</a>.</figcaption>
+      </figure>
+    </section>
+
+    <section>
+      <h2 id="modes-by-provider"><span class="num">04</span>Imaging modes by provider</h2>
+      <p>Not every constellation supports every mode. This table summarises what each provider in the SAR-Knowledge pipeline offers.</p>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>Mode</th><th>FORESIGHT</th><th>ICEYE</th><th>Capella</th><th>Umbra</th><th>Sentinel-1</th><th>TerraSAR-X</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>Spotlight (Fine/Dwell)</td>
+              <td>Spot, Spot Fine, SLEA, Dwell, Dwell Fine, Dwell Precise</td>
+              <td>Spot, Spot Fine, SLEA, Dwell, Dwell Fine, Dwell Precise</td>
+              <td>Spot, Extended</td>
+              <td>Spotlight</td>
+              <td style="font-weight:400;color:var(--text-muted);">—</td>
+              <td>Spotlight, Staring Spotlight</td>
+            </tr>
+            <tr>
+              <td>Stripmap</td>
+              <td>Strip</td>
+              <td>Strip</td>
+              <td>Stripmap</td>
+              <td>Stripmap</td>
+              <td>SM (Stripmap)</td>
+              <td>Stripmap</td>
+            </tr>
+            <tr>
+              <td>ScanSAR / TOPS</td>
+              <td>Scan</td>
+              <td>Scan</td>
+              <td style="font-weight:400;color:var(--text-muted);">—</td>
+              <td style="font-weight:400;color:var(--text-muted);">—</td>
+              <td>IW (TOPS), EW</td>
+              <td>ScanSAR</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mono-note" style="margin-top:14px;">Mode names and sub-variants differ between providers. See each provider's product guide for authoritative mode specifications.</p>
+    </section>
+
+    <hr class="divider" style="margin:52px 0;">
+
+    <!-- ===== PART 2: DATA PRODUCT FORMATS ===== -->
+    <p class="lede">Part two: <strong>how the data is delivered.</strong> The same acquisition can be packaged in different product formats — each preserving different information and targeting different workflows.</p>
+
+    <section>
+      <h2 id="format-slc"><span class="num">05</span>SLC — Single Look Complex</h2>
+      <p>SLC is the full-fidelity product. It preserves both <strong>amplitude and phase</strong> as complex numbers, at full resolution, in the sensor's native slant-range / radar geometry. Nothing has been thrown away, which makes SLC the required input for any technique that exploits phase.</p>
+      <p>Use SLC when you need interferometry (InSAR), coherence, coherent change detection, deformation measurement, or DEM generation. The cost is that SLC is larger, noisier-looking (speckle is not yet reduced), and sits in radar geometry rather than map coordinates — so it needs more processing before it is human-readable.</p>
+    </section>
+
+    <section>
+      <h2 id="format-grd"><span class="num">06</span>GRD — Ground Range Detected</h2>
+      <p>GRD is the workhorse, ready-to-use product. The complex signal is "detected" — reduced to <strong>amplitude (intensity) only</strong>, with the phase discarded — then multi-looked to reduce speckle and projected onto a regular ground-range grid.</p>
+      <p>Use GRD when you care about <em>how bright</em> the surface is: visual interpretation, backscatter analysis, amplitude change detection, and flood mapping. Because phase is gone, GRD <strong>cannot</strong> be used for interferometry or coherence.</p>
+    </section>
+
+    <section>
+      <h2 id="format-geo"><span class="num">07</span>GEO / GEC — Geocoded products</h2>
+      <p><strong>GEC</strong> (Geocoded Ellipsoid Corrected) projects the image onto a standard Earth ellipsoid, placing pixels in map coordinates without accounting for terrain relief. <strong>GEO</strong> (Geocoded Terrain Corrected) goes further — it uses a DEM to correct for terrain-induced geometric distortions (foreshortening, layover), producing a map-accurate product that overlays cleanly with GIS layers.</p>
+      <p>Use GEO/GEC when you need GIS-ready imagery for overlay, mapping, or handoff to non-SAR analysts. GEC is faster to produce; GEO is more accurate in hilly or mountainous terrain.</p>
+    </section>
+
+    <section>
+      <h2 id="format-sicd-sidd"><span class="num">08</span>SICD / SIDD — NGA standard formats</h2>
+      <p><strong>SICD</strong> (Sensor Independent Complex Data) is a US NGA standard for delivering complex SAR data (amplitude + phase) in a sensor-agnostic format. It is functionally equivalent to SLC but follows a standardised metadata schema, making it interoperable across providers and toolchains.</p>
+      <p><strong>SIDD</strong> (Sensor Independent Detected Data) is the detected counterpart — amplitude-only imagery in the same standardised format. SIDD is to GRD what SICD is to SLC: a cross-provider, interoperable delivery format.</p>
+      <p>Use SICD/SIDD when working in defence, intelligence or multi-sensor fusion workflows that require NGA-standard metadata and cross-provider interoperability.</p>
+    </section>
+
+    <section>
+      <h2 id="formats-by-provider"><span class="num">09</span>Product formats by provider</h2>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>Product</th><th>FORESIGHT</th><th>ICEYE</th><th>Capella</th><th>Umbra</th><th>Sentinel-1</th><th>TerraSAR-X</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>SLC</td>
+              <td>✓</td>
+              <td>✓</td>
+              <td>✓ (SLC)</td>
+              <td>✓</td>
+              <td>✓</td>
+              <td>✓ (SSC)</td>
+            </tr>
+            <tr>
+              <td>GRD</td>
+              <td>✓</td>
+              <td>✓ (GRD)</td>
+              <td>✓ (GEO)</td>
+              <td>✓</td>
+              <td>✓</td>
+              <td>✓ (MGD)</td>
+            </tr>
+            <tr>
+              <td>GEO / GEC</td>
+              <td style="font-weight:400;color:var(--text-muted);">—</td>
+              <td>✓ (GRD ortho)</td>
+              <td>✓ (GEO)</td>
+              <td>✓ (GEC)</td>
+              <td style="font-weight:400;color:var(--text-muted);">—</td>
+              <td>✓ (GEC, EEC)</td>
+            </tr>
+            <tr>
+              <td>SICD</td>
+              <td style="font-weight:400;color:var(--text-muted);">—</td>
+              <td>✓</td>
+              <td>✓ (SICD)</td>
+              <td>✓ (SICD)</td>
+              <td style="font-weight:400;color:var(--text-muted);">—</td>
+              <td style="font-weight:400;color:var(--text-muted);">—</td>
+            </tr>
+            <tr>
+              <td>SIDD</td>
+              <td style="font-weight:400;color:var(--text-muted);">—</td>
+              <td>✓</td>
+              <td>✓ (SIDD)</td>
+              <td>✓ (SIDD)</td>
+              <td style="font-weight:400;color:var(--text-muted);">—</td>
+              <td style="font-weight:400;color:var(--text-muted);">—</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mono-note" style="margin-top:14px;">Availability depends on imaging mode and ordering options. Sentinel-1 distributes through ESA's Copernicus Data Space; commercial providers through their own platforms.</p>
+    </section>
+
+    <section>
+      <h2 id="quick-comparison"><span class="num">10</span>Quick comparison</h2>
+      <div class="table-wrap">
+        <table class="data">
+          <thead><tr><th>Product</th><th>Signal preserved</th><th>Geometry</th><th>Typical use cases</th></tr></thead>
+          <tbody>
+            <tr>
+              <td>SLC / SICD<div class="mono" style="font-size:12px;color:var(--b-slc);">Complex</div></td>
+              <td>Amplitude + phase</td>
+              <td>Slant range (radar geometry)</td>
+              <td>InSAR, coherence, CCD, deformation, DEM generation</td>
+            </tr>
+            <tr>
+              <td>GRD / SIDD<div class="mono" style="font-size:12px;color:var(--b-grd);">Detected</div></td>
+              <td>Amplitude only</td>
+              <td>Ground range</td>
+              <td>Visual interpretation, backscatter analysis, amplitude change, flood mapping</td>
+            </tr>
+            <tr>
+              <td>GEC<div class="mono" style="font-size:12px;color:var(--b-vis);">Geocoded (ellipsoid)</div></td>
+              <td>Amplitude only</td>
+              <td>Map projection (ellipsoid)</td>
+              <td>GIS overlay, quick mapping, non-terrain-critical applications</td>
+            </tr>
+            <tr>
+              <td>GEO<div class="mono" style="font-size:12px;color:var(--b-vis);">Geocoded (terrain)</div></td>
+              <td>Amplitude only</td>
+              <td>Map projection (terrain-corrected)</td>
+              <td>Accurate GIS overlay, mountainous terrain, multi-layer analysis</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="mono-note" style="margin-top:14px;">Rule of thumb: need phase → SLC/SICD. Need brightness only → GRD/SIDD. Need map coordinates → GEO/GEC.</p>
+    </section>
+
+    <div class="callout">
+      <div class="kicker">Match data to workflow</div>
+      <h3>Not sure which product to use?</h3>
+      <p>Our analytics tools are tagged by the input they expect — GRD or SLC — so you can work backwards from the question you want answered to the product you need to order.</p>
+      <div class="cluster" style="margin-top:18px;"><a class="btn btn-primary" href="analytics/index.html">See Analytics Tools <span class="arrow">→</span></a></div>
+    </div>
+
+    <div class="callout subtle" style="margin-top:24px;">
+      <div class="kicker">Go deeper</div>
+      <h3>Provider product documentation</h3>
+      <div class="res-list">
+        <a href="providers/foresight.html"><span><strong style="color:var(--text);font-weight:600;">SAR-Knowledge — FORESIGHT imaging modes</strong> &middot; <span class="src">FORESIGHT specs</span></span><span class="arrow">→</span></a>
+        <a href="https://sentinel.esa.int/web/sentinel/technical-guides/sentinel-1-sar/products-algorithms" target="_blank" rel="noopener"><span><strong style="color:var(--text);font-weight:600;">ESA — Sentinel-1 products & algorithms</strong> &middot; <span class="src">sentinel.esa.int</span></span><span class="arrow">↗</span></a>
+        <a href="https://www.iceye.com/sar-data" target="_blank" rel="noopener"><span><strong style="color:var(--text);font-weight:600;">ICEYE — SAR data products & specifications</strong> &middot; <span class="src">iceye.com</span></span><span class="arrow">↗</span></a>
+        <a href="https://support.capellaspace.com" target="_blank" rel="noopener"><span><strong style="color:var(--text);font-weight:600;">Capella Space — product documentation</strong> &middot; <span class="src">support.capellaspace.com</span></span><span class="arrow">↗</span></a>
+        <a href="https://docs.umbra.space" target="_blank" rel="noopener"><span><strong style="color:var(--text);font-weight:600;">Umbra — SAR data products</strong> &middot; <span class="src">docs.umbra.space</span></span><span class="arrow">↗</span></a>
+      </div>
+    </div>
+      </div>
+    </div>
+  </div>
+</section>
+<script>
+  (function(){
+    var links = Array.prototype.slice.call(document.querySelectorAll('.page-toc a'));
+    if(!links.length) return;
+    var targets = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); }).filter(Boolean);
+    if(!('IntersectionObserver' in window)){ return; }
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        var link = links[targets.indexOf(entry.target)];
+        if(!link) return;
+        if(entry.isIntersecting){
+          links.forEach(function(a){ a.classList.remove('active'); });
+          link.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-96px 0px -70% 0px', threshold: 0 });
+    targets.forEach(function(t){ observer.observe(t); });
+  })();
+</script>
+<footer class="footer"><div class="wrap"><div class="footer-inner">
+<div><a class="brand" href="index.html"><img class="brand-logo" src="uploads/sar-knowledge-logo.svg" alt="SAR-Knowledge"><small>SAR</small></a>
+<p class="footer-tag">Part of the <a href="index.html" target="_blank" rel="noopener">SAR-Knowledge intelligence platform</a> — radar data access and purpose-built analytics, anywhere on Earth.</p></div>
+<nav class="footer-nav"><a href="what-is-sar.html">What is SAR?</a><a href="sar-data-products.html">Data Products</a><a href="sar-providers.html">Providers</a><a href="case-studies.html">Case Studies</a>
+      <a href="analytics/index.html">gIQ Platform</a><a href="use-cases.html">Solutions</a><a href="index.html" target="_blank" rel="noopener">SAR-Knowledge ↗</a></nav>
+</div><div class="footer-base"><span>© 2026 SAR-Knowledge · SAR Solutions</span><span>Synthetic Aperture Radar · all-weather · day &amp; night</span></div></div></footer>
+<script>
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('#nav-learn')) {
+      var dd = document.getElementById('nav-learn');
+      if (dd) dd.classList.remove('open');
+    }
+  });
+</script>
+</body></html>

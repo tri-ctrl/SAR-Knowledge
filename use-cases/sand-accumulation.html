@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sand Accumulation — Rail &amp; Pipeline Infrastructure | SAR-Knowledge Case Study</title>
+<meta name="description" content="How SAR-Knowledge uses high-resolution ICEYE SAR and Amplitude Change Detection to detect sand encroachment near railway and pipeline corridors.">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../uploads/sar-knowledge-logo.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="bg-grid"></div>
+<header class="nav"><div class="nav-inner">
+<a class="brand" href="../index.html"><img class="brand-logo" src="../uploads/sar-knowledge-logo.svg" alt="SAR-Knowledge"><small>SAR</small></a>
+<button class="nav-toggle" aria-label="Menu" onclick="this.nextElementSibling.classList.toggle('open')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+<nav class="nav-links">
+      <a href="../use-cases.html" class="active">Solutions</a>
+      <a href="../gallery.html">Gallery</a>
+      <a href="../providers/foresight.html">FORESIGHT</a>
+      <a href="../case-studies.html">Case Studies</a>
+  <a href="../analytics/index.html">gIQ Platform</a>
+      <a href="../blog.html">Blog</a>
+      <div class="nav-dropdown" id="nav-learn">
+        <button onclick="document.getElementById('nav-learn').classList.toggle('open')">Learn <span class="chevron">▾</span></button>
+        <div class="dropdown-menu">
+          <div class="drop-label">Education</div>
+          <a href="../what-is-sar.html">What is SAR?</a>
+          <a href="../sar-data-products.html">Data Products</a>
+          <a href="../sar-providers.html">Providers</a>
+        </div>
+      </div>
+      <a class="ext" href="../index.html" target="_blank" rel="noopener">SAR-Knowledge ↗</a>
+    </nav>
+</div></header>
+
+<section class="page-hero">
+  <div class="wrap" style="max-width:1100px;">
+    <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../use-cases.html">Solutions</a><span class="sep">/</span><span class="cur">Sand Accumulation</span></div>
+    <div class="badges" style="margin-top:20px;"><span class="badge badge-grd">GRD</span><span class="badge badge-change">ACD</span><span class="badge badge-img">ICEYE 1 m</span></div>
+    <h1>Sand Accumulation Monitoring for Rail &amp; Pipeline Infrastructure</h1>
+    <p class="lead">Detecting sand encroachment on railway tracks and pipeline corridors using high-resolution SAR change detection — a persistent hazard in arid environments, flagged before it becomes critical.</p>
+  </div>
+</section>
+
+<section class="section" style="padding-top:10px;">
+  <div class="wrap">
+    <img src="../uploads/usecase_sand_overview.jpg" alt="Sand accumulation monitoring overview over railway and pipeline infrastructure corridors" style="width:100%;border-radius:var(--radius);border:1px solid var(--border);">
+    <p class="mono-note" style="margin-top:12px;">Overview of the monitoring area. Purple: railway corridor. Green: pipeline buffer (1 km). Blue: critical sections. The study focused on areas where desert sand is known to encroach on infrastructure.</p>
+  </div>
+
+  <div class="wrap narrow prose" style="margin-top:44px;">
+    <section>
+      <h2><span class="num">01</span>Context</h2>
+      <p>Rail and pipeline corridors in arid environments are exposed to recurring sand movement. Sand encroachment can obstruct tracks, block access roads and create maintenance pressure across long, remote infrastructure networks.</p>
+      <p>This case study focuses on the sand accumulation component of a broader infrastructure monitoring programme that also includes <strong>flood monitoring</strong> and <strong>ground deformation monitoring</strong>.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">02</span>SAR data &amp; approach</h2>
+      <div class="callout subtle" style="padding:20px;">
+        <h3 style="font-size:18px;">High-resolution ICEYE tasking</h3>
+        <p style="font-size:14.5px;">Eight high-resolution ICEYE images were acquired to cover priority infrastructure areas between December 2023 and January 2024.</p>
+        <dl class="spec"><div><dt>Resolution</dt><dd>1 m (SLEA mode)</dd></div><div><dt>Coverage</dt><dd>15 × 15 km per scene</dd></div><div><dt>Scenes</dt><dd>4 scenes to cover the critical areas</dd></div><div><dt>Inputs</dt><dd>2 images per scene for CD (5–10 day interval)</dd></div></dl>
+      </div>
+      <p style="margin-top:18px;"><strong><a href="../analytics/amplitude_change_detection.html">Amplitude Change Detection</a></strong> was applied to highlight surface changes between acquisitions. Sand accumulation produces a distinctive brightness change in radar imagery — new sand deposits alter the surface roughness and scattering properties, making them visible in the ACD product.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">03</span>Sand accumulation near railway infrastructure</h2>
+      <img src="../uploads/usecase_sand_railway.jpg" alt="ACD result showing sand accumulation near railway infrastructure" style="width:100%;border-radius:var(--radius);border:1px solid var(--border);">
+      <p class="mono-note" style="margin-top:12px;">ICEYE ACD between 2 January and 12 January 2024. Significant sand accumulation detected near a rail section, supported by optical context showing recurring sand-prone terrain.</p>
+      <p>Between 2 January and 12 January 2024, the ACD product highlighted a clear surface change consistent with sand accumulation near railway infrastructure. The result can be turned into a review point for maintenance teams without waiting for a cloud-free optical pass.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">04</span>Sand accumulation near pipeline infrastructure</h2>
+      <img src="../uploads/usecase_sand_pipeline.jpg" alt="ACD result showing sand accumulation on the pipeline — similar change detected between December and January" style="width:100%;border-radius:var(--radius);border:1px solid var(--border);">
+      <p class="mono-note" style="margin-top:12px;">ICEYE ACD between 27 December 2023 and 2 January 2024. Similar surface change detected on the pipeline corridor.</p>
+      <p>Similar change was detected near the pipeline corridor between 27 December 2023 and 2 January 2024, confirming that sand accumulation can be monitored as a recurring hazard across distributed infrastructure.</p>
+    </section>
+
+    <section>
+      <h2><span class="num">05</span>What this enables</h2>
+      <ul>
+        <li><strong>Early detection:</strong> sand encroachment flagged within days of accumulation, before it becomes an operational hazard.</li>
+        <li><strong>High-resolution detail:</strong> 1 m ICEYE imagery resolves sand deposits on individual track and pipeline segments.</li>
+        <li><strong>Recurring monitoring:</strong> repeat acquisitions at 5–10 day intervals track accumulation trends over time.</li>
+        <li><strong>Optical confirmation:</strong> SAR detections validated against optical imagery, confirming known sand-prone sections.</li>
+        <li><strong>Proactive maintenance:</strong> enables targeted dispatch of maintenance crews to affected sections.</li>
+      </ul>
+    </section>
+
+    <section>
+      <h2><span class="num">06</span>Operational boundaries</h2>
+      <p>SAR ACD is strongest where sand movement creates a detectable surface change between acquisitions. Very small deposits, gradual redistribution below the image resolution, or changes outside the acquisition window may not be detected reliably. A production monitoring service should combine repeat SAR collections with asset layers, weather context, optical confirmation where available and field validation.</p>
+    </section>
+
+    <div class="callout" style="margin-top:8px;"><div class="kicker">Related</div><h3>Rail monitoring components</h3><div class="grid grid-2" style="margin-top:18px;"><a class="card" href="flood-monitoring.html"><div class="badges"><span class="badge badge-grd">GRD</span><span class="badge badge-change">ACD</span></div><h3 style="font-size:18px;">Flood Monitoring</h3><span class="card-link">Read case study <span class="arrow">→</span></span></a><a class="card" href="rail-ground-deformation.html"><div class="badges"><span class="badge badge-slc">SLC</span><span class="badge badge-ts">time-series</span></div><h3 style="font-size:18px;">Ground Deformation Monitoring</h3><span class="card-link">Read case study <span class="arrow">→</span></span></a><a class="card" href="../analytics/amplitude_change_detection.html"><div class="badges"><span class="badge badge-grd">GRD</span><span class="badge badge-img">2 images</span><span class="badge badge-change">change</span></div><h3 style="font-size:18px;">Amplitude Change Detection</h3><span class="card-link">Open workflow <span class="arrow">→</span></span></a><a class="card" href="../solutions/energy-infrastructure.html"><div class="badges"><span class="badge badge-change">Energy</span><span class="badge badge-grd">Infrastructure</span></div><h3 style="font-size:18px;">Energy &amp; Infrastructure Solutions</h3><span class="card-link">Explore domain <span class="arrow">→</span></span></a></div></div>
+
+    <div class="cluster" style="margin-top:40px;"><a class="btn btn-ghost" href="../use-cases.html">← Back to Solutions</a></div>
+  </div>
+</section>
+
+<footer class="footer"><div class="wrap"><div class="footer-inner">
+<div><a class="brand" href="../index.html"><img class="brand-logo" src="../uploads/sar-knowledge-logo.svg" alt="SAR-Knowledge"><small>SAR</small></a>
+<p class="footer-tag">Part of the <a href="../index.html" target="_blank" rel="noopener">SAR-Knowledge intelligence platform</a> — radar data access and purpose-built analytics, anywhere on Earth.</p></div>
+<nav class="footer-nav"><a href="../what-is-sar.html">What is SAR?</a><a href="../sar-data-products.html">Data Products</a><a href="../sar-providers.html">Providers</a><a href="../case-studies.html">Case Studies</a>
+  <a href="../analytics/index.html">gIQ Platform</a><a href="../use-cases.html">Solutions</a><a href="../index.html" target="_blank" rel="noopener">SAR-Knowledge ↗</a></nav>
+</div><div class="footer-base"><span>© 2026 SAR-Knowledge · SAR Solutions</span><span>Synthetic Aperture Radar · all-weather · day &amp; night</span></div></div></footer>
+<script>
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('#nav-learn')) {
+      var dd = document.getElementById('nav-learn');
+      if (dd) dd.classList.remove('open');
+    }
+  });
+</script>
+</body>
+</html>

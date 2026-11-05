@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Standardizing and Generalizing the Pseudo-CSI Product | SAR-Knowledge Blog</title>
+<meta name="description" content="A technical product note on making pseudo-CSI composites readable across locations, passes and image stacks by using fore-to-aft squint order instead of absolute view azimuth.">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../uploads/sar-knowledge-logo.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="bg-grid"></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../uploads/sar-knowledge-logo.svg" alt="SAR-Knowledge"><small>SAR</small></a>
+    <button class="nav-toggle" aria-label="Menu" onclick="this.nextElementSibling.classList.toggle('open')">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h14M3 10h14M3 14h14"/></svg>
+    </button>
+    <nav class="nav-links">
+      <a href="../use-cases.html">Solutions</a>
+      <a href="../gallery.html">Gallery</a>
+      <a href="../providers/foresight.html">FORESIGHT</a>
+      <a href="../case-studies.html">Case Studies</a>
+      <a href="../analytics/index.html">gIQ Platform</a>
+      <a href="../blog.html" class="active">Blog</a>
+      <div class="nav-dropdown" id="nav-learn">
+        <button onclick="document.getElementById('nav-learn').classList.toggle('open')">Learn <span class="chevron">▾</span></button>
+        <div class="dropdown-menu">
+          <div class="drop-label">Education</div>
+          <a href="../what-is-sar.html">What is SAR?</a>
+          <a href="../sar-data-products.html">Data Products</a>
+          <a href="../sar-providers.html">Providers</a>
+        </div>
+      </div>
+      <a class="ext" href="../index.html" target="_blank" rel="noopener">SAR-Knowledge ↗</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../blog.html">Blog</a><span class="sep">/</span><span class="cur">Pseudo-CSI product standardization</span></div>
+    <div style="margin-top:24px;">
+      <span class="post-tag post-tag-foresight">FORESIGHT</span>
+      <span class="post-tag post-tag-deepdives">Deep Dive</span>
+    </div>
+    <h1 style="max-width:26ch;margin-top:20px;">Standardizing and generalizing the pseudo-CSI product</h1>
+    <div class="blog-meta">
+      <span class="bm-author">SAR-Knowledge SAR Team</span>
+      <span class="bm-sep">·</span>
+      <span class="bm-date">July 2026</span>
+      <span class="bm-sep">·</span>
+      <span class="bm-read">6 min read</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px;">
+  <div class="wrap narrow prose">
+
+    <p class="lede">Pseudo-CSI is most useful when colour has a stable meaning. A red-blue composite should not need a new legend for every city, orbit direction or acquisition pair. The product standard described here solves that by assigning colour from <strong>fore-to-aft squint order</strong>, not from absolute geographic view azimuth.</p>
+
+    <figure class="article-figure-medium" style="margin:34px 0;">
+      <img class="article-image plain" src="../uploads/blog/pseudo-csi-generalization/pseudo_csi_4images_pseudoCSI.png" width="833" height="837" alt="Four-image pseudo-CSI product over a test area" loading="eager">
+      <figcaption class="mono-note" style="margin-top:12px;">Four-image pseudo-CSI product over the test area. Image date: 3 Apr 2026. Pass direction: ascending. Azimuth angles inferred from the four same-pass looks: 55°, 68°, 81° and 94°. The colour assignment follows fore-to-aft squint rank rather than absolute azimuth.</figcaption>
+    </figure>
+
+    <h2><span class="num">01</span>The product problem</h2>
+
+    <p>The first instinct is to colour each SAR look by its azimuth viewing angle: the compass bearing of the radar look direction. That sounds absolute, but it creates a product problem. Azimuth angle changes with orbit geometry and target location. Two looks may be separated by a small azimuth interval in one scene and a different interval somewhere else.</p>
+
+    <p>This creates two bad choices. A fixed azimuth colour wheel gives a stable legend, but pairs with similar bearings can end up nearly the same colour. A per-pair colour stretch gives strong contrast, but then red and blue mean different geometries from scene to scene. Neither behaviour is good enough for a repeatable product.</p>
+
+    <div class="callout subtle" style="margin:30px 0;">
+      <div class="kicker">Product rule</div>
+      <p>The colour legend should be stable across locations and acquisitions, while still giving full visual contrast for a two-look pair.</p>
+    </div>
+
+    <h2><span class="num">02</span>Standardization by squint order</h2>
+
+    <p>The stable key is not absolute azimuth. It is <strong>squint order</strong>. Squint describes whether the antenna is looking forward or backward relative to broadside, the zero-Doppler direction perpendicular to platform motion. A fore look is the more forward look. An aft look is the more backward look.</p>
+
+    <figure style="margin:30px 0;">
+      <div id="fig-angles-anim" style="width:100%;max-width:600px;display:block;margin:0 auto;">
+        <svg viewBox="0 0 600 380" style="width:100%;display:block;" role="img" aria-label="Three-dimensional diagram of one ground target imaged by a fore collect and an aft collect from a single pass, showing the projected squint angle on the ground plane">
+          <title>Fore and aft squint geometry in 3D</title>
+          <desc>A satellite flies one pass above a ground plane. Over the first arc of the pass it collects, holding its beam on the target while it travels; the look is drawn in red and projects onto the ground forward of broadside. The beam then switches off and the satellite coasts across broadside without collecting. Over the last arc it collects again, in blue, projecting backward of broadside. The angle between broadside and each ground-projected look is the projected squint.</desc>
+
+          <rect x="0.5" y="0.5" width="599" height="379" rx="10" fill="rgba(7,26,64,0.35)" stroke="rgba(155,215,255,0.12)"/>
+
+          <rect x="16" y="16" width="300" height="26" rx="6" fill="rgba(1,10,29,0.6)" stroke="rgba(155,215,255,0.16)"/>
+          <text x="28" y="33" font-family="Verdana, Geneva, sans-serif" font-size="10" letter-spacing="0.12em" fill="#85969F">PASS:</text>
+          <text id="lookStatus" x="66" y="33" font-family="Verdana, Geneva, sans-serif" font-size="10" font-weight="700" letter-spacing="0.12em" fill="#85969F">INBOUND</text>
+
+          <g>
+            <rect x="470" y="16" width="114" height="26" rx="6" fill="rgba(1,10,29,0.6)" stroke="rgba(155,215,255,0.16)"/>
+            <path d="M482 34 l8 -8 M482 34 l0 -9 M482 34 l9 0" fill="none" stroke="#85969F" stroke-width="1.3" stroke-linecap="round"/>
+            <text x="500" y="33" font-family="Verdana, Geneva, sans-serif" font-size="10" letter-spacing="0.12em" fill="#c8d9ec">3D VIEW</text>
+          </g>
+
+          <rect x="16" y="50" width="238" height="24" rx="6" fill="rgba(1,10,29,0.45)" stroke="rgba(155,215,255,0.10)"/>
+          <line x1="28" y1="62" x2="48" y2="62" stroke="#c8d9ec" stroke-width="2.4" stroke-linecap="round" opacity="0.75"/>
+          <text x="54" y="65.5" font-family="Verdana, Geneva, sans-serif" font-size="8" letter-spacing="0.06em" fill="#85969F">SLANT LOOK</text>
+          <line x1="126" y1="62" x2="146" y2="62" stroke="#c8d9ec" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="6,3" opacity="0.75"/>
+          <text x="152" y="65.5" font-family="Verdana, Geneva, sans-serif" font-size="8" letter-spacing="0.06em" fill="#85969F">GROUND PROJECTION</text>
+
+          <polygon id="ground" points="79.3,211.2 478.7,142.4 551.4,261 152,329.8" fill="rgba(9,20,44,0.55)" stroke="rgba(155,215,255,0.14)" stroke-width="1"/>
+          <g id="grid"><line x1="79.3" y1="211.2" x2="152" y2="329.8" stroke="rgba(155,215,255,0.06)" stroke-width="0.8"/><line x1="129.2" y1="202.6" x2="201.9" y2="321.2" stroke="rgba(155,215,255,0.06)" stroke-width="0.8"/><line x1="179.2" y1="194" x2="251.8" y2="312.6" stroke="rgba(155,215,255,0.06)" stroke-width="0.8"/><line x1="229.1" y1="185.4" x2="301.8" y2="304" stroke="rgba(155,215,255,0.06)" stroke-width="0.8"/><line x1="279" y1="176.8" x2="351.7" y2="295.4" stroke="rgba(155,215,255,0.06)" stroke-width="0.8"/><line x1="329" y1="168.2" x2="401.6" y2="286.8" stroke="rgba(155,215,255,0.06)" stroke-width="0.8"/><line x1="378.9" y1="159.6" x2="451.6" y2="278.2" stroke="rgba(155,215,255,0.06)" stroke-width="0.8"/><line x1="428.8" y1="151" x2="501.5" y2="269.6" stroke="rgba(155,215,255,0.06)" stroke-width="0.8"/><line x1="478.7" y1="142.4" x2="551.4" y2="261" stroke="rgba(155,215,255,0.06)" stroke-width="0.8"/><line x1="79.3" y1="211.2" x2="478.7" y2="142.4" stroke="rgba(155,215,255,0.06)" stroke-width="0.8"/><line x1="97.5" y1="240.9" x2="496.9" y2="172.1" stroke="rgba(155,215,255,0.06)" stroke-width="0.8"/><line x1="115.6" y1="270.5" x2="515.1" y2="201.7" stroke="rgba(155,215,255,0.06)" stroke-width="0.8"/><line x1="133.8" y1="300.1" x2="533.3" y2="231.3" stroke="rgba(155,215,255,0.06)" stroke-width="0.8"/><line x1="152" y1="329.8" x2="551.4" y2="261" stroke="rgba(155,215,255,0.06)" stroke-width="0.8"/></g>
+          <line id="gtrack" x1="92.3" y1="232.4" x2="491.7" y2="163.6" stroke="#607080" stroke-width="1.2" stroke-dasharray="4,3"/>
+          <text x="370" y="180" text-anchor="end" font-family="Verdana, Geneva, sans-serif" font-size="8" letter-spacing="0.1em" fill="#4d5b6b">GROUND TRACK</text>
+          <line id="orbit" x1="76.3" y1="124.7" x2="495.7" y2="52.5" stroke="#607080" stroke-width="1.4"/>
+          <polygon points="507.7,50.4 489.7,49.9 491.1,56.9" fill="#607080"/>
+          <text x="430" y="44" text-anchor="end" font-family="Verdana, Geneva, sans-serif" font-size="9" letter-spacing="0.12em" fill="#85969F">FLIGHT DIRECTION &#8594;</text>
+          <g id="foreGrp"><line id="foreSeg" x1="122.2" y1="116.8" x2="162.2" y2="109.9" stroke="#ec5a5a" stroke-width="3.4" stroke-linecap="round" opacity="0.9"/><polygon id="forePlane" points="162.2,109.9 336.1,270 162.2,220.4" fill="rgba(236,90,90,0.10)" stroke="none" opacity="0.9"/><line id="foreDrop" x1="162.2" y1="109.9" x2="162.2" y2="220.4" stroke="#ec5a5a" stroke-width="1" stroke-dasharray="3,3" opacity="0.45"/><line id="foreBroad" x1="162.2" y1="220.4" x2="219.3" y2="313.5" stroke="#607080" stroke-width="1.1" stroke-dasharray="4,3"/><text id="foreBroadLbl" x="219.3" y="324.5" text-anchor="middle" font-family="Verdana, Geneva, sans-serif" font-size="7.5" letter-spacing="0.1em" fill="#607080">BROADSIDE</text><polyline id="foreArc" points="184.2,256.3 186.1,256 187.9,255.6 189.7,255.3 191.5,254.9 193.3,254.4 195,254 196.7,253.5 198.4,253 200.1,252.4 201.7,251.9 203.3,251.3 204.9,250.7 206.4,250 207.9,249.4 209.4,248.7 210.9,248 212.3,247.3 213.6,246.6 215,245.8 216.2,245.1 217.5,244.3 218.7,243.5 219.9,242.6 221,241.8 222.1,240.9 223.1,240.1 224.1,239.2 225.1,238.3" fill="none" stroke="#ec5a5a" stroke-width="1.6" stroke-linecap="round"/><text id="foreTheta" x="224.1" y="259.7" text-anchor="middle" font-family="Verdana, Geneva, sans-serif" font-size="12" font-style="italic" font-weight="700" fill="#ec5a5a">+&#952;</text><line id="foreGnd" x1="162.2" y1="220.4" x2="336.1" y2="270" stroke="#ec5a5a" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="6,3"/><line id="foreLos" x1="162.2" y1="109.9" x2="336.1" y2="270" stroke="#ec5a5a" stroke-width="2.6" stroke-linecap="round"/><text x="168" y="90" text-anchor="middle" font-family="Verdana, Geneva, sans-serif" font-size="9" font-weight="700" letter-spacing="0.1em" fill="#ec5a5a">COLLECT A &#183; FORE</text><text x="168" y="101" text-anchor="middle" font-family="Verdana, Geneva, sans-serif" font-size="8" letter-spacing="0.08em" fill="#85969F">forward of broadside &#8594; red</text></g>
+          <g id="aftGrp"><line id="aftSeg" x1="421.8" y1="65.2" x2="461.8" y2="58.4" stroke="#2396f0" stroke-width="3.4" stroke-linecap="round" opacity="0.9"/><polygon id="aftPlane" points="461.8,58.4 336.1,270 461.8,168.8" fill="rgba(35,150,240,0.10)" stroke="none" opacity="0.9"/><line id="aftDrop" x1="461.8" y1="58.4" x2="461.8" y2="168.8" stroke="#2396f0" stroke-width="1" stroke-dasharray="3,3" opacity="0.45"/><line id="aftBroad" x1="461.8" y1="168.8" x2="518.9" y2="261.9" stroke="#607080" stroke-width="1.1" stroke-dasharray="4,3"/><text id="aftBroadLbl" x="518.9" y="272.9" text-anchor="middle" font-family="Verdana, Geneva, sans-serif" font-size="7.5" letter-spacing="0.1em" fill="#607080">BROADSIDE</text><polyline id="aftArc" points="483.8,204.8 481.6,205.1 479.4,205.4 477.2,205.7 475,206 472.7,206.2 470.5,206.3 468.2,206.5 465.9,206.5 463.6,206.6 461.3,206.6 459.1,206.6 456.8,206.5 454.5,206.4 452.2,206.3 450,206.1 447.7,205.9 445.5,205.6 443.3,205.3 441.1,205 438.9,204.6 436.8,204.2 434.6,203.8 432.5,203.3 430.5,202.8 428.4,202.2 426.4,201.6 424.5,201 422.5,200.4" fill="none" stroke="#2396f0" stroke-width="1.6" stroke-linecap="round"/><text id="aftTheta" x="448.9" y="219.5" text-anchor="middle" font-family="Verdana, Geneva, sans-serif" font-size="12" font-style="italic" font-weight="700" fill="#2396f0">&#8722;&#952;</text><line id="aftGnd" x1="461.8" y1="168.8" x2="336.1" y2="270" stroke="#2396f0" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="6,3"/><line id="aftLos" x1="461.8" y1="58.4" x2="336.1" y2="270" stroke="#2396f0" stroke-width="2.6" stroke-linecap="round"/><text x="584" y="80" text-anchor="end" font-family="Verdana, Geneva, sans-serif" font-size="9" font-weight="700" letter-spacing="0.1em" fill="#2396f0">COLLECT B &#183; AFT</text><text x="584" y="91" text-anchor="end" font-family="Verdana, Geneva, sans-serif" font-size="8" letter-spacing="0.08em" fill="#85969F">backward of broadside &#8594; blue</text></g>
+          <polygon id="targetFp" points="317.6,265 345.6,260.2 354.7,275 326.7,279.8" fill="rgba(45,212,255,0.18)" stroke="#2396f0" stroke-width="1.4"/>
+          <polygon id="targetFpAft" points="317.6,265 345.6,260.2 354.7,275 326.7,279.8" fill="rgba(45,150,240,0.30)" stroke="#2396f0" stroke-width="1.4" transform="rotate(18 336.15 270)" opacity="0"/>
+          <text x="336.1" y="290" text-anchor="middle" font-family="Verdana, Geneva, sans-serif" font-size="8.5" letter-spacing="0.1em" fill="#c8d9ec">SAME GROUND TARGET</text>
+
+          <g id="satIcon" transform="translate(162.2,109.9)">
+            <rect x="-15" y="-3.5" width="6" height="7" rx="1" fill="#131b30" stroke="#b4bfd4" stroke-width="0.8"/>
+            <rect x="9" y="-3.5" width="6" height="7" rx="1" fill="#131b30" stroke="#b4bfd4" stroke-width="0.8"/>
+            <polygon points="-7,-4 0,-8 7,-4 7,4 0,8 -7,4" fill="#131b30" stroke="#b4bfd4" stroke-width="1.2"/>
+          </g>
+
+          <text x="300" y="362" text-anchor="middle" font-family="Verdana, Geneva, sans-serif" font-size="9" letter-spacing="0.14em" fill="#85969F">&#952; = PROJECTED SQUINT, MEASURED ON THE GROUND PLANE FROM BROADSIDE</text>
+        </svg>
+        <script>
+        (function(){
+          var root=document.getElementById('fig-angles-anim');
+          if(!root) return;
+          var q=function(id){return root.querySelector('#'+id);};
+          var sat=q('satIcon'), status=q('lookStatus'), fp=q('targetFp'), fpAft=q('targetFpAft');
+          if(!sat||!status||!fp||!fpAft) return;
+
+          // same axonometric projection the static markup was generated with
+          var YAW=-18*Math.PI/180, PITCH=32*Math.PI/180, S=2.1, OX=292, OY=198;
+          var CY=Math.cos(YAW), SW=Math.sin(YAW), CP=Math.cos(PITCH), SP=Math.sin(PITCH);
+          function proj(x,y,z){
+            return {x:OX+S*(x*CY-y*SW), y:OY+S*((x*SW+y*CY)*SP-z*CP)};
+          }
+          var H=62, TX=0, TY=68, GY1=92, ARC_R=34;
+          var RED='#ec5a5a', BLUE='#2396f0', GHOST=0.4;
+
+          var W={fore:{x0:-85,x1:-65}, aft:{x0:65,x1:85}};
+          var P={}, ok=true;
+          ['fore','aft'].forEach(function(k){
+            P[k]={seg:q(k+'Seg'), plane:q(k+'Plane'), drop:q(k+'Drop'), broad:q(k+'Broad'),
+                  broadLbl:q(k+'BroadLbl'), arc:q(k+'Arc'), theta:q(k+'Theta'),
+                  gnd:q(k+'Gnd'), los:q(k+'Los'), grp:q(k+'Grp')};
+            for(var n in P[k]) if(!P[k][n]) ok=false;
+          });
+          if(!ok) return;
+
+          function set(el,a,v){ el.setAttribute(a,v.toFixed(1)); }
+          function line(el,a,b){ set(el,'x1',a.x); set(el,'y1',a.y); set(el,'x2',b.x); set(el,'y2',b.y); }
+          function lerp(a,b,t){ return {x:a.x+(b.x-a.x)*t, y:a.y+(b.y-a.y)*t}; }
+          function arcPoints(nx){
+            var phi=Math.atan2(TX-nx,TY), out=[], n=28;
+            for(var i=0;i<=n;i++){
+              var t=phi*i/n, q2=proj(nx+ARC_R*Math.sin(t), ARC_R*Math.cos(t), 0);
+              out.push(q2.x.toFixed(1)+','+q2.y.toFixed(1));
+            }
+            return out.join(' ');
+          }
+          function satAt(x){ var s=proj(x,0,H); sat.setAttribute('transform','translate('+s.x.toFixed(1)+','+s.y.toFixed(1)+')'); }
+
+          // draw one collect with the satellite at x; f ramps the beam on at collect start
+          function renderCollect(k,x,f){
+            var e=P[k], s=proj(x,0,H), n=proj(x,0,0), t=proj(TX,TY,0), b=proj(x,GY1-4,0);
+            line(e.los, s, lerp(s,t,f));
+            line(e.gnd, n, lerp(n,t,f));
+            line(e.drop, s, n);
+            line(e.broad, n, b);
+            set(e.broadLbl,'x',b.x); set(e.broadLbl,'y',b.y+11);
+            line(e.seg, proj(W[k].x0,0,H), s);
+            e.plane.setAttribute('points', s.x.toFixed(1)+','+s.y.toFixed(1)+' '+
+                                           t.x.toFixed(1)+','+t.y.toFixed(1)+' '+
+                                           n.x.toFixed(1)+','+n.y.toFixed(1));
+            e.plane.setAttribute('opacity',(f*0.9).toFixed(3));
+            e.arc.setAttribute('points', arcPoints(x));
+            e.arc.style.opacity=f;
+            var phi=Math.atan2(TX-x,TY)*0.5;
+            var lp=proj(x+46*Math.sin(phi), 46*Math.cos(phi), 0);
+            set(e.theta,'x',lp.x); set(e.theta,'y',lp.y);
+            e.theta.style.opacity = f>0.6 ? 1 : 0;
+          }
+          function show(k,o){ P[k].grp.setAttribute('opacity',o); }
+          function setStatus(t,c){ status.textContent=t; status.setAttribute('fill',c); }
+          function setFp(c,s){ fp.setAttribute('fill',c); fp.setAttribute('stroke',s); }
+          function setAftFp(o){ fpAft.style.opacity=o; }
+
+          var reduced=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if(reduced){
+            renderCollect('fore',W.fore.x1,1); renderCollect('aft',W.aft.x1,1);
+            show('fore',GHOST); show('aft',1); satAt(W.aft.x1);
+            setStatus('FORE + AFT','#c8d9ec'); setFp('rgba(236,90,90,0.30)',RED); setAftFp(1);
+            return;
+          }
+
+          // position-driven timeline: collect, coast across broadside, collect again
+          var T={lead:600, a:2400, coast:2800, b:2400, hold:1300};
+          var cycle=T.lead+T.a+T.coast+T.b+T.hold;
+          var RAMP=320;
+          function ease(t){ return t<0.5 ? 2*t*t : -1+(4-2*t)*t; }
+
+          function render(t){
+            var A=W.fore, B=W.aft;
+            if(t<T.lead){
+              satAt(-105+(A.x0+105)*(t/T.lead));
+              show('fore',0); show('aft',0);
+              setStatus('INBOUND \u00B7 NO COLLECTION','#85969F');
+              setFp('rgba(45,212,255,0.14)','#4d6d8a'); setAftFp(0);
+            } else if(t<T.lead+T.a){
+              var e=t-T.lead, u=e/T.a;
+              var x=A.x0+(A.x1-A.x0)*u;
+              satAt(x); show('fore',1); show('aft',0);
+              renderCollect('fore',x,Math.min(1,e/RAMP));
+              setStatus('COLLECTING A \u00B7 FORE',RED);
+              setFp('rgba(236,90,90,0.30)',RED); setAftFp(0);
+            } else if(t<T.lead+T.a+T.coast){
+              var u2=ease((t-T.lead-T.a)/T.coast);
+              var x2=A.x1+(B.x0-A.x1)*u2;
+              satAt(x2); show('fore',GHOST); show('aft',0);
+              renderCollect('fore',A.x1,1);
+              setStatus(Math.abs(x2)<12 ? 'AT BROADSIDE \u00B7 NO COLLECTION'
+                                        : 'COASTING \u00B7 NO COLLECTION','#85969F');
+              /* the fore beam fades to a ghost trace, but its footprint stays red on the ground, marking the completed collect */
+              setFp('rgba(236,90,90,0.30)',RED); setAftFp(0);
+            } else if(t<T.lead+T.a+T.coast+T.b){
+              var e3=t-T.lead-T.a-T.coast, u3=e3/T.b;
+              var x3=B.x0+(B.x1-B.x0)*u3;
+              satAt(x3); show('fore',GHOST); show('aft',1);
+              renderCollect('fore',A.x1,1); renderCollect('aft',x3,Math.min(1,e3/RAMP));
+              setStatus('COLLECTING B \u00B7 AFT',BLUE);
+              /* red footprint from collect A is kept; the rotated blue footprint fades in on top of it */
+              setFp('rgba(236,90,90,0.30)',RED); setAftFp(Math.min(1,e3/RAMP));
+            } else {
+              satAt(B.x1); show('fore',GHOST); show('aft',1);
+              renderCollect('fore',A.x1,1); renderCollect('aft',B.x1,1);
+              setStatus('COLLECT B \u00B7 AFT COMPLETE',BLUE);
+              setFp('rgba(236,90,90,0.30)',RED); setAftFp(1);
+            }
+          }
+          var start=null;
+          function frame(ts){
+            if(start===null) start=ts;
+            render((ts-start)%cycle);
+            requestAnimationFrame(frame);
+          }
+          requestAnimationFrame(frame);
+        })();
+        </script>
+      </div>
+      <figcaption class="mono-note" style="margin-top:10px;">Figure 1 &mdash; the angles, in 3D. One pass, one target, two collects. Each collect takes <em>time</em>: the satellite holds its beam on the target while it travels along the highlighted arc of orbit, so the squint sweeps through a range rather than sitting at one value. The <strong style="color:#ec5a5a;">fore collect</strong> comes first; the beam then switches off and the satellite coasts across broadside without collecting; the <strong style="color:#2396f0;">aft collect</strong> comes last. Each slant look is dropped onto the ground plane (dashed); the angle &theta; between that ground projection and broadside &mdash; the zero-Doppler direction perpendicular to the platform velocity &mdash; is the <strong>squint angle</strong>. The fore look sits forward of broadside (+&theta;, red); the aft look sits backward (&minus;&theta;, blue). Squint is an azimuth-plane angle, distinct from the range-plane incidence angle.</figcaption>
+    </figure>
+
+    <p>The standardized two-image pseudo-CSI product sorts the aligned source images by squint, then assigns endpoints of a fixed palette: <strong>red for the fore-most look</strong> and <strong>blue for the aft-most look</strong>. Areas that are bright in both images remain neutral or grey. Areas that are brighter in one look shift toward that look's colour.</p>
+
+    <div class="def">
+      <b>fore_aft_rgb</b>
+      A pseudo-CSI colour mode where colour encodes rank along the fore-to-aft squint axis. It is a relative ordering product, not an absolute angle product.
+    </div>
+
+    <h2><span class="num">03</span>Three two-image examples</h2>
+
+    <p>The same legend should survive realistic operational variety. The examples below show three two-image pseudo-CSI products over the same test area. The first two use different pairs from the same satellite pass. The third uses a pair from another pass on another day. In all three, the interpretation remains the same: red marks the fore-most look response, blue marks the aft-most look response, and grey marks agreement.</p>
+
+    <figure class="article-figure-medium" style="margin:34px 0;">
+      <div class="article-image-strip tiles-uniform plain" style="--tile-ar: 16 / 10;">
+        <div>
+          <img class="article-image" src="../uploads/blog/pseudo-csi-generalization/pseudo_csi_2images_pseudoCSI_1_3Apr2026_asc_az_55_94deg.png" width="925" height="574" alt="Two-image pseudo-CSI over the test area from 3 Apr 2026 ascending pass with 55 and 94 degree azimuths" loading="lazy">
+          <div class="article-panel-label">Pair 01 · same pass</div>
+        </div>
+        <div>
+          <img class="article-image" src="../uploads/blog/pseudo-csi-generalization/pseudo_csi_2images_pseudoCSI_2_3Apr2026_asc_az_68_81deg.png" width="932" height="579" alt="Two-image pseudo-CSI over the test area from 3 Apr 2026 ascending pass with 68 and 81 degree azimuths" loading="lazy">
+          <div class="article-panel-label">Pair 02 · same pass</div>
+        </div>
+        <div>
+          <img class="article-image" src="../uploads/blog/pseudo-csi-generalization/pseudo_csi_2images_pseudoCSI_3_4Apr2026_desc_az_255_305deg.png" width="942" height="570" alt="Two-image pseudo-CSI over the test area from 4 Apr 2026 descending pass with 255 and 305 degree azimuths" loading="lazy">
+          <div class="article-panel-label">Pair 03 · different day</div>
+        </div>
+      </div>
+      <figcaption class="mono-note" style="margin-top:12px;">Three two-image pseudo-CSI products over the same test area. Pair 01: 3 Apr 2026, ascending pass, azimuths 55° and 94°. Pair 02: 3 Apr 2026, ascending pass, azimuths 68° and 81°. Pair 03: 4 Apr 2026, descending pass, azimuths 255° and 305°. The acquisition date, pass direction and azimuths change, but the red/blue reading remains tied to fore/aft squint order.</figcaption>
+    </figure>
+
+    <h2><span class="num">04</span>The additive composite</h2>
+
+    <p>Two quantities drive the composite, and they are kept deliberately apart. <strong>Brightness comes from the mean</strong> across the looks: each aligned input is stretched to [0, 1], and the per-pixel mean <span class="ovl"><i>x</i></span> forms a neutral grey base carrying the full tonal detail. <strong>Colour comes from squint</strong>, and from nothing else: each look's deviation from that mean pushes the pixel toward that look's anchor colour.</p>
+
+    <p>The anchors themselves are picked in <strong>HSV</strong>, not in RGB, and that choice is what keeps the product open-ended. Each look's rank on the fore-to-aft squint axis becomes a hue — <code>h = linspace(0°, 240°, N)</code>, so the fore-most look takes 0° (red) and the aft-most takes 240° (blue) — and each hue becomes an anchor with saturation and value pinned to one: <code>C<sub>i</sub> = hsv_to_rgb(h<sub>i</sub>, 1, 1)</code>. Spacing hues around a wheel works for <em>any</em> N. Had the anchors been chosen as RGB channels the product would have been capped at three looks, one per channel; keying them to hue instead means the number of distinguishable colours is not tied to the number of output channels. The result is still an ordinary three-band RGB image — the looks are simply blended into it.</p>
+
+    <div style="margin:30px 0;text-align:center;">
+      <div class="kicker">Simplified formula</div>
+      <div class="equation"><i>out</i>(<i>p</i>) <span class="op">=</span> <span class="ovl"><i>x</i></span> <span class="op">·</span> grey <span class="op">+</span> <span class="sum">Σ</span><sub>i</sub> ( <i>x</i><sub>i</sub>(<i>p</i>) <span class="op">−</span> <span class="ovl"><i>x</i></span> ) <span class="op">·</span> <i>C</i><sub>i</sub></div>
+      <p class="mono-note equation-legend"><span class="ovl"><i>x</i></span> = mean brightness across looks &nbsp;·&nbsp; <i>x</i><sub>i</sub> = brightness of look <i>i</i> &nbsp;·&nbsp; <i>C</i><sub>i</sub> = that look's anchor colour, <code>hsv_to_rgb(h<sub>i</sub>, 1, 1)</code></p>
+    </div>
+
+    <p>For two looks the algebra collapses to something worth remembering. The anchors are exactly <i>C</i><sub>fore</sub> = (1, 0, 0) and <i>C</i><sub>aft</sub> = (0, 0, 1), so the output reduces to <strong><i>out</i> = ( <i>x</i><sub>fore</sub>, <span class="ovl"><i>x</i></span>, <i>x</i><sub>aft</sub> )</strong>: red carries the fore look's brightness, blue carries the aft look's, and green carries the mean. When the looks agree, <i>x</i><sub>fore</sub> = <i>x</i><sub>aft</sub> = <span class="ovl"><i>x</i></span>, all three channels are equal, and the pixel is exactly grey.</p>
+
+    <p>This is why stable scatterers stay muted: both looks agree, so neither colour dominates. Directional scatterers, layover-sensitive urban edges and other aspect-dependent responses become coloured because one look is brighter than the other.</p>
+
+    <h2><span class="num">05</span>Generalizing beyond two images</h2>
+
+    <p>The same product logic extends to any number of aligned images. For <strong>N</strong> looks, the stack is sorted from fore-most to aft-most. The palette is then spread evenly along that rank order: red at the fore endpoint, blue at the aft endpoint, and intermediate hues for intermediate ranks.</p>
+
+    <p>This makes the product deterministic. Two different three-look stacks get the same rank palette. The actual squint magnitudes decide which image lands in which rank, but they do not stretch or redefine the colours. If squint metadata is missing, acquisition time can be used as a fallback ordering so the result remains reproducible.</p>
+
+    <figure style="margin:30px 0;">
+      <div id="fig-4collect-anim" style="width:100%;max-width:600px;display:block;margin:0 auto;">
+        <svg viewBox="0 0 600 430" style="width:100%;display:block;" role="img" aria-label="Top-view diagram of one ground target imaged by four collects, coloured red through blue by fore-to-aft squint order">
+          <title>Four-collect fore-to-aft squint geometry (top view)</title>
+          <desc>Plan view. Four satellite collects along one track image the same ground target. Their looks are coloured by fore-to-aft squint rank: red, chartreuse, spring-green, blue. The angle shown is squint, in the azimuth plane, not incidence.</desc>
+
+          <!-- panel -->
+          <rect x="0.5" y="0.5" width="599" height="429" rx="10" fill="rgba(7,26,64,0.35)" stroke="rgba(155,215,255,0.12)"/>
+
+          <!-- status pill -->
+          <rect x="16" y="16" width="176" height="26" rx="6" fill="rgba(1,10,29,0.6)" stroke="rgba(155,215,255,0.16)"/>
+          <text x="28" y="33" font-family="Verdana, Geneva, sans-serif" font-size="10" letter-spacing="0.12em" fill="#85969F">LOOK:</text>
+          <text id="lookStatus4" x="70" y="33" font-family="Verdana, Geneva, sans-serif" font-size="10" font-weight="700" letter-spacing="0.1em" fill="#ff5a5a">1 &#183; FORE</text>
+
+          <!-- top-view badge -->
+          <g>
+            <rect x="452" y="16" width="132" height="26" rx="6" fill="rgba(1,10,29,0.6)" stroke="rgba(155,215,255,0.16)"/>
+            <path d="M470 23 v7 M466 27.5 l4 4 l4 -4" fill="none" stroke="#85969F" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <line x1="463" y1="33" x2="477" y2="33" stroke="#85969F" stroke-width="1.4" stroke-linecap="round"/>
+            <text x="486" y="33" font-family="Verdana, Geneva, sans-serif" font-size="10" letter-spacing="0.12em" fill="#c8d9ec">TOP VIEW</text>
+          </g>
+
+          <!-- along-track brace -->
+          <line x1="150" y1="60" x2="450" y2="60" stroke="#607080" stroke-width="1" stroke-dasharray="3,2"/>
+          <line x1="150" y1="56" x2="150" y2="64" stroke="#607080" stroke-width="1"/>
+          <line x1="450" y1="56" x2="450" y2="64" stroke="#607080" stroke-width="1"/>
+          <text x="300" y="52" text-anchor="middle" font-family="Verdana, Geneva, sans-serif" font-size="9" letter-spacing="0.14em" fill="#85969F">ALONG-TRACK SEPARATION</text>
+
+          <!-- ground track -->
+          <line x1="45" y1="102" x2="555" y2="102" stroke="#607080" stroke-width="1.4"/>
+          <polygon points="560,102 551,98 551,106" fill="#607080"/>
+          <text x="474" y="94" font-family="Verdana, Geneva, sans-serif" font-size="9" letter-spacing="0.12em" fill="#85969F">FLIGHT DIRECTION</text>
+
+          <!-- rank labels (fore-to-aft) -->
+          <text x="150" y="86" text-anchor="middle" font-family="Verdana, Geneva, sans-serif" font-size="9" font-weight="700" letter-spacing="0.06em" fill="#ff5a5a">1 &#183; FORE</text>
+          <text x="250" y="86" text-anchor="middle" font-family="Verdana, Geneva, sans-serif" font-size="9.5" font-weight="700" fill="#c4f53a">2</text>
+          <text x="350" y="86" text-anchor="middle" font-family="Verdana, Geneva, sans-serif" font-size="9.5" font-weight="700" fill="#37e0ae">3</text>
+          <text x="450" y="86" text-anchor="middle" font-family="Verdana, Geneva, sans-serif" font-size="9" font-weight="700" letter-spacing="0.06em" fill="#5a86ff">4 &#183; AFT</text>
+
+          <!-- broadside verticals -->
+          <line x1="150" y1="102" x2="150" y2="356" stroke="#607080" stroke-width="1" stroke-dasharray="3,2"/>
+          <line x1="250" y1="102" x2="250" y2="356" stroke="#607080" stroke-width="1" stroke-dasharray="3,2"/>
+          <line x1="350" y1="102" x2="350" y2="356" stroke="#607080" stroke-width="1" stroke-dasharray="3,2"/>
+          <line x1="450" y1="102" x2="450" y2="356" stroke="#607080" stroke-width="1" stroke-dasharray="3,2"/>
+          <text x="150" y="372" text-anchor="middle" font-family="Verdana, Geneva, sans-serif" font-size="8" letter-spacing="0.08em" fill="#607080">BROADSIDE</text>
+          <text x="450" y="372" text-anchor="middle" font-family="Verdana, Geneva, sans-serif" font-size="8" letter-spacing="0.08em" fill="#607080">BROADSIDE</text>
+
+          <!-- squint arcs -->
+          <path d="M150 142 A40 40 0 0 0 170.9 136.1" fill="none" stroke="#ff5a5a" stroke-width="1.5"/>
+          <path d="M250 142 A40 40 0 0 0 258 141.2" fill="none" stroke="#c4f53a" stroke-width="1.5"/>
+          <path d="M350 142 A40 40 0 0 1 342 141.2" fill="none" stroke="#37e0ae" stroke-width="1.5"/>
+          <path d="M450 142 A40 40 0 0 1 429.1 136.1" fill="none" stroke="#5a86ff" stroke-width="1.5"/>
+          <text x="184" y="150" font-family="Verdana, Geneva, sans-serif" font-size="10" font-style="italic" fill="#85969F">&#952; = squint</text>
+
+          <!-- static faint look-direction guides -->
+          <line x1="150" y1="102" x2="300" y2="346" stroke="#ff0000" stroke-width="8" opacity="0.14" stroke-linecap="round"/>
+          <line x1="250" y1="102" x2="300" y2="346" stroke="#aaff00" stroke-width="8" opacity="0.14" stroke-linecap="round"/>
+          <line x1="350" y1="102" x2="300" y2="346" stroke="#00ffaa" stroke-width="8" opacity="0.14" stroke-linecap="round"/>
+          <line x1="450" y1="102" x2="300" y2="346" stroke="#0000ff" stroke-width="8" opacity="0.16" stroke-linecap="round"/>
+
+          <!-- lines of sight (animated draw-in) -->
+          <line id="beam4_0" x1="150" y1="102" x2="300" y2="346" stroke="#ff0000" stroke-width="3.2" stroke-linecap="round"/>
+          <line id="beam4_1" x1="250" y1="102" x2="300" y2="346" stroke="#aaff00" stroke-width="3.2" stroke-linecap="round"/>
+          <line id="beam4_2" x1="350" y1="102" x2="300" y2="346" stroke="#00ffaa" stroke-width="3.2" stroke-linecap="round"/>
+          <line id="beam4_3" x1="450" y1="102" x2="300" y2="346" stroke="#0000ff" stroke-width="3.2" stroke-linecap="round"/>
+
+          <!-- satellites -->
+          <g transform="translate(150,102)"><rect x="-15" y="-3.5" width="6" height="7" rx="1" fill="#131b30" stroke="#b4bfd4" stroke-width="0.8"/><rect x="9" y="-3.5" width="6" height="7" rx="1" fill="#131b30" stroke="#b4bfd4" stroke-width="0.8"/><polygon points="-7,-4 0,-8 7,-4 7,4 0,8 -7,4" fill="#131b30" stroke="#b4bfd4" stroke-width="1.2"/></g>
+          <g transform="translate(250,102)"><rect x="-15" y="-3.5" width="6" height="7" rx="1" fill="#131b30" stroke="#b4bfd4" stroke-width="0.8"/><rect x="9" y="-3.5" width="6" height="7" rx="1" fill="#131b30" stroke="#b4bfd4" stroke-width="0.8"/><polygon points="-7,-4 0,-8 7,-4 7,4 0,8 -7,4" fill="#131b30" stroke="#b4bfd4" stroke-width="1.2"/></g>
+          <g transform="translate(350,102)"><rect x="-15" y="-3.5" width="6" height="7" rx="1" fill="#131b30" stroke="#b4bfd4" stroke-width="0.8"/><rect x="9" y="-3.5" width="6" height="7" rx="1" fill="#131b30" stroke="#b4bfd4" stroke-width="0.8"/><polygon points="-7,-4 0,-8 7,-4 7,4 0,8 -7,4" fill="#131b30" stroke="#b4bfd4" stroke-width="1.2"/></g>
+          <g transform="translate(450,102)"><rect x="-15" y="-3.5" width="6" height="7" rx="1" fill="#131b30" stroke="#b4bfd4" stroke-width="0.8"/><rect x="9" y="-3.5" width="6" height="7" rx="1" fill="#131b30" stroke="#b4bfd4" stroke-width="0.8"/><polygon points="-7,-4 0,-8 7,-4 7,4 0,8 -7,4" fill="#131b30" stroke="#b4bfd4" stroke-width="1.2"/></g>
+
+          <!-- target footprint: one rotated diamond per look, each persists once its collect completes -->
+          <polygon id="targetFp4_0" points="300,336 314,346 300,356 286,346" fill="rgba(255,0,0,0.16)" stroke="#ff5a5a" stroke-width="1.4" transform="rotate(0 300 346)" opacity="0"/>
+          <polygon id="targetFp4_1" points="300,336 314,346 300,356 286,346" fill="rgba(170,255,0,0.16)" stroke="#c4f53a" stroke-width="1.4" transform="rotate(15 300 346)" opacity="0"/>
+          <polygon id="targetFp4_2" points="300,336 314,346 300,356 286,346" fill="rgba(0,255,170,0.16)" stroke="#37e0ae" stroke-width="1.4" transform="rotate(30 300 346)" opacity="0"/>
+          <polygon id="targetFp4_3" points="300,336 314,346 300,356 286,346" fill="rgba(0,0,255,0.16)" stroke="#5a86ff" stroke-width="1.4" transform="rotate(45 300 346)" opacity="0"/>
+          <text x="300" y="384" text-anchor="middle" font-family="Verdana, Geneva, sans-serif" font-size="9" letter-spacing="0.1em" fill="#c8d9ec">SAME GROUND TARGET</text>
+
+          <!-- palette legend (fixed 4-look palette) -->
+          <text x="238" y="411" text-anchor="end" font-family="Verdana, Geneva, sans-serif" font-size="9" letter-spacing="0.1em" fill="#ff5a5a">FORE</text>
+          <rect x="246" y="402" width="28" height="12" rx="2" fill="#ff0000"/>
+          <rect x="278" y="402" width="28" height="12" rx="2" fill="#aaff00"/>
+          <rect x="310" y="402" width="28" height="12" rx="2" fill="#00ffaa"/>
+          <rect x="342" y="402" width="28" height="12" rx="2" fill="#0000ff"/>
+          <text x="378" y="411" font-family="Verdana, Geneva, sans-serif" font-size="9" letter-spacing="0.1em" fill="#5a86ff">AFT</text>
+        </svg>
+        <script>
+        (function(){
+          var root=document.getElementById('fig-4collect-anim');
+          if(!root) return;
+          var beams=[0,1,2,3].map(function(i){return root.querySelector('#beam4_'+i);});
+          var fps=[0,1,2,3].map(function(i){return root.querySelector('#targetFp4_'+i);});
+          var status=root.querySelector('#lookStatus4');
+          if(beams.some(function(b){return !b;})||fps.some(function(f){return !f;})||!status) return;
+          var TXT=['#ff5a5a','#c4f53a','#37e0ae','#5a86ff'];
+          var LBL=['1 · FORE','2','3','4 · AFT'];
+          var lens=beams.map(function(b){return b.getTotalLength();});
+          beams.forEach(function(b,i){ b.style.strokeDasharray=lens[i]; b.style.strokeDashoffset=lens[i]; });
+          function draw(i,frac){ beams[i].style.strokeDashoffset = lens[i]*(1-frac); }
+          var reduced=window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+          if(reduced){
+            beams.forEach(function(b,i){ draw(i,1); b.style.opacity=1; });
+            fps.forEach(function(f){ f.style.opacity=1; });
+            status.textContent='4 LOOKS'; status.setAttribute('fill','#c8d9ec');
+            return;
+          }
+          var DRAW=650, HOLDALL=1100;
+          var cycle=4*DRAW+HOLDALL;
+          var start=null;
+          function frame(ts){
+            if(start===null) start=ts;
+            var t=(ts-start)%cycle;
+            var active=-1;
+            for(var i=0;i<4;i++){
+              var t0=i*DRAW;
+              if(t>=t0+DRAW){ draw(i,1); beams[i].style.opacity=0.72; fps[i].style.opacity=1; }
+              else if(t>=t0){ var f=(t-t0)/DRAW; draw(i,f); beams[i].style.opacity=1; active=i; fps[i].style.opacity=f; }
+              else { draw(i,0); beams[i].style.opacity=0.10; fps[i].style.opacity=0; }
+            }
+            if(t>=4*DRAW){
+              beams.forEach(function(b){ b.style.opacity=0.9; });
+              fps.forEach(function(f){ f.style.opacity=1; });
+              status.textContent='FORE → AFT'; status.setAttribute('fill','#c8d9ec');
+            } else if(active>=0){
+              status.textContent=LBL[active]; status.setAttribute('fill',TXT[active]);
+            }
+            requestAnimationFrame(frame);
+          }
+          requestAnimationFrame(frame);
+        })();
+        </script>
+      </div>
+      <figcaption class="mono-note" style="margin-top:10px;">
+      Figure 2 &mdash; generalizing to four collects (top view). All four looks image the same target from four along-track positions on one pass. Sorted fore-to-aft by squint, they receive the fixed <strong>N=4</strong> palette exactly as the code assigns it (<code>hsv_to_rgb</code> over evenly spaced hues):
+      <span style="color:#FF0000;">●</span> red (fore-most),
+      <span style="color:#AAFF00;">●</span> chartreuse,
+      <span style="color:#00FFAA;">●</span> spring-green,
+      <span style="color:#0000FF;">●</span> blue (aft-most).
+      Because this is a top-down view, each angle &theta; is the azimuth-plane <strong>squint</strong>, not the incidence angle. The logic is identical to the two-image case; only the number of evenly spaced colours changes.
+      </figcaption>    
+    </figure>
+
+    <figure class="article-figure-medium" style="margin:34px 0;">
+      <div class="article-image-pair tiles-uniform plain" style="--tile-ar: 1 / 1;">
+        <div>
+          <img class="article-image" src="../uploads/blog/pseudo-csi-generalization/pseudo_csi_4images_configuration.png" width="1026" height="883" alt="Four-image pseudo-CSI stack configuration over the test area" loading="lazy">
+          <figcaption class="mono-note" style="margin-top:10px;">Four-image configuration overview for the test area. Image date: 3 Apr 2026. Pass direction: ascending. Azimuth angles: 55°, 68°, 81° and 94°. The stack is ordered into a deterministic fore-to-aft rank before colour assignment.</figcaption>
+        </div>
+        <div>
+          <img class="article-image" src="../uploads/blog/pseudo-csi-generalization/pseudo_csi_4images_pseudoCSI_with_zoom.png" width="1066" height="1072" alt="Four-image generalized pseudo-CSI product over the test area with zoom locations marked" loading="lazy">
+          <figcaption class="mono-note" style="margin-top:10px;">Generalized four-image pseudo-CSI result from the same 3 Apr 2026 ascending stack, sized to compare directly with the configuration overview. The input azimuth angles are 55°, 68°, 81° and 94°, but the visible palette is standardized by fore-to-aft rank rather than by absolute compass angle.</figcaption>
+        </div>
+      </div>
+    </figure>
+
+    <figure class="article-figure-medium" style="margin:34px 0;">
+      <div class="article-image-pair tiles-uniform plain" style="--tile-ar: 4 / 3;">
+        <div>
+          <img class="article-image" src="../uploads/blog/pseudo-csi-generalization/zoom1.png" width="770" height="680" alt="Close-up of coloured infrastructure features in the four-image pseudo-CSI result" loading="lazy">
+          <figcaption class="mono-note" style="margin-top:10px;">Zoom 1. Coloured features show man-made infrastructure such as power cables or buildings. These targets respond differently across the fore-to-aft looks, so they separate from the more neutral background.</figcaption>
+        </div>
+        <div>
+          <img class="article-image" src="../uploads/blog/pseudo-csi-generalization/zoom2.png" width="1115" height="850" alt="Close-up of destroyed building debris in the four-image pseudo-CSI result" loading="lazy">
+          <figcaption class="mono-note" style="margin-top:10px;">Zoom 2. The destroyed building is clearly visible because debris appears as coloured, strong, random scatterers in the pseudo-CSI result.</figcaption>
+        </div>
+      </div>
+    </figure>
+
+    <h2><span class="num">06</span>What gets standardized</h2>
+
+    <ul>
+      <li><strong>Legend:</strong> red always means the fore-most ranked look; blue always means the aft-most ranked look.</li>
+      <li><strong>Contrast:</strong> a two-image product always uses the red and blue endpoints, even if the squint angles are close together.</li>
+      <li><strong>Generalization:</strong> N-image products use the same fore-to-aft ordering with evenly spaced intermediate colours.</li>
+      <li><strong>Interpretation:</strong> grey means agreement across looks; colour means aspect-dependent radiometric difference.</li>
+    </ul>
+
+    <p>The important constraint is that pseudo-CSI remains an interpretation product. It does not claim that a hue is an absolute compass direction or a physical material class. Its value is that the same colour rule can be applied to different pairs, different passes and larger image stacks without forcing analysts to relearn the legend every time.</p>
+
+    <div class="callout" style="margin-top:44px;">
+      <div style="display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between;">
+        <div style="max-width:52ch;">
+          <div class="kicker">Related workflow</div>
+          <h3>FORESIGHT multi-angle visualization</h3>
+          <p>The analytics page covers the processing workflow behind pseudo-CSI composites and their role as rapid SAR interpretation layers.</p>
+        </div>
+        <div class="cluster">
+          <a class="btn btn-primary" href="../analytics/pseudo_csi.html">Open Pseudo-CSI workflow <span class="arrow">→</span></a>
+          <a class="btn btn-ghost" href="pseudo-csi-giza-20-images.html">See it at N=20 over Giza <span class="arrow">→</span></a>
+          <a class="btn btn-ghost" href="foresight-pseudo-csi-al-reem.html">Read the Al Reem example <span class="arrow">→</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="cluster" style="margin-top:48px;">
+      <a class="btn btn-ghost" href="../blog.html">← Back to Blog</a>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer"><div class="wrap"><div class="footer-inner">
+<div><a class="brand" href="../index.html"><img class="brand-logo" src="../uploads/sar-knowledge-logo.svg" alt="SAR-Knowledge"><small>SAR</small></a>
+<p class="footer-tag">Part of the <a href="../index.html" target="_blank" rel="noopener">SAR-Knowledge intelligence platform</a> — radar data access and purpose-built analytics, anywhere on Earth.</p></div>
+<div style="display:flex;gap:40px;flex-wrap:wrap;">
+  <div>
+    <div class="footer-col-label">Solutions</div>
+    <nav class="footer-nav" style="flex-direction:column;gap:6px;">
+      <a href="../use-cases.html">Use Cases</a>
+      <a href="../gallery.html">SAR Gallery</a>
+      <a href="../case-studies.html">Case Studies</a>
+      <a href="../analytics/index.html">gIQ Platform</a>
+      <a href="../providers/foresight.html">FORESIGHT</a>
+    </nav>
+  </div>
+  <div>
+    <div class="footer-col-label">Learn</div>
+    <nav class="footer-nav" style="flex-direction:column;gap:6px;">
+      <a href="../what-is-sar.html">What is SAR?</a>
+      <a href="../sar-data-products.html">Data Products</a>
+      <a href="../sar-providers.html">Providers</a>
+      <a href="../index.html" target="_blank" rel="noopener">SAR-Knowledge ↗</a>
+    </nav>
+  </div>
+</div>
+</div><div class="footer-base"><span>© 2026 SAR-Knowledge · SAR Solutions</span><span>Synthetic Aperture Radar · all-weather · day &amp; night</span></div></div></footer>
+
+<script>
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('#nav-learn')) {
+      var dd = document.getElementById('nav-learn');
+      if (dd) dd.classList.remove('open');
+    }
+  });
+</script>
+</body>
+</html>

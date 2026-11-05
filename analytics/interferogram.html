@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Interferogram Generation — SAR-Knowledge SAR Analytics</title>
+<meta name="description" content="Subtract the phase of one SAR pass from another over the same area and what remains is a pattern of fringes — each cycle a precise increment of dist">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .page-layout { display: grid; grid-template-columns: 200px minmax(0,760px); gap: 56px; align-items: start; }
+  .page-toc { position: sticky; top: 90px; display: flex; flex-direction: column; gap: 1px; align-self: start; max-height: calc(100vh - 120px); overflow-y: auto; }
+  .page-toc-label {
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--text-muted); margin-bottom: 10px;
+  }
+  .page-toc a {
+    font-family: var(--font-mono); font-size: 12.5px; color: var(--text-muted); text-decoration: none;
+    padding: 6px 0 6px 12px; border-left: 2px solid var(--border); line-height: 1.4;
+    transition: color .15s, border-color .15s;
+  }
+  .page-toc a:hover { color: var(--text); border-color: var(--border-hi); }
+  .page-toc a.active { color: var(--accent); border-color: var(--accent); }
+  @media (max-width: 980px) {
+    .page-layout { grid-template-columns: 1fr; }
+    .page-toc { display: none; }
+  }
+</style>
+<link rel="icon" href="../uploads/sar-knowledge-logo.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="bg-grid"></div>
+<header class="nav"><div class="nav-inner">
+<a class="brand" href="../index.html"><img class="brand-logo" src="../uploads/sar-knowledge-logo.svg" alt="SAR-Knowledge"><small>SAR</small></a>
+<button class="nav-toggle" aria-label="Menu" onclick="this.nextElementSibling.classList.toggle('open')"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+<nav class="nav-links">
+      <a href="../use-cases.html">Solutions</a>
+      <a href="../gallery.html">Gallery</a>
+      <a href="../providers/foresight.html">FORESIGHT</a>
+      <a href="../case-studies.html">Case Studies</a>
+      <a href="../analytics/index.html" class="active">gIQ Platform</a>
+      <a href="../blog.html">Blog</a>
+      <div class="nav-dropdown" id="nav-learn">
+        <button onclick="document.getElementById('nav-learn').classList.toggle('open')">Learn <span class="chevron">▾</span></button>
+        <div class="dropdown-menu">
+          <div class="drop-label">Education</div>
+          <a href="../what-is-sar.html">What is SAR?</a>
+          <a href="../sar-data-products.html">Data Products</a>
+          <a href="../sar-providers.html">Providers</a>
+        </div>
+      </div>
+      <a class="ext" href="../index.html" target="_blank" rel="noopener">SAR-Knowledge ↗</a>
+    </nav>
+</div></header>
+<section class="page-hero">
+  <div class="wrap">
+    <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="index.html">Analytics</a><span class="sep">/</span><span class="cur">Interferogram Generation</span></div>
+    <div class="badges" style="margin-top:20px;"><span class="badge badge-slc">SLC</span><span class="badge badge-img">2 images</span><span class="badge badge-interf">InSAR</span></div>
+    <h1>Interferogram Generation</h1>
+<p class="lead">Subtract the phase of one SAR pass from another over the same area and what remains is a pattern of fringes — each cycle representing a precise change in the radar-to-ground distance. This interferometric phase is what allows SAR to measure Earth's topography and detect subtle movements of its surface.</p>  </div>
+</section>
+<section class="section" style="padding-top:10px;">
+  <div class="wrap">
+    <div class="page-layout">
+      <nav class="page-toc" aria-label="Table of contents">
+        <div class="page-toc-label">On this page</div>
+        <a href="#purpose">01 Purpose</a>
+        <a href="#key-benefits">02 Key Benefits</a>
+        <a href="#concept">03 Concept</a>
+        <a href="#example-product">04 Example Product</a>
+        <a href="#why-it-is-useful">05 Why It Is Useful</a>
+        <a href="#better-feature-visibility">06 Better Feature Visibility</a>
+        <a href="#coherence-is-essential">07 Coherence Is Essential</a>
+        <a href="#high-level-processing-workflow">08 High-Level Processing Workflow</a>
+        <a href="#inputs">09 Inputs</a>
+        <a href="#output">10 Output</a>
+        <a href="#main-user-parameters">11 Main User Parameters</a>
+        <a href="#input-requirements">12 Input Requirements</a>
+        <a href="#interpretation-guide">13 Interpretation Guide</a>
+        <a href="#best-use-cases">14 Best Use Cases</a>
+        <a href="#limitations">15 Limitations</a>
+        <a href="#summary">16 Summary</a>
+      </nav>
+      <div class="prose">
+    <section><h2 id="purpose"><span class="num">01</span>Purpose</h2><p>Form the <strong>interferometric phase difference</strong> between two co-registered SLC acquisitions. After removing the predictable geometric component (i.e., the flat-Earth phase), the residual phase contains information about topography and ground deformation, with sensitivity at the scale of the radar wavelength.</p></section>
+    <section><h2 id="key-benefits"><span class="num">02</span>Key Benefits</h2><ul><li><strong>Millimetric sensitivity.</strong> Detects very small line-of-sight surface displacements and precisely measures topographic variations through changes in interferometric phase.</li><li><strong>The foundation of InSAR.</strong> The core measurement used for surface deformation monitoring and DEM generation.</li><li><strong>Wide-area coverage.</strong> A single interferogram captures phase differences across an entire SAR scene, enabling spatially continuous mapping of terrain and deformation.</li><li><strong>All-weather, day and night.</strong> Operates independently of sunlight and is largely unaffected by cloud cover.</li></ul></section>    
+    <section><h2 id="concept"><span class="num">03</span>Concept</h2><p>Multiplying the reference SLC by the complex conjugate of the secondary yields the interferogram. Its phase is a sum of <strong>topographic, deformation, atmospheric and noise</strong> components; the flat-earth phase is removed using orbits, isolating topography and deformation. Each full 2π fringe corresponds to roughly half a wavelength of line-of-sight change.</p></section>
+    <section><h2 id="example-product"><span class="num">04</span>Example Product</h2>
+    <img src="../uploads/interferogram_venezuela.png" alt="Wrapped differential interferogram — Sentinel-1 IW3 pair over Venezuela, coseismic fringe pattern in cyclic colour" style="width:45%;display:block;margin:0 auto;border-radius:var(--radius);border:1px solid var(--border);">
+    <p class="mono-note" style="margin-top:12px;">Sentinel-1 (S1A/S1C) interferogram over Venezuela, 23–24 June 2026 (IW3, VV), with a one-day repeat. Each full colour cycle represents one 2π phase fringe (~2.8 cm of LOS displacement when due to deformation). The concentric fringes capture coseismic deformation from the Venezuela earthquake, while mottled areas indicate decorrelation and phase noise.</p></section>
+    <section><h2 id="why-it-is-useful"><span class="num">05</span>Why It Is Useful</h2><p>It converts a pair of radar images into precise measurements of <strong>terrain elevation and ground displacement</strong> — the basis for DEM generation and for monitoring subsidence, earthquakes, volcanoes and infrastructure stability across entire landscapes.</p></section>    
+    <section><h2 id="better-feature-visibility"><span class="num">06</span>Better Feature Visibility</h2><p>Fringe patterns reveal <strong>topographic variations and deformation gradients</strong> that are invisible in amplitude imagery; changes in fringe spacing immediately highlight variations in terrain relief or where ground displacement is concentrated.</p></section>
+    <section><h2 id="coherence-is-essential"><span class="num">07</span>Coherence Is Essential</h2><p>Interferometric measurements rely on the radar signal remaining coherent between acquisitions. Stable surfaces produce well-defined phase patterns, while vegetation, water, surface changes and long temporal or spatial baselines can cause decorrelation, making the interferometric phase noisy or unusable.</p></section>
+    <section><h2 id="high-level-processing-workflow"><span class="num">08</span>High-Level Processing Workflow</h2><ol><li>Co-register the SLC pair</li><li>Form the interferogram</li><li>Remove the flat-earth phase</li><li>Multilook and filter the phase</li><li>Geocode the result</li></ol></section>
+    <section><h2 id="inputs"><span class="num">09</span>Inputs</h2><ul><li>Two SLC scenes of the same area</li></ul></section>
+    <section><h2 id="output"><span class="num">10</span>Output</h2><p>A wrapped <strong>interferogram</strong> layer.</p></section>
+    <section><h2 id="main-user-parameters"><span class="num">11</span>Main User Parameters</h2><div class="table-wrap"><table class="data"><thead><tr><th>Parameter</th><th>What it controls</th></tr></thead><tbody><tr><td>Output name</td><td style="font-weight:400;color:var(--text-soft);">Name assigned to the generated product</td></tr><tr><td>Polarization</td><td style="font-weight:400;color:var(--text-soft);">Polarization channel used (VV, VH, HH, HV, limited to what's available in the input data)</td></tr><tr><td>Geometric correction method</td><td style="font-weight:400;color:var(--text-soft);">Auto, terrain correction, or ellipsoid correction</td></tr><tr><td>DEM</td><td style="font-weight:400;color:var(--text-soft);">Digital elevation model used for correction, auto, SRTM 30m/90m, or Copernicus 30m/90m</td></tr><tr><td>Number of looks</td><td style="font-weight:400;color:var(--text-soft);">Multilooking factor (default 1, i.e. no multilooking)</td></tr><tr><td>Subswath</td><td style="font-weight:400;color:var(--text-soft);">IW1, IW2, or IW3, applies only to Sentinel-1 data</td></tr><tr><td>Subset WKT</td><td style="font-weight:400;color:var(--text-soft);">Optional AOI subset, drawn interactively in gIQ</td></tr></tbody></table></div></section>
+    <section><h2 id="input-requirements"><span class="num">12</span>Input Requirements</h2><ul><li>Two SLC-level SAR layers, ingested as full zipped products</li><li>Same satellite, same orbit direction, same look side</li><li>Same incidence angle</li><li>Footprints overlapping by 90%+</li></ul></section>
+    <section><h2 id="interpretation-guide"><span class="num">13</span>Interpretation Guide</h2><p>Interferometric fringes represent cycles of phase that may arise from <strong>topography, surface displacement or other phase contributions</strong>. For deformation, one complete phase cycle corresponds to approximately <strong>λ/2 of line-of-sight displacement</strong>. Phase unwrapping is required to recover continuous relative elevation or displacement, while low-coherence areas should be treated as unreliable.</p></section>
+    <section><h2 id="best-use-cases"><span class="num">14</span>Best Use Cases</h2><ul><li>Topographic mapping and DEM generation</li><li>Subsidence and uplift monitoring</li><li>Earthquake and volcano deformation mapping</li><li>Infrastructure and slope stability monitoring</li><li>InSAR time-series analysis such as SBAS and PSI</li></ul></section>
+    <section><h2 id="limitations"><span class="num">15</span>Limitations</h2><ul><li>Atmospheric phase delays bias the measurement</li><li>Decorrelation in vegetation/water degrades the phase</li><li>Topographic sensitivity depends on baseline</li><li>Wrapped phase needs unwrapping; only two epochs (no trend)</li></ul></section>
+    <section><h2 id="summary"><span class="num">16</span>Summary</h2><p>The core InSAR product — transforming the phase difference between two SAR acquisitions into a wide-area measurement of <strong>topography and surface displacement</strong> with sensitivity at the scale of the radar wavelength.</p></section>
+    <div class="callout" style="margin-top:8px;"><div class="kicker">Next steps</div><h3>Related workflows</h3><div class="grid grid-2" style="margin-top:18px;"><a class="card" href="coherence.html"><div class="badges"><span class="badge badge-slc">SLC</span><span class="badge badge-img">2 images</span><span class="badge badge-interf">InSAR</span></div><h3 style="font-size:18px;">Interferometric Coherence</h3><span class="card-link">Open <span class="arrow">→</span></span></a><a class="card" href="dem_generation.html"><div class="badges"><span class="badge badge-slc">SLC</span><span class="badge badge-img">2 images</span><span class="badge badge-interf">InSAR</span></div><h3 style="font-size:18px;">DEM Generation</h3><span class="card-link">Open <span class="arrow">→</span></span></a><a class="card" href="sbas_mintpy.html"><div class="badges"><span class="badge badge-slc">SLC</span><span class="badge badge-img">10+ images</span><span class="badge badge-ts">time-series</span></div><h3 style="font-size:18px;">SBAS Time-Series</h3><span class="card-link">Open <span class="arrow">→</span></span></a></div></div>
+    <div class="callout subtle" style="margin-top:24px;"><div class="kicker">Go deeper</div><h3>External resources</h3><div class="res-list"><a href="https://sentinel.esa.int/web/sentinel/missions/sentinel-1" target="_blank" rel="noopener"><span><strong style="color:var(--text);font-weight:600;">ESA — Sentinel-1 mission & InSAR</strong> &middot; <span class="src">sentinel.esa.int</span></span><span class="arrow">↗</span></a><a href="https://earthdata.nasa.gov/learn/backgrounders/what-is-sar" target="_blank" rel="noopener"><span><strong style="color:var(--text);font-weight:600;">NASA Earthdata — What is SAR? (interferometry)</strong> &middot; <span class="src">earthdata.nasa.gov</span></span><span class="arrow">↗</span></a></div></div>
+    <div class="cluster" style="margin-top:40px;"><a class="btn btn-ghost" href="index.html">← Back to Analytics</a></div>
+  </div>
+    </div>
+  </div>
+</section>
+<script>
+  (function(){
+    var links = Array.prototype.slice.call(document.querySelectorAll('.page-toc a'));
+    if(!links.length) return;
+    var targets = links.map(function(a){ return document.getElementById(a.getAttribute('href').slice(1)); }).filter(Boolean);
+    if(!('IntersectionObserver' in window)){ return; }
+    var observer = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        var link = links[targets.indexOf(entry.target)];
+        if(!link) return;
+        if(entry.isIntersecting){
+          links.forEach(function(a){ a.classList.remove('active'); });
+          link.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-96px 0px -70% 0px', threshold: 0 });
+    targets.forEach(function(t){ observer.observe(t); });
+  })();
+</script>
+<footer class="footer"><div class="wrap"><div class="footer-inner">
+<div><a class="brand" href="../index.html"><img class="brand-logo" src="../uploads/sar-knowledge-logo.svg" alt="SAR-Knowledge"><small>SAR</small></a>
+<p class="footer-tag">Part of the <a href="../index.html" target="_blank" rel="noopener">SAR-Knowledge intelligence platform</a> — radar data access and purpose-built analytics, anywhere on Earth.</p></div>
+<nav class="footer-nav"><a href="../what-is-sar.html">What is SAR?</a><a href="../sar-data-products.html">Data Products</a><a href="../sar-providers.html">Providers</a><a href="../case-studies.html">Case Studies</a>
+  <a href="../analytics/index.html">gIQ Platform</a><a href="../use-cases.html">Solutions</a><a href="../index.html" target="_blank" rel="noopener">SAR-Knowledge ↗</a></nav>
+</div><div class="footer-base"><span>© 2026 SAR-Knowledge · SAR Solutions</span><span>Synthetic Aperture Radar · all-weather · day &amp; night</span></div></div></footer>
+<script>
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('#nav-learn')) {
+      var dd = document.getElementById('nav-learn');
+      if (dd) dd.classList.remove('open');
+    }
+  });
+</script>
+</body></html>

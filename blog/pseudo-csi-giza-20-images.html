@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pseudo-CSI at N=20: Twenty Looks Over the Pyramids of Giza | SAR-Knowledge Blog</title>
+<meta name="description" content="A worked example of the generalized pseudo-CSI product built from 20 ICEYE spotlight sub-looks over the Giza plateau, spanning a wide fore-to-aft squint sweep in a single pass.">
+<link rel="stylesheet" href="../style.css">
+<link rel="icon" href="../uploads/sar-knowledge-logo.svg" type="image/svg+xml">
+</head>
+<body>
+<div class="bg-glow"></div>
+<div class="bg-grid"></div>
+
+<header class="nav">
+  <div class="nav-inner">
+    <a class="brand" href="../index.html"><img class="brand-logo" src="../uploads/sar-knowledge-logo.svg" alt="SAR-Knowledge"><small>SAR</small></a>
+    <button class="nav-toggle" aria-label="Menu" onclick="this.nextElementSibling.classList.toggle('open')">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 6h14M3 10h14M3 14h14"/></svg>
+    </button>
+    <nav class="nav-links">
+      <a href="../use-cases.html">Solutions</a>
+      <a href="../gallery.html">Gallery</a>
+      <a href="../providers/foresight.html">FORESIGHT</a>
+      <a href="../case-studies.html">Case Studies</a>
+      <a href="../analytics/index.html">gIQ Platform</a>
+      <a href="../blog.html" class="active">Blog</a>
+      <div class="nav-dropdown" id="nav-learn">
+        <button onclick="document.getElementById('nav-learn').classList.toggle('open')">Learn <span class="chevron">▾</span></button>
+        <div class="dropdown-menu">
+          <div class="drop-label">Education</div>
+          <a href="../what-is-sar.html">What is SAR?</a>
+          <a href="../sar-data-products.html">Data Products</a>
+          <a href="../sar-providers.html">Providers</a>
+        </div>
+      </div>
+      <a class="ext" href="../index.html" target="_blank" rel="noopener">SAR-Knowledge ↗</a>
+    </nav>
+  </div>
+</header>
+
+<section class="page-hero">
+  <div class="wrap">
+    <div class="crumb"><a href="../index.html">Home</a><span class="sep">/</span><a href="../blog.html">Blog</a><span class="sep">/</span><span class="cur">Pseudo-CSI over Giza</span></div>
+    <div style="margin-top:24px;">
+      <span class="post-tag post-tag-deepdives">Deep Dive</span>
+      <span class="post-tag post-tag-applications">Applications</span>
+    </div>
+    <h1 style="max-width:26ch;margin-top:20px;">Pseudo-CSI at N=20: twenty looks over the Pyramids of Giza</h1>
+    <div class="blog-meta">
+      <span class="bm-author">SAR-Knowledge SAR Team</span>
+      <span class="bm-sep">·</span>
+      <span class="bm-date">July 2026</span>
+      <span class="bm-sep">·</span>
+      <span class="bm-read">7 min read</span>
+    </div>
+  </div>
+</section>
+
+<section class="section" style="padding-top:20px;">
+  <div class="wrap narrow prose">
+
+    <p class="lede">The <a href="pseudo-csi-standardization-generalization.html">generalized pseudo-CSI product</a> is built to scale past two or four looks without breaking its legend. This post pushes it to <strong>N&nbsp;=&nbsp;20</strong>, over one of the most recognizable sites on Earth: the Giza plateau. Twenty ICEYE spotlight sub-looks from a single pass, spanning a wide fore-to-aft squint sweep, are combined into one composite &mdash; and the result is a useful case study in both what wide angular diversity reveals and where it starts to overwhelm the eye.</p>
+
+    <figure class="article-figure-medium" style="margin:34px 0;">
+      <img class="article-image plain" src="../uploads/blog/pseudo-csi-giza/pseudo_csi_20images_pseudoCSI.png" alt="20-image pseudo-CSI composite over the Giza plateau, showing the pyramids, Cairo urban fabric, agricultural fields and a construction area in strongly saturated colour" loading="eager">
+      <figcaption class="mono-note" style="margin-top:12px;">Twenty-image pseudo-CSI composite over Giza. FORESIGHT spotlight acquisition, 24 June 2026, descending pass. The 20 sub-looks are ranked fore-to-aft by squint and mapped onto an evenly spaced red-to-blue hue palette before compositing.</figcaption>
+    </figure>
+
+    <h2><span class="num">01</span>One pass, twenty looks, a wide sweep</h2>
+
+<p>The source data is a single FORESIGHT spotlight collection over Giza, X-band, descending pass, acquired on <strong>24 June 2026</strong>. The same <code>fore_aft_rgb</code> logic from the standardization post, just generalized to a much larger stack.</p>
+
+    <p>What makes this stack a good stress test is the <strong>angular spread</strong>. The squint sweeps continuously from about &minus;3.4&deg; through broadside to +75.4&deg; &mdash; a span of roughly <strong>79&deg;</strong>, all within about one minute of acquisition time. That is more than double the ~39&deg; spread used in the two- and four-image test-area examples. Resolution stays fine throughout: about 0.50&nbsp;m.</p>
+
+    <div class="stats-strip">
+      <div class="stat-item"><div class="stat-num">20</div><div class="stat-label">looks, one pass</div></div>
+      <div class="stat-item"><div class="stat-num">~79&deg;</div><div class="stat-label">fore-to-aft squint spread</div></div>
+      <div class="stat-item"><div class="stat-num">~63&nbsp;s</div><div class="stat-label">acquisition window</div></div>
+      <div class="stat-item"><div class="stat-num">0.5&nbsp;m</div><div class="stat-label">azimuth resolution</div></div>
+    </div>
+
+    <p style="margin-top:26px;">Because the stack spans this much more of the fore-to-aft axis than the earlier examples, the palette has more room to work with. The configuration below shows the common footprint the 20 looks share, next to the same composite with the four detail areas discussed below marked.</p>
+
+    <figure class="article-figure-wide" style="margin:34px 0;">
+      <div class="article-image-pair tiles-uniform" style="--tile-ar: 1 / 1;">
+        <div>
+          <img class="article-image plain" src="../uploads/blog/pseudo-csi-giza/pseudo_csi_20images_configuration.png" alt="Common footprint of the 20-image Giza stack overlaid on a basemap, showing the pyramids, agricultural fields to the west and dense Cairo suburbs to the east" loading="lazy">
+          <figcaption class="mono-note" style="margin-top:10px;">Configuration overview: the circular common footprint shared by all 20 looks, overlaid on a basemap.</figcaption>
+        </div>
+        <div>
+          <img class="article-image plain" src="../uploads/blog/pseudo-csi-giza/pseudo_csi_20images_pseudoCSI_with_zoom.png" alt="20-image pseudo-CSI composite over Giza with four numbered detail areas marked for zoom" loading="lazy">
+          <figcaption class="mono-note" style="margin-top:10px;">Same composite, same footprint, with the four detail areas below marked 1&ndash;4: the pyramid complex, the museum building, the construction area, and the dense urban block to the east.</figcaption>
+        </div>
+      </div>
+    </figure>
+
+    <h2><span class="num">02</span>Four things twenty looks bring out</h2>
+
+    <p>Zooming into four areas of the same composite shows what a wide, densely sampled squint sweep adds over a two- or four-look product: more of a target's response to viewing angle gets captured, so more of its shape and structure gets encoded as colour rather than lost to a single grey tone.</p>
+
+    <figure class="article-figure-medium" style="margin:34px 0;">
+      <div class="article-image-pair">
+        <div>
+          <img class="article-image" src="../uploads/blog/pseudo-csi-giza/zoom1_pyramid_and_cavity.png" alt="Zoom on a Giza pyramid in the pseudo-CSI composite, showing its two visible faces in strongly different colours and a small multi-coloured spot on the north face" loading="lazy">
+          <div class="article-panel-label">1 &middot; Pyramid and cavity</div>
+        </div>
+        <div>
+          <img class="article-image" src="../uploads/blog/pseudo-csi-giza/zoom2_museum_building.png" alt="Zoom on the Grand Egyptian Museum building in the pseudo-CSI composite, showing its faceted roof structure in bright, varied colours" loading="lazy">
+          <div class="article-panel-label">2 &middot; Museum building</div>
+        </div>
+      </div>
+      <figcaption class="mono-note" style="margin-top:12px;">
+      <strong>Zoom 1.</strong> The pyramid's visible faces come out in clearly different colours because each faces the sensor at a different angle across the squint sweep &mdash; On the north face, a small patch of mixed, multi-coloured scattering marks a known cavity: a feature that scatters inconsistently across the look angles instead of behaving like the smooth surrounding stone, which is exactly the kind of aspect-dependent anomaly the product is designed to expose.<br><br>
+      <strong>Zoom 2.</strong> The Grand Egyptian Museum's large faceted roof structure separates into distinct coloured bands corresponding to its individual ribs and support elements. A single grey SAR image would blend this into a bright, textured blob; spreading the response across 20 angularly diverse looks turns each structural element's own directional signature into a visible band of colour, making the building's complex geometry far easier to read.
+      </figcaption>
+    </figure>
+
+    <figure class="article-figure-medium" style="margin:34px 0;">
+      <div class="article-image-pair">
+        <div>
+          <img class="article-image" src="../uploads/blog/pseudo-csi-giza/zoom3_construction_area.png" alt="Zoom on a construction and sand-accumulation area in the pseudo-CSI composite, showing green and orange tones tracing terrain shape" loading="lazy">
+          <div class="article-panel-label">3 &middot; Construction area</div>
+        </div>
+        <div>
+          <img class="article-image" src="../uploads/blog/pseudo-csi-giza/zoom_4_urban_area.png" alt="Zoom on a dense urban area east of the pyramids in the pseudo-CSI composite, showing roads as bright lines against a dense mosaic of coloured building blocks" loading="lazy">
+          <div class="article-panel-label">4 &middot; Urban area</div>
+        </div>
+      </div>
+      <figcaption class="mono-note" style="margin-top:12px;">
+      <strong>Zoom 3.</strong> A working construction and sand-storage area south of the plateau shows up as soft green and orange gradients that trace the actual shape of the terrain built up by sand accumulation. Bare, gently sloped sand has no strong single-look response, so a normal amplitude image renders it as flat, uniform grey; here, subtle differences in how each slope faces the squint sweep are enough to paint out its contours.<br><br>
+      <strong>Zoom 4.</strong> In the dense urban block east of the plateau, the road network stands out as bright, continuous lines against a fine-grained, colour-mottled mosaic of building blocks. The colour mottling itself is a useful signal of building density &mdash; a tighter, more chaotic mix of hues marks tightly packed structures, while roads keep a comparatively steady response across looks and stay visually continuous.
+      </figcaption>
+    </figure>
+
+    <h2><span class="num">03</span>What wide angular diversity buys &mdash; and what it costs</h2>
+
+    <p>Stepping back from the four zooms, the pattern is consistent: nearly every feature that stands out in this composite is one whose radar response depends on viewing geometry &mdash; pyramid faces, building facets, sloped sand, densely packed rooftops. Sampling 20 looks across a 79&deg; squint sweep, instead of 2 or 4 across a narrower one, means more of that angle-dependence gets captured and turned into visible contrast, which is why the pyramid cavity, the museum's ribs and the sand terrain read as clearly as they do here.</p>
+
+    <p>The same density is also the honest limitation of pushing N this high. With 20 hues packed between red and blue, a pixel's colour is no longer a simple "this look responded, that one didn't" story &mdash; it is a blend across a much longer rank order, and visually similar hues can correspond to different points along the fore-to-aft axis. In the full composite, dense urban blocks in particular can look like a uniform, saturated speckle of colour rather than a set of individually readable directional cues. That is the trade-off worth stating plainly: wide angular diversity in a single composite is very good at flagging <em>where</em> to look, and considerably harder to use for reading off precisely <em>why</em> a given pixel took the colour it did without dropping back to a smaller sub-stack or the individual looks.</p>
+
+    <div class="callout subtle" style="margin:30px 0;">
+      <div class="kicker">Reading the legend at N=20</div>
+      <p>Red still marks the fore-most-ranked look and blue the aft-most, with intermediate hues spaced evenly in between, exactly as described for the general N-image case. What changes at N=20 with a 79&deg; sweep is density: many more distinguishable ranks are packed into the same colour wheel, so isolated, strongly directional targets (a pyramid face, a cavity, a sloped stockpile) stay easy to read, while busy scenes with many co-located directional scatterers (dense urban blocks) become harder to disentangle by eye alone.</p>
+    </div>
+
+    <h2><span class="num">04</span>Acquisition details</h2>
+
+    <ul>
+      <li><strong>Site:</strong> Giza plateau, Egypt (scene center 29.979&deg;N, 31.134&deg;E)</li>
+      <li><strong>Sensor:</strong> FORESIGHT, X-band, VV polarization, spotlight SLF 1-look mode</li>
+      <li><strong>Acquisition:</strong> 24 June 2026, descending pass, 19:21:01&ndash;19:22:03 UTC (~63 s)</li>
+      <li><strong>Product type:</strong> GRD, 20 look images, speckle filter</li>
+      <li><strong>Geometry:</strong> squint angle sweeping &minus;3.4&deg; &rarr; +75.4&deg; (~79&deg; fore-to-aft spread)</li>
+      <li><strong>Resolution:</strong> ~0.50&nbsp;m with 0.25&nbsp;m pixel spacing</li>
+    </ul>
+
+    <p>The important constraint carries over unchanged from the generalization post: pseudo-CSI remains an interpretation product, not a physical measurement. At N=20 with a wide squint sweep, that means treating the composite as a fast way to triage a large scene for directional targets worth a closer look &mdash; not as a substitute for inspecting the individual looks once something interesting has been found.</p>
+
+    <div class="callout" style="margin-top:44px;">
+      <div style="display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between;">
+        <div style="max-width:52ch;">
+          <div class="kicker">Related reading</div>
+          <h3>How the fore-to-aft legend is built</h3>
+          <p>The standardization post walks through why colour is assigned by squint rank rather than absolute azimuth, and how the same additive composite generalizes from 2 to N images.</p>
+        </div>
+        <div class="cluster">
+          <a class="btn btn-primary" href="pseudo-csi-standardization-generalization.html">Read the standardization post <span class="arrow">→</span></a>
+          <a class="btn btn-ghost" href="../analytics/pseudo_csi.html">Open Pseudo-CSI workflow <span class="arrow">→</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="cluster" style="margin-top:48px;">
+      <a class="btn btn-ghost" href="../blog.html">← Back to Blog</a>
+    </div>
+
+  </div>
+</section>
+
+<footer class="footer"><div class="wrap"><div class="footer-inner">
+<div><a class="brand" href="../index.html"><img class="brand-logo" src="../uploads/sar-knowledge-logo.svg" alt="SAR-Knowledge"><small>SAR</small></a>
+<p class="footer-tag">Part of the <a href="../index.html" target="_blank" rel="noopener">SAR-Knowledge intelligence platform</a> — radar data access and purpose-built analytics, anywhere on Earth.</p></div>
+<div style="display:flex;gap:40px;flex-wrap:wrap;">
+  <div>
+    <div class="footer-col-label">Solutions</div>
+    <nav class="footer-nav" style="flex-direction:column;gap:6px;">
+      <a href="../use-cases.html">Use Cases</a>
+      <a href="../gallery.html">SAR Gallery</a>
+      <a href="../case-studies.html">Case Studies</a>
+      <a href="../analytics/index.html">gIQ Platform</a>
+      <a href="../providers/foresight.html">FORESIGHT</a>
+    </nav>
+  </div>
+  <div>
+    <div class="footer-col-label">Learn</div>
+    <nav class="footer-nav" style="flex-direction:column;gap:6px;">
+      <a href="../what-is-sar.html">What is SAR?</a>
+      <a href="../sar-data-products.html">Data Products</a>
+      <a href="../sar-providers.html">Providers</a>
+      <a href="../index.html" target="_blank" rel="noopener">SAR-Knowledge ↗</a>
+    </nav>
+  </div>
+</div>
+</div><div class="footer-base"><span>© 2026 SAR-Knowledge · SAR Solutions</span><span>Synthetic Aperture Radar · all-weather · day &amp; night</span></div></div></footer>
+
+<script>
+  document.addEventListener('click', function(e) {
+    if (!e.target.closest('#nav-learn')) {
+      var dd = document.getElementById('nav-learn');
+      if (dd) dd.classList.remove('open');
+    }
+  });
+</script>
+</body>
+</html>
