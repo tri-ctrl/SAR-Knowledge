@@ -1,6 +1,6 @@
 # SAR-Knowledge
 
-Static clone of the pages reachable from `https://exploresar-shared.giq.project.internal/`, rebranded as SAR-Knowledge. Includes 36 source pages, the shared design, 78 source images, the landing-page carousel, gallery filters, mobile navigation, animated SAR diagrams, and reference-page navigation. Internal links resolve inside this checkout; third-party reference links remain external.
+SAR-Knowledge. Includes 36 source pages, the shared design, 78 source images, the landing-page carousel, gallery filters, mobile navigation, animated SAR diagrams, and reference-page navigation. Internal links resolve inside this checkout; third-party reference links remain external.
 
 Run locally from this directory:
 
